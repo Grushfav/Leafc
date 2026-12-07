@@ -10,6 +10,8 @@
   --brand-orange-light: #c8a45d;
   --brand-orange-dark: #8a7042;
   --brand-gold: #c8a45d;
+  /* Small gold text on white/cream. Brighter --brand-gold stays for gradients and navy surfaces. */
+  --brand-gold-ink: #7a5c2a;
   --brand-bronze: #ad8c53;
 
   /* Warm neutrals — primary surfaces */
@@ -27,7 +29,7 @@
   --primary: var(--brand-bronze);
   --primary-foreground: #ffffff;
   --accent: var(--brand-bronze);
-  --accent-foreground: #ffffff;
+  --accent-foreground: #0d2a4a;
   --muted: var(--warm-cream);
   --muted-foreground: #5c5c5c;
   --surface: #ffffff;
@@ -115,6 +117,7 @@
   --color-brand-orange-light: var(--brand-orange-light);
   --color-brand-orange-dark: var(--brand-orange-dark);
   --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-ink: var(--brand-gold-ink);
   --color-brand-bronze: var(--brand-bronze);
   --color-charcoal: var(--charcoal);
   --color-charcoal-light: var(--charcoal-light);
@@ -281,54 +284,21 @@ h6 {
 .kpi-accent-charcoal,
 .kpi-accent-navy { border-left: 4px solid var(--brand-navy-light); }
 
-@keyframes hero-card-enter {
-  from {
-    transform: translate3d(-112%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes hero-wash-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.hero-card {
-  transform: translate3d(-112%, 0, 0);
-  will-change: transform;
-}
-
-.hero-card.is-in {
-  animation: hero-card-enter 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
+/* Hero copy is in the first paint. Do not park it off-screen until the video ends. */
+.hero-card,
 .hero-wash {
-  opacity: 0;
-}
-
-.hero-wash.is-in {
-  animation: hero-wash-enter 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-card,
-  .hero-card.is-in,
-  .hero-wash,
-  .hero-wash.is-in {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+  opacity: 1;
+  transform: none;
 }
 
 /* Focus visible for all interactive elements */
 :focus-visible {
   outline: var(--ring);
   outline-offset: var(--ring-offset);
+}
+
+/* Bronze ring disappears on the gold gradient and bronze fills. */
+.accent-focus:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 2px;
 }

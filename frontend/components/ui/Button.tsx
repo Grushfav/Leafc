@@ -4,17 +4,19 @@ import type { ButtonHTMLAttributes, MouseEventHandler } from "react";
 
 const variants = {
   primary:
-    "bg-accent text-accent-foreground hover:bg-brand-orange-light shadow-sm hover:shadow-glow",
+    "bg-accent text-accent-foreground hover:bg-brand-orange-light shadow-sm hover:shadow-glow accent-focus",
   secondary:
     "bg-charcoal text-white hover:bg-charcoal-light shadow-sm hover:shadow-md",
   outline:
     "border-2 border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-white",
   accent:
-    "bg-gradient-to-r from-brand-orange to-brand-gold text-white font-bold shadow-sm hover:shadow-glow hover:brightness-105",
+    "bg-gradient-to-r from-brand-orange to-brand-gold text-brand-navy font-bold shadow-sm hover:shadow-glow hover:brightness-105 accent-focus",
 } as const;
 
 const sizes = {
   sm: "h-8 px-3 text-sm",
+  /** 44px — header and other compact public targets. */
+  touch: "h-11 px-4 text-sm",
   md: "h-10 px-5 text-sm",
   lg: "h-12 px-7 text-base",
 } as const;

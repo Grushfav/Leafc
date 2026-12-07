@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { INQUIRY_HREF, INQUIRY_LABEL, inquiryLabel } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export const DEFAULT_HERO_VIDEO_WEBM = "/Lady_justice_Video.webm";
 export const DEFAULT_HERO_VIDEO_MP4 = "/Lady_justice_Video.mp4";
-const POSTER_SRC = "/hero-justice.svg";
+const POSTER_SRC = "/hero-poster.jpg";
 const HERO_MEDIA_CLASS =
   "object-cover object-[64%_center] sm:object-[center_right]";
-const SLIDE_LEAD_SECONDS = 0.7;
 const PLAYBACK_RATE = 1.2;
 const INTRO_FALLBACK_MS = 16000;
 
@@ -30,7 +30,7 @@ const DEFAULT_CONTENT = {
   heading: "Specialist Investigations, Compliance and Professional Training",
   paragraph:
     "LEAF‑C provides multidisciplinary investigative, compliance, and training services, combining institutional rigor with deep expertise to support governments, enterprises, and justice partners worldwide.",
-  primaryCta: { label: "Get Started", href: "/get-started" },
+  primaryCta: { label: INQUIRY_LABEL, href: INQUIRY_HREF },
   secondaryCta: { label: "Explore Divisions", href: "/consultancy" },
 } as const;
 
@@ -44,18 +44,10 @@ export function HomeHero({
   videoSrcMp4 = DEFAULT_HERO_VIDEO_MP4,
 }: HomeHeroContent = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const revealedRef = useRef(false);
   const frozenRef = useRef(false);
   const safetyTimeoutRef = useRef<number>(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [revealed, setRevealed] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-
-  const revealCard = useCallback(() => {
-    if (revealedRef.current) return;
-    revealedRef.current = true;
-    setRevealed(true);
-  }, []);
 
   const showVideoFrame = useCallback(() => {
     setVideoReady(true);
@@ -69,27 +61,14 @@ export function HomeHero({
       video.pause();
     }
     setVideoReady(true);
-    revealCard();
-  }, [revealCard]);
-
-  const syncIntro = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || frozenRef.current) return;
-    const duration = video.duration;
-    if (!Number.isFinite(duration) || duration <= 0) return;
-    if (duration - video.currentTime <= SLIDE_LEAD_SECONDS) {
-      revealCard();
-    }
-  }, [revealCard]);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       if (media.matches) {
         setReduceMotion(true);
-        revealedRef.current = true;
         frozenRef.current = true;
-        setRevealed(true);
       }
     };
     sync();
@@ -101,10 +80,10 @@ export function HomeHero({
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || revealed) return;
+    if (reduceMotion) return;
     const timeout = window.setTimeout(freezeLastFrame, INTRO_FALLBACK_MS);
     return () => window.clearTimeout(timeout);
-  }, [reduceMotion, revealed, freezeLastFrame]);
+  }, [reduceMotion, freezeLastFrame]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -129,9 +108,7 @@ export function HomeHero({
       video.muted = true;
       video.playbackRate = PLAYBACK_RATE;
       void video.play().then(showIfPlaying).catch(() => {
-        if (!frozenRef.current) {
-          revealCard();
-        }
+        /* poster stays visible if autoplay is blocked */
       });
     };
 
@@ -173,10 +150,14 @@ export function HomeHero({
       document.removeEventListener("visibilitychange", restoreAfterReturn);
       window.removeEventListener("pageshow", restoreAfterReturn);
     };
-  }, [reduceMotion, freezeLastFrame, revealCard]);
+  }, [reduceMotion, freezeLastFrame]);
+
+  const primary = primaryCta
+    ? { ...primaryCta, label: inquiryLabel(primaryCta.label) }
+    : null;
 
   return (
-    <section className="relative min-h-[442px] overflow-hidden bg-charcoal sm:min-h-[493px]">
+    <section className="relative min-h-[442px] overflow-hidden bg-charcoal sm:min-h-[520px]">
       <Image
         src={POSTER_SRC}
         alt=""
@@ -193,10 +174,11 @@ export function HomeHero({
             HERO_MEDIA_CLASS,
             videoReady ? "opacity-100" : "opacity-0",
           )}
+          poster={POSTER_SRC}
           autoPlay
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden
           onEnded={freezeLastFrame}
           onError={() => {
@@ -209,16 +191,6 @@ export function HomeHero({
             video.muted = true;
             video.playbackRate = PLAYBACK_RATE;
             showVideoFrame();
-            const tick = () => {
-              syncIntro();
-              if (frozenRef.current || revealedRef.current) return;
-              if ("requestVideoFrameCallback" in video) {
-                video.requestVideoFrameCallback(tick);
-              }
-            };
-            if ("requestVideoFrameCallback" in video) {
-              video.requestVideoFrameCallback(tick);
-            }
           }}
           onLoadedData={(event) => {
             event.currentTarget.muted = true;
@@ -230,10 +202,9 @@ export function HomeHero({
             window.clearTimeout(safetyTimeoutRef.current);
             safetyTimeoutRef.current = window.setTimeout(
               freezeLastFrame,
-              Math.ceil((duration + 0.4) * 1000),
+              Math.ceil((duration / PLAYBACK_RATE + 0.4) * 1000),
             );
           }}
-          onTimeUpdate={syncIntro}
         >
           <source src={videoSrc} type="video/webm" />
           <source src={videoSrcMp4} type="video/mp4" />
@@ -241,23 +212,18 @@ export function HomeHero({
       )}
 
       <div
-        className={cn("hero-wash absolute inset-0 bg-gradient-to-r from-warm-white/80 from-0% via-warm-white/55 via-[38%] to-transparent to-[58%]", revealed && "is-in")}
+        className="hero-wash absolute inset-0 bg-gradient-to-r from-warm-white/80 from-0% via-warm-white/55 via-[38%] to-transparent to-[58%]"
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-7xl overflow-hidden px-4 pt-[5.1rem] pb-[4.25rem] sm:px-6 sm:pt-[6.8rem] sm:pb-[5.1rem] lg:px-8">
-        <div
-          className={cn(
-            "hero-card max-w-2xl rounded-2xl bg-warm-white/55 p-5 shadow-lg sm:p-7 lg:max-w-xl",
-            revealed && "is-in",
-          )}
-        >
+      <div className="relative mx-auto max-w-7xl px-4 pt-[5.1rem] pb-[4.25rem] sm:px-6 sm:pt-[6.8rem] sm:pb-[5.1rem] lg:px-8">
+        <div className="hero-card max-w-2xl rounded-2xl bg-warm-white/30 p-5 shadow-lg backdrop-blur-md sm:p-7 lg:max-w-xl">
           {label ? (
             <Badge variant="accent" className="mb-5">
               {label}
             </Badge>
           ) : null}
-          <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-brand-navy sm:text-3xl lg:text-4xl">
+          <h1 className="text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-brand-navy lg:text-[3.5rem] lg:leading-[4rem]">
             {heading}
           </h1>
           {paragraph ? (
@@ -266,13 +232,13 @@ export function HomeHero({
             </p>
           ) : null}
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            {primaryCta ? (
-              <Button href={primaryCta.href} variant="accent" size="md">
-                {primaryCta.label}
+            {primary ? (
+              <Button href={primary.href} variant="accent" size="lg">
+                {primary.label}
               </Button>
             ) : null}
             {secondaryCta ? (
-              <Button href={secondaryCta.href} variant="outline" size="md">
+              <Button href={secondaryCta.href} variant="outline" size="lg">
                 {secondaryCta.label}
               </Button>
             ) : null}

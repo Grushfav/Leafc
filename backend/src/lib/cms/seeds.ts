@@ -64,7 +64,7 @@ export const DEFAULT_FOOTER: FooterContent = {
     { id: "co-insights", label: "Insights", href: "/insights", visible: true },
     { id: "co-experts", label: "Our Experts", href: "/experts", visible: true },
     { id: "co-programmes", label: "Programmes", href: "/training", visible: true },
-    { id: "co-start", label: "Get Started", href: "/get-started", visible: true },
+    { id: "co-start", label: "Start an inquiry", href: "/get-started", visible: true },
     { id: "co-login", label: "Staff sign in", href: "/login", visible: true },
   ],
   trustBadges: [
@@ -177,7 +177,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               "LEAF‑C provides multidisciplinary investigative, compliance, and training services, combining institutional rigor with deep expertise to support governments, enterprises, and justice partners worldwide.",
             mediaType: "video",
             mediaUrl: "/Lady_justice_Video.webm",
-            primaryCta: { label: "Get Started", href: "/get-started" },
+            primaryCta: { label: "Start an inquiry", href: "/get-started" },
             secondaryCta: { label: "Explore Divisions", href: "/consultancy" },
           },
           {
@@ -186,8 +186,8 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "About",
             heading: "Who we are",
             paragraphs: [
-              "LEAF-C brings together experience in investigations, financial crime, compliance, intelligence, polygraph, digital forensics and professional education. The company was established to help organizations strengthen prevention, improve investigative readiness and make defensible decisions based on reliable information.",
-              "Our work serves organizations that require specialist capability without maintaining every discipline internally. We define the scope of each engagement, assign appropriate expertise and communicate findings through clear reports, briefings or training outcomes.",
+              "LEAF-C brings together experience in investigations, financial crime, compliance, intelligence, polygraph, digital forensics and professional education. The company was established to help organisations strengthen prevention, improve investigative readiness and make defensible decisions based on reliable information.",
+              "Our work serves organisations that require specialist capability without maintaining every discipline internally. We define the scope of each engagement, assign appropriate expertise and communicate findings through clear reports, briefings or training outcomes.",
             ],
             sidePanel: {
               stats: [
@@ -253,66 +253,75 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
                 imageAlt: "Professional training session",
                 accent: "bronze",
                 items: [
-                  "Certified professional training programs",
+                  "Certified professional training programmes",
                   "Polygraph examiner training",
                   "Digital forensics courses",
                   "Regional academic partnerships",
                 ],
               },
+              {
+                id: id("svc-polygraph"),
+                title: "Polygraph & Integrity Testing Unit",
+                href: "/polygraph",
+                image: "/polygraph-lie-detector.jpeg",
+                imageAlt: "Certified polygraph lie detector examination equipment",
+                accent: "navy",
+                items: [
+                  "Pre-Employment Screening",
+                  "Integrity & Trust Assessments",
+                  "Investigative Examinations",
+                  "Post-Incident Verification",
+                ],
+              },
             ],
-          },
-          {
-            id: id("home-polygraph"),
-            type: "textImage",
-            label: "Specialised Unit",
-            heading: "Polygraph & Integrity Testing Unit",
-            paragraph:
-              "Certified examiners conduct scientifically validated polygraph examinations under chain of custody and confidentiality protocols. Every stage, from subject preparation through analysis and reporting, follows documented procedure so the work can stand up to later review.",
-            image: "/polygraph-lie-detector.jpeg",
-            imageAlt: "Certified polygraph lie detector examination equipment",
-            imagePosition: "right",
           },
           {
             id: id("home-gallery"),
             type: "photoCards",
             label: "In the field",
-            heading: "Photo gallery",
+            heading: "Inside our operations",
             paragraph:
               "Moments from investigations, integrity testing, training, and forensic work.",
             cards: [
               {
                 id: id("gal-1"),
                 title: "Interview & examination",
+                subtitle: "Investigations",
                 image: "/gallery/interrogation.jpg",
                 imageAlt: "Interview room under focused lighting",
               },
               {
                 id: id("gal-2"),
                 title: "Team collaboration",
+                subtitle: "Training",
                 image: "/gallery/team-celebration.jpg",
                 imageAlt: "Professionals celebrating a successful collaboration",
               },
               {
                 id: id("gal-3"),
                 title: "Conference briefing",
+                subtitle: "Training",
                 image: "/gallery/conference.jpg",
                 imageAlt: "Professionals discussing information in conference",
               },
               {
                 id: id("gal-4"),
                 title: "Polygraph trace",
+                subtitle: "Compliance",
                 image: "/gallery/polygraph-trace.jpg",
                 imageAlt: "Polygraph needles recording on chart paper",
               },
               {
                 id: id("gal-5"),
                 title: "Surveillance awareness",
+                subtitle: "Field Operations",
                 image: "/gallery/surveillance.jpg",
                 imageAlt: "Surveillance footage with facial recognition overlay",
               },
               {
                 id: id("gal-6"),
                 title: "Forensic scene work",
+                subtitle: "Field Operations",
                 image: "/gallery/forensics-scene.jpg",
                 imageAlt: "Investigators documenting a forensic scene",
               },
@@ -388,7 +397,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               },
               {
                 id: id("ind-ngo"),
-                title: "NGOs and international organizations",
+                title: "NGOs and international organisations",
                 body: "Governance reviews, integrity systems, due diligence, investigations support and capacity building",
               },
             ],
@@ -412,7 +421,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
           {
             id: id("home-inquiry"),
             type: "inquiry",
-            label: "Get Started",
+            label: "Start an inquiry",
             heading: "Ready to use our services?",
             paragraph:
               "Submit an inquiry to begin your engagement — whether you need consultancy, investigations, training, or integrity screening. Our intake team responds within two business days.",
@@ -478,7 +487,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             mediaUrl: "/consulting_backgroung.jpeg",
             mediaType: "image",
             primaryCta: {
-              label: "Request a consultation",
+              label: "Start an inquiry",
               href: "/get-started",
             },
           },

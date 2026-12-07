@@ -11,6 +11,7 @@ import {
   DEFAULT_HERO_VIDEO_WEBM,
   HomeHero,
 } from "@/components/layout/HomeHero";
+import { TrustStrip } from "@/components/layout/TrustStrip";
 import {
   renderHomeSection,
   usesHomePresentation,
@@ -130,17 +131,16 @@ function renderSection(
   slug?: CmsPageSlug,
 ) {
   if (slug === "home" && usesHomePresentation(section)) {
-    const home = renderHomeSection(section, experts);
-    if (home) return home;
+    // null is intentional (e.g. retired polygraph block); do not fall through.
+    return renderHomeSection(section, experts);
   }
 
   switch (section.type) {
     case "hero":
       if (isVideoHero(section)) {
         const customVideo = mediaSrc(section.mediaUrl);
-        return (
+        const hero = (
           <HomeHero
-            key={section.id}
             label={section.label}
             heading={section.heading}
             paragraph={section.paragraph}
@@ -153,6 +153,13 @@ function renderSection(
                 : DEFAULT_HERO_VIDEO_MP4
             }
           />
+        );
+        if (slug !== "home") return <div key={section.id}>{hero}</div>;
+        return (
+          <div key={section.id}>
+            {hero}
+            <TrustStrip />
+          </div>
         );
       }
       return (
@@ -261,12 +268,12 @@ function renderSection(
         orange: {
           bar: "from-brand-orange via-brand-gold to-brand-orange-light",
           panel: "from-brand-orange/[0.08] to-warm-cream",
-          check: "bg-brand-orange",
+          check: "bg-brand-navy",
         },
         bronze: {
           bar: "from-brand-gold via-brand-orange to-brand-gold",
           panel: "from-brand-gold/[0.1] to-warm-cream",
-          check: "bg-brand-gold",
+          check: "bg-brand-navy",
         },
       } as const;
       return (
@@ -338,7 +345,7 @@ function renderSection(
                           {card.items.map((item) => (
                             <li
                               key={item}
-                              className="flex items-center gap-2 py-1 text-xs font-medium leading-snug text-charcoal"
+                              className="flex items-center gap-2 py-1 text-base font-medium leading-snug text-charcoal"
                             >
                               <span
                                 className={cn(

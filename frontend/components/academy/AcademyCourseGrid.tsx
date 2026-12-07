@@ -107,7 +107,7 @@ export function AcademyCourseGrid({
             className="flex h-full flex-col rounded-2xl border border-border-subtle bg-surface p-5"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[11px] font-semibold tracking-wide text-brand-orange">
+              <p className="font-mono text-[13px] font-semibold tracking-wide text-brand-gold-ink">
                 {course.code}
               </p>
               <span className="rounded-full bg-brand-navy/8 px-2 py-0.5 font-heading text-[10px] font-semibold uppercase tracking-wide text-brand-navy">
@@ -144,7 +144,7 @@ export function AcademyCourseGrid({
           className="flex h-full flex-col rounded-2xl border border-white/15 bg-warm-white p-5 text-brand-navy shadow-md"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[11px] font-semibold tracking-wide text-brand-orange">
+            <p className="font-mono text-[13px] font-semibold tracking-wide text-brand-gold-ink">
               {course.code}
             </p>
             <span className="rounded-full bg-brand-navy/8 px-2.5 py-0.5 font-heading text-[10px] font-semibold uppercase tracking-wide text-brand-navy">
@@ -169,7 +169,7 @@ export function AcademyCourseGrid({
               format={course.format}
               comingSoon={course.comingSoon === true}
             />
-            <Button href="/get-started" variant="outline" size="sm" className="w-full">
+            <Button href="/get-started" variant="outline" size="touch" className="w-full">
               Register interest
             </Button>
           </div>

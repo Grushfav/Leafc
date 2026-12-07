@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CmsFadeIn, CmsHold } from "@/components/cms/CmsHold";
+import { CmsFadeIn } from "@/components/cms/CmsHold";
 import { SectionRenderer } from "@/components/cms/SectionRenderer";
 import {
   useCmsExpertsState,
@@ -19,21 +19,17 @@ export function CmsOrFallback({
   const { content, status, preview } = usePublishedCmsPage(slug);
   const { experts } = useCmsExpertsState();
 
-  // Hold: never show the built-in copy while published content is still loading.
-  if (status === "loading") {
-    return <CmsHold />;
-  }
-
-  // Failed / slow API / nothing published: show the built-in page.
-  if (!content) {
-    return <CmsFadeIn>{children}</CmsFadeIn>;
+  // First paint is the built-in page, including the hero headline.
+  // Published CMS replaces it after the request settles.
+  if (status === "loading" || !content) {
+    return <>{children}</>;
   }
 
   const hasRenderable = content.sections.some(
     (section) => section.type !== "divisionLayout",
   );
   if (!hasRenderable) {
-    return <CmsFadeIn>{children}</CmsFadeIn>;
+    return <>{children}</>;
   }
 
   return (

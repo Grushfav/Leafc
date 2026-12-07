@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { CmsOrFallback } from "@/components/cms/CmsOrFallback";
 import { HomeHero } from "@/components/layout/HomeHero";
+import { DivisionPracticeCard } from "@/components/layout/DivisionPracticeCard";
+import { SectionIntro } from "@/components/layout/SectionIntro";
+import { TrustStrip } from "@/components/layout/TrustStrip";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { IconAlert, IconBriefcase, IconBuilding, IconClipboard, IconGlobe, IconGraduationCap, IconLock, IconMonitor, IconPulse, IconScale, IconSearch, IconUser } from "@/components/icons/MonoIcons";
-import { cn } from "@/lib/utils";
 import { INSIGHTS, categoriesWithArticles, getCategoryLabel } from "@/lib/insights";
 import { getPublishedExperts } from "@/lib/experts";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
@@ -14,42 +15,48 @@ import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import { AcademyCourseGrid } from "@/components/academy/AcademyCourseGrid";
 import { PhotoCoverflowGallery } from "@/components/cms/PhotoCoverflowGallery";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
-import { SITE_CONTACT } from "@/lib/nav";
+import { INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT } from "@/lib/nav";
 
 const HOME_GALLERY_SLIDES = [
   {
     id: "gal-1",
     title: "Interview & examination",
+    category: "Investigations",
     image: "/gallery/interrogation.jpg",
     imageAlt: "Interview room under focused lighting",
   },
   {
     id: "gal-2",
     title: "Team collaboration",
+    category: "Training",
     image: "/gallery/team-celebration.jpg",
     imageAlt: "Professionals celebrating a successful collaboration",
   },
   {
     id: "gal-3",
     title: "Conference briefing",
+    category: "Training",
     image: "/gallery/conference.jpg",
     imageAlt: "Professionals discussing information in conference",
   },
   {
     id: "gal-4",
     title: "Polygraph trace",
+    category: "Compliance",
     image: "/gallery/polygraph-trace.jpg",
     imageAlt: "Polygraph needles recording on chart paper",
   },
   {
     id: "gal-5",
     title: "Surveillance awareness",
+    category: "Field Operations",
     image: "/gallery/surveillance.jpg",
     imageAlt: "Surveillance footage with facial recognition overlay",
   },
   {
     id: "gal-6",
     title: "Forensic scene work",
+    category: "Field Operations",
     image: "/gallery/forensics-scene.jpg",
     imageAlt: "Investigators documenting a forensic scene",
   },
@@ -92,34 +99,27 @@ const services = [
     accent: "bronze" as const,
     Icon: IconGraduationCap,
     items: [
-      "Certified professional training programs",
+      "Certified professional training programmes",
       "Polygraph examiner training",
       "Digital forensics courses",
       "Regional academic partnerships",
     ],
   },
+  {
+    title: "Polygraph & Integrity Testing Unit",
+    href: "/polygraph",
+    image: "/polygraph-lie-detector.jpeg",
+    imageAlt: "Certified polygraph lie detector examination equipment",
+    accent: "navy" as const,
+    Icon: IconPulse,
+    items: [
+      "Pre-Employment Screening",
+      "Integrity & Trust Assessments",
+      "Investigative Examinations",
+      "Post-Incident Verification",
+    ],
+  },
 ];
-
-const serviceAccentStyles = {
-  navy: {
-    bar: "from-brand-navy via-brand-navy-light to-brand-orange",
-    panel: "from-brand-navy/[0.06] to-warm-cream",
-    icon: "border-brand-navy/20 bg-brand-navy/10 text-brand-navy",
-    check: "bg-brand-navy",
-  },
-  orange: {
-    bar: "from-brand-orange via-brand-gold to-brand-orange-light",
-    panel: "from-brand-orange/[0.08] to-warm-cream",
-    icon: "border-brand-orange/25 bg-brand-orange/10 text-brand-orange",
-    check: "bg-brand-orange",
-  },
-  bronze: {
-    bar: "from-brand-gold via-brand-orange to-brand-gold",
-    panel: "from-brand-gold/[0.1] to-warm-cream",
-    icon: "border-brand-gold/30 bg-brand-gold/15 text-brand-gold",
-    check: "bg-brand-gold",
-  },
-} as const;
 
 const industries = [
   {
@@ -163,36 +163,9 @@ const industries = [
     Icon: IconGraduationCap,
   },
   {
-    title: "NGOs and international organizations",
+    title: "NGOs and international organisations",
     body: "Governance reviews, integrity systems, due diligence, investigations support and capacity building",
     Icon: IconGlobe,
-  },
-];
-
-const polygraphDisciplines = [
-  {
-    title: "Pre-Employment & Security Clearance",
-    body: "Integrity assessment for new hires and sensitive public-sector, enforcement, and financial roles.",
-    tag: "Pre-placement",
-    Icon: IconUser,
-  },
-  {
-    title: "Internal Affairs & Misconduct",
-    body: "Examinations supporting misconduct investigations, internal fraud, and breach-of-trust allegations.",
-    tag: "Confidential inquiry",
-    Icon: IconSearch,
-  },
-  {
-    title: "Periodic Integrity Assessments",
-    body: "Scheduled re-examinations for personnel in high-trust posts and classified environments.",
-    tag: "Recertification",
-    Icon: IconPulse,
-  },
-  {
-    title: "Expert Witness & Reporting",
-    body: "Documented analysis and reporting prepared for tribunals, hearings, and court of law.",
-    tag: "Legal admissibility",
-    Icon: IconScale,
   },
 ];
 
@@ -206,39 +179,36 @@ export default function HomePage() {
   return (
     <CmsOrFallback slug="home">
       <HomeHero />
+      <TrustStrip />
 
       <section className="relative overflow-hidden bg-warm-cream py-16 sm:py-20">
         <div className="pattern-grid-warm absolute inset-0 opacity-30" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <SectionIntro heading="Who we are" />
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
-              <Badge variant="accent" className="w-fit">
-                About
-              </Badge>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-                Who we are
-              </h2>
-              <div className="section-divider-duo mt-4" aria-hidden />
-              <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-muted-foreground">
+              <div className="max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
                   LEAF-C brings together experience in investigations,
                   financial crime, compliance, intelligence, polygraph, digital
                   forensics and professional education. The company was
-                  established to help organizations strengthen prevention,
+                  established to help organisations strengthen prevention,
                   improve investigative readiness and make defensible decisions
                   based on reliable information.
                 </p>
                 <p>
-                  Our work serves organizations that require specialist
+                  Our work serves organisations that require specialist
                   capability without maintaining every discipline internally.
                   We define the scope of each engagement, assign appropriate
                   expertise and communicate findings through clear reports,
                   briefings or training outcomes.
                 </p>
               </div>
-              <Button href="/about" variant="outline" size="md" className="mt-8">
-                About us
-              </Button>
+              <div className="mt-8 flex justify-center lg:justify-start">
+                <Button href="/about" variant="outline" size="md">
+                  About us
+                </Button>
+              </div>
             </div>
 
             <div className="lg:col-span-6">
@@ -248,7 +218,7 @@ export default function HomePage() {
                     <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
                       1,000+
                     </p>
-                    <p className="mt-2 font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-orange">
+                    <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
                       Polygraph examinations
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -259,7 +229,7 @@ export default function HomePage() {
                     <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
                       25+
                     </p>
-                    <p className="mt-2 font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-orange">
+                    <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
                       Combined years of experience
                     </p>
                   </div>
@@ -285,310 +255,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services offered — photo cards */}
-      <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-        <Image
-          src="/services_background image.jpeg"
-          alt=""
-          fill
-          className="object-cover object-center opacity-55 mix-blend-multiply"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-background/40" aria-hidden />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-warm-white via-warm-white/75 to-transparent"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent via-warm-white/70 to-warm-cream"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="section-divider-duo section-divider-center" aria-hidden />
-            <h2 className="mt-4 font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-              Our Divisions
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-brand-navy">
+      <section className="bg-warm-white pt-20 sm:pt-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionIntro heading="Our Divisions">
+            <p>
               Multidisciplinary investigative, advisory, and training solutions
               for public and private sector clients worldwide.
             </p>
-          </div>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {services.map((service, i) => {
-              const accent = serviceAccentStyles[service.accent];
-
-              return (
-              <Link
+          </SectionIntro>
+        </div>
+        <div className="mt-12 bg-brand-navy py-10 sm:py-14">
+          <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+            {services.map((service) => (
+              <DivisionPracticeCard
                 key={service.href}
                 href={service.href}
-                className={[
-                  "group flex flex-col overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-black/[0.04] transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:ring-brand-orange/20",
-                  "animate-fade-in-up",
-                  ["", "animate-delay-1", "animate-delay-2"][i],
-                ].join(" ")}
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    priority={i === 0}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent"
-                    aria-hidden
-                  />
-                  <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                    <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-white sm:text-xl">
-                      {service.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    "relative flex flex-1 flex-col bg-gradient-to-b px-4 py-3.5 sm:px-5 sm:py-4",
-                    accent.panel,
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "absolute inset-x-0 top-0 h-1 bg-gradient-to-r",
-                      accent.bar,
-                    )}
-                    aria-hidden
-                  />
-
-                  <div className="mb-2.5 flex items-center gap-2">
-                    <span
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
-                        accent.icon,
-                      )}
-                      aria-hidden
-                    >
-                      <service.Icon className="h-4 w-4" />
-                    </span>
-                    <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-navy">
-                      Services
-                    </p>
-                  </div>
-
-                  <ul className="space-y-1.5">
-                    {service.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 py-1 text-xs font-medium leading-snug text-charcoal"
-                      >
-                        <span
-                          className={cn(
-                            "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[8px] font-bold text-white",
-                            accent.check,
-                          )}
-                          aria-hidden
-                        >
-                          ✓
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-3 border-t border-border-subtle/80 pt-2.5">
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-brand-orange transition-colors group-hover:text-brand-orange-dark">
-                      Explore {service.title.toLowerCase()}
-                      <span
-                        aria-hidden
-                        className="transition-transform duration-300 group-hover:translate-x-1.5"
-                      >
-                        →
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <Badge variant="default" className="mb-4 bg-charcoal">
-                Specialised Unit
-              </Badge>
-              <h2 className="font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-                Polygraph & Integrity Testing Unit
-              </h2>
-              <div className="section-divider-duo mt-4" aria-hidden />
-              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-                Certified examiners conduct scientifically validated polygraph
-                examinations under chain of custody and confidentiality
-                protocols. Every stage, from subject preparation through
-                analysis and reporting, follows documented procedure so the
-                work can stand up to later review.
-              </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                Examiners are credentialed to UKPA, APA, and CPA standards.
-                Documentation is held securely to protect accuracy and
-                confidentiality.
-              </p>
-
-              <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4">
-                <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
-                    1,000+
-                  </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
-                    Examinations
-                  </p>
-                </div>
-                <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
-                    25+
-                  </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
-                    Combined years
-                  </p>
-                </div>
-                <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
-                    APA
-                  </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
-                    UKPA and CPA
-                  </p>
-                </div>
-              </div>
-
-              <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-                {[
-                  "Documented protocol from preparation through reporting",
-                  "Confidential examination environments",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span
-                      className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-orange text-[8px] font-bold text-white"
-                      aria-hidden
-                    >
-                      ✓
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="relative min-h-[280px] overflow-hidden rounded-3xl bg-charcoal shadow-card sm:min-h-[380px] lg:min-h-[520px]">
-                <div
-                  className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
-                  aria-hidden
-                />
-                <Image
-                  src="/polygraph-lie-detector.jpeg"
-                  alt="Certified polygraph lie detector examination equipment"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                />
-                <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-charcoal via-charcoal/80 to-transparent px-5 pb-5 pt-16 sm:px-6">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                      Computerised examination instrumentation
-                    </span>
-                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-                      Chain of custody verified
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[11px] text-white/65">
-                    Controlled examination environment · APA-aligned protocol
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-16">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">
-                  Examination & assessment disciplines
-                </p>
-                <h3 className="mt-2 font-heading text-2xl font-bold text-brand-navy">
-                  How the unit is used
-                </h3>
-              </div>
-              <p className="text-xs font-medium text-muted-foreground">
-                {polygraphDisciplines.length} documented examination types
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {polygraphDisciplines.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-xl bg-surface px-4 py-4 shadow-sm"
-                >
-                  <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-navy/15 bg-warm-cream text-brand-navy"
-                    aria-hidden
-                  >
-                    <item.Icon className="h-3.5 w-3.5" />
-                  </span>
-                  <h4 className="mt-3 font-heading text-[13px] font-bold leading-snug text-brand-navy">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
-                    {item.body}
-                  </p>
-                  <p className="mt-3 font-heading text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                    {item.tag}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12 overflow-hidden rounded-3xl bg-charcoal px-6 py-8 text-white sm:px-10 sm:py-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl">
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold">
-                  Confidential scheduling
-                </p>
-                <h3 className="mt-3 font-heading text-2xl font-bold sm:text-3xl">
-                  Require confidential screening or assessment?
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">
-                  Examinations are scoped discreetly, with chain of custody
-                  and examiner-only access to results.
-                </p>
-              </div>
-              <div className="flex w-full shrink-0 flex-col gap-3 sm:max-w-xs">
-                <Button href="/polygraph" variant="accent" size="lg" className="w-full">
-                  Request Examination
-                </Button>
-                <Link
-                  href="/polygraph"
-                  className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg border border-white/30 px-7 font-heading text-base font-semibold text-white transition-colors hover:bg-white hover:text-brand-navy"
-                >
-                  View the unit
-                </Link>
-              </div>
-            </div>
+                title={service.title}
+                image={service.image}
+                imageAlt={service.imageAlt}
+                items={service.items}
+              />
+            ))}
           </div>
         </div>
       </section>
 
       <PhotoCoverflowGallery
-        label="In the field"
-        heading="Photo gallery"
+        heading="Inside our operations"
         paragraph="Moments from investigations, integrity testing, training, and forensic work."
         slides={HOME_GALLERY_SLIDES}
       />
@@ -597,9 +290,9 @@ export default function HomePage() {
         <Image
           src="/training_background.jpeg"
           alt=""
-          fill
-          className="object-cover object-center opacity-25"
-          sizes="100vw"
+          width={736}
+          height={387}
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[387px] w-[736px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/70" aria-hidden />
         <div
@@ -607,19 +300,13 @@ export default function HomePage() {
           aria-hidden
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div>
-            <Badge variant="accent" className="shadow-sm">
-              Training & Capacity Building
-            </Badge>
-            <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              LEAF-C Academy
-            </h2>
-            <div className="section-divider-duo mt-4" aria-hidden />
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+          <SectionIntro heading="LEAF-C Academy" tone="light">
+            <p>
               Structured programmes in investigations, integrity, and
               financial crime, with case work and a LEAF-C certificate.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
+          </SectionIntro>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
               {[
                 { label: "Investigate", detail: "Financial crime, fraud, and digital evidence" },
                 { label: "Examine", detail: "Interviewing, integrity testing, and case documentation" },
@@ -640,7 +327,6 @@ export default function HomePage() {
             >
               Get started!
             </Link>
-          </div>
 
           <AcademyCourseGrid />
 
@@ -654,25 +340,22 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden bg-background py-20 sm:py-24">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <SectionIntro heading="Insights">
+            <p>
+              Short briefings on fraud, integrity testing, digital evidence,
+              and financial-crime risk for boards, counsel, and
+              investigators. Written to be used, not to advertise a product.
+            </p>
+          </SectionIntro>
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <Badge variant="accent">Practical guidance</Badge>
-              <h2 className="mt-4 font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-                Insights
-              </h2>
-              <div className="section-divider-duo mt-4" aria-hidden />
-              <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-                Short briefings on fraud, integrity testing, digital evidence,
-                and financial-crime risk for boards, counsel, and
-                investigators. Written to be used, not to advertise a product.
-              </p>
 
               <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4">
                 <div>
                   <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
                     {INSIGHTS.length}
                   </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
                     Published articles
                   </p>
                 </div>
@@ -680,7 +363,7 @@ export default function HomePage() {
                   <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
                     {categoriesWithArticles().length}
                   </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
                     Active topics
                   </p>
                 </div>
@@ -688,7 +371,7 @@ export default function HomePage() {
                   <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
                     {INSIGHTS[0]?.readMinutes ?? 8}
                   </p>
-                  <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
                     Min. typical read
                   </p>
                 </div>
@@ -698,7 +381,7 @@ export default function HomePage() {
                 {categoriesWithArticles().map((category) => (
                   <li
                     key={category.id}
-                    className="rounded-full bg-warm-cream px-3 py-1 font-heading text-[11px] font-semibold text-brand-navy"
+                    className="rounded-full bg-warm-cream px-3 py-1 font-heading text-[13px] font-semibold text-brand-navy"
                   >
                     {category.label}
                   </li>
@@ -745,27 +428,20 @@ export default function HomePage() {
           </div>
 
           <div className="mt-16">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">
-                  Published briefings
-                </p>
-                <h3 className="mt-2 font-heading text-2xl font-bold text-brand-navy">
-                  More from Insights
-                </h3>
-              </div>
+            <SectionIntro heading="More from Insights" />
+            <div className="mt-4 text-center">
               <Link
                 href="/insights"
-                className="text-sm font-semibold text-brand-orange hover:text-brand-orange-dark"
+                className="text-sm font-medium text-brand-gold-ink hover:text-brand-navy"
               >
-                View all insights →
+                View all insights
               </Link>
             </div>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {INSIGHTS.slice(1, 4).map((article) => (
                 <article key={article.slug} className="rounded-2xl bg-surface px-5 py-6 shadow-sm">
-                  <p className="font-heading text-[11px] font-semibold uppercase tracking-wide text-brand-orange">
+                  <p className="font-heading text-[13px] font-semibold uppercase tracking-wide text-brand-gold-ink">
                     {getCategoryLabel(article.category)}
                   </p>
                   <h3 className="mt-3 font-heading text-base font-bold leading-snug text-brand-navy">
@@ -776,12 +452,12 @@ export default function HomePage() {
                       {article.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                     {article.description}
                   </p>
                   <Link
                     href={`/insights/${article.slug}`}
-                    className="mt-4 inline-block text-xs font-semibold text-brand-orange hover:text-brand-orange-dark"
+                    className="mt-4 inline-block text-sm font-semibold text-brand-gold-ink hover:text-brand-navy"
                   >
                     Read article →
                   </Link>
@@ -806,8 +482,8 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="flex w-full shrink-0 flex-col gap-3 sm:max-w-xs">
-                <Button href="/get-started" variant="accent" size="lg" className="w-full">
-                  Request a consultation
+                <Button href={INQUIRY_HREF} variant="accent" size="lg" className="w-full">
+                  {INQUIRY_LABEL}
                 </Button>
                 <Link
                   href="/insights"
@@ -835,29 +511,14 @@ export default function HomePage() {
         <div className="pattern-grid-warm absolute inset-0 opacity-50" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <Badge variant="accent" className="mb-4 shadow-sm">
-              Who We Serve
-            </Badge>
-            <h2 className="font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-              Industries We Serve
-            </h2>
-            <div className="section-divider-duo mt-4" aria-hidden />
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+          <SectionIntro heading="Industries We Serve">
+            <p className="text-lg leading-relaxed">
               LEAF‑C supports individuals, families, and institutions with the
               same investigative, compliance, and integrity testing rigor,
               across sectors, and to international standards of accuracy,
               confidentiality, and accountability.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <span className="rounded-full border border-brand-navy/15 bg-surface/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-navy">
-                Private clients
-              </span>
-              <span className="rounded-full border border-brand-orange/25 bg-surface/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-brand-orange">
-                Institutional partners
-              </span>
-            </div>
-          </div>
+          </SectionIntro>
 
           <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry) => (
@@ -880,10 +541,10 @@ export default function HomePage() {
                   </svg>
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-heading text-sm font-bold leading-snug text-brand-navy">
+                  <h3 className="font-heading text-lg font-bold leading-7 text-brand-navy">
                     {industry.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-1 text-base leading-relaxed text-muted-foreground">
                     {industry.body}
                   </p>
                 </div>
@@ -892,8 +553,8 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <Button href="/get-started" variant="accent" size="lg" className="w-full shadow-glow sm:w-auto">
-              Request services
+            <Button href={INQUIRY_HREF} variant="accent" size="lg" className="w-full shadow-glow sm:w-auto">
+              {INQUIRY_LABEL}
             </Button>
           </div>
         </div>
@@ -901,17 +562,12 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden bg-background py-20 sm:py-24">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div>
-            <Badge variant="accent">Leadership</Badge>
-            <h2 className="mt-4 font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-              Our Experts
-            </h2>
-            <div className="section-divider-duo mt-4" aria-hidden />
-            <p className="mt-6 max-w-2xl text-muted-foreground">
+          <SectionIntro heading="Our Experts">
+            <p>
               The professionals who lead LEAF-C’s investigations, training,
               and integrity work.
             </p>
-          </div>
+          </SectionIntro>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {getPublishedExperts()
@@ -919,22 +575,22 @@ export default function HomePage() {
               .map((expert) => (
                 <article
                   key={expert.slug}
-                  className="flex h-full flex-col items-center rounded-2xl bg-surface px-6 py-8 text-center"
+                  className="flex h-full flex-col items-center rounded-2xl bg-surface px-5 py-5 text-center"
                 >
                   <ExpertPhotoPlaceholder
                     name={expert.name}
                     portrait={expert.portrait}
                     photoSrc={expert.photoSrc}
                     fit="cover"
-                    className="h-32 w-32 sm:h-36 sm:w-36"
+                    className="h-24 w-24 sm:h-28 sm:w-28"
                   />
-                  <h3 className="mt-5 font-heading text-lg font-bold text-brand-navy">
+                  <h3 className="mt-3 font-heading text-lg font-bold text-brand-navy">
                     {expert.name}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-brand-orange">
+                    <p className="mt-1 text-sm font-medium text-brand-gold-ink">
                     {expert.title}
                   </p>
-                  <ExpertContactLinks expert={expert} className="mt-4" />
+                  <ExpertContactLinks expert={expert} className="mt-3" />
                 </article>
               ))}
           </div>
@@ -952,16 +608,9 @@ export default function HomePage() {
           className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
           aria-hidden
         />
-        <div
-          className="pointer-events-none absolute -right-24 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-brand-gold/20 blur-3xl"
-          aria-hidden
-        />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div>
-            <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">
-              Newsletter
-            </p>
-            <h2 className="mt-3 font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight sm:text-[2.5rem] sm:leading-[3rem]">
               Stay informed
             </h2>
             <div className="section-divider-duo mt-4" aria-hidden />
@@ -970,7 +619,7 @@ export default function HomePage() {
               account required.
             </p>
           </div>
-          <div className="rounded-3xl bg-warm-white p-6 text-heading shadow-glow sm:p-8">
+          <div className="rounded-2xl bg-warm-white p-6 text-heading sm:p-8">
             <NewsletterSignup />
           </div>
         </div>
@@ -981,10 +630,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <Badge variant="accent" className="mb-4">
-                Get Started
-              </Badge>
-              <h2 className="font-heading text-3xl font-bold text-charcoal sm:text-4xl">
+              <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
                 Ready to use our services?
               </h2>
               <div className="section-divider-duo mt-4" aria-hidden />

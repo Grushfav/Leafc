@@ -8,7 +8,7 @@ import {
   useCmsPoliciesState,
 } from "@/components/cms/usePublishedCms";
 import { cn } from "@/lib/utils";
-import { DIVISION_LINKS, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS } from "@/lib/nav";
+import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS, inquiryLabel } from "@/lib/nav";
 import { policyPublicPath } from "@/lib/cms/types";
 import {
   IconFacebook,
@@ -29,7 +29,7 @@ const defaultCompany = [
   { href: "/insights", label: "Insights" },
   { href: "/experts", label: "Our Experts" },
   { href: "/training", label: "Programmes" },
-  { href: "/get-started", label: "Get Started" },
+  { href: INQUIRY_HREF, label: INQUIRY_LABEL },
   { href: "/login", label: "Staff sign in" },
 ];
 
@@ -54,9 +54,6 @@ export function SiteFooter() {
   const phoneDisplay = cmsFooter?.phoneDisplay ?? SITE_CONTACT.phoneDisplay;
   const phoneHref = cmsFooter?.phoneHref ?? SITE_CONTACT.phoneHref;
   const email = cmsFooter?.email ?? SITE_CONTACT.email;
-  const trustBadges = cmsFooter?.trustBadges?.length
-    ? cmsFooter.trustBadges
-    : ["ISO-Aligned", "Internationally Compliant", "Encrypted Data", "Independent Oversight"];
   const social = cmsFooter?.social?.length
     ? cmsFooter.social
     : SOCIAL_LINKS.map((item) => ({
@@ -95,25 +92,6 @@ export function SiteFooter() {
       aria-busy={holding}
     >
       <div className="h-1 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold" aria-hidden />
-
-      <div className="border-b border-white/10 bg-charcoal-light">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-6 px-4 py-4 sm:gap-10 sm:px-6 lg:px-8">
-          {trustBadges.map((badge) => (
-            <span
-              key={badge}
-              className="flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-wider text-white/70"
-            >
-              <span
-                className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-orange/20 text-[10px] text-brand-orange"
-                aria-hidden
-              >
-                ✓
-              </span>
-              {badge}
-            </span>
-          ))}
-        </div>
-      </div>
 
       <div className="pattern-grid">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -190,7 +168,7 @@ export function SiteFooter() {
                       href={link.href}
                       className="text-sm text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
                     >
-                      {link.label}
+                      {inquiryLabel(link.label)}
                     </Link>
                   </li>
                 ))}

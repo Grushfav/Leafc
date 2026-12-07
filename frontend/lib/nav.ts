@@ -1,6 +1,31 @@
 export const SITE_EXPANSION =
   "Law Enforcement Against Financial Crimes";
 
+export const INQUIRY_LABEL = "Start an inquiry";
+export const INQUIRY_HREF = "/get-started";
+
+const LEGACY_INQUIRY_LABELS = new Set([
+  "contact us",
+  "get started",
+  "request services",
+  "request a consultation",
+]);
+
+/** One label for every public action that opens the same inquiry form. */
+export function inquiryLabel(label?: string | null) {
+  if (!label?.trim()) return INQUIRY_LABEL;
+  return LEGACY_INQUIRY_LABELS.has(label.trim().toLowerCase())
+    ? INQUIRY_LABEL
+    : label;
+}
+
+export const TRUST_BADGES = [
+  "ISO-Aligned",
+  "Internationally Compliant",
+  "Encrypted Data",
+  "Independent Oversight",
+] as const;
+
 export const SITE_CONTACT = {
   location: "Kingston, Jamaica",
   phoneDisplay: "(876) 484-7802",

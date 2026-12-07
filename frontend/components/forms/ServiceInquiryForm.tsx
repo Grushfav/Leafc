@@ -102,7 +102,7 @@ function FormProgressBar({
     <div className={compact ? "mb-5" : "mb-8"}>
       <div className="mb-3 flex items-end justify-between gap-4">
         <div>
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
+          <p className="font-heading text-[13px] font-bold uppercase tracking-[0.2em] text-brand-gold-ink">
             Step {currentStep} of {totalSteps}
           </p>
           <p
@@ -120,10 +120,7 @@ function FormProgressBar({
             compact ? "text-2xl" : "text-3xl",
           )}
         >
-          {progress}
-          <span className={cn("text-brand-orange/70", compact ? "text-base" : "text-lg")}>
-            %
-          </span>
+          {`${progress}%`}
         </p>
       </div>
 
@@ -411,7 +408,7 @@ export function ServiceInquiryForm({
                     <span className="block font-heading text-sm font-semibold leading-tight text-heading">
                       {option.label}
                     </span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                    <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
                       {option.description}
                     </span>
                   </span>
@@ -584,8 +581,9 @@ export function ServiceInquiryForm({
           <Button
             type="button"
             variant="accent"
-            size={compact ? "md" : "lg"}
+            size="lg"
             className="min-w-[140px] flex-1 sm:flex-none"
+            disabled={step === 1 && !fields.serviceInterest}
             onClick={() => goToStep(step + 1)}
           >
             Continue
@@ -594,7 +592,7 @@ export function ServiceInquiryForm({
           <Button
             type="submit"
             variant="accent"
-            size={compact ? "md" : "lg"}
+            size="lg"
             className="min-w-[180px] flex-1 shadow-glow sm:flex-none"
             disabled={isSubmitting}
           >

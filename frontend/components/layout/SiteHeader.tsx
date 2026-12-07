@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useCmsNavState } from "@/components/cms/usePublishedCms";
-import { DIVISION_LINKS, PRIMARY_NAV_LINKS, SITE_EXPANSION } from "@/lib/nav";
+import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION } from "@/lib/nav";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 export function SiteHeader() {
@@ -65,12 +65,12 @@ export function SiteHeader() {
             <p className="font-heading text-[0.9375rem] font-bold tracking-[0.08em] text-brand-navy sm:text-base">
               LEAF-<span className="text-brand-gold">C</span>
             </p>
-            <p className="mt-0.5 font-heading text-[0.5rem] font-medium uppercase leading-tight tracking-[0.12em] text-brand-navy/85 sm:mt-1 sm:text-[0.5625rem]">
+            <p className="mt-0.5 font-heading text-xs font-medium uppercase leading-tight tracking-[0.08em] text-brand-navy/85 sm:mt-1">
               Law Enforcement Against
             </p>
             <div className="mt-px flex items-center gap-1 sm:mt-0.5">
               <span className="h-px w-2.5 shrink-0 bg-brand-gold sm:w-3" aria-hidden />
-              <p className="font-heading text-[0.5rem] font-medium uppercase leading-none tracking-[0.12em] text-brand-navy/85 sm:text-[0.5625rem]">
+              <p className="font-heading text-xs font-medium uppercase leading-none tracking-[0.08em] text-brand-navy/85">
                 Financial Crimes
               </p>
               <span className="h-px w-2.5 shrink-0 bg-brand-gold sm:w-3" aria-hidden />
@@ -148,8 +148,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button href="/get-started" variant="accent" size="sm">
-            Contact us
+          <Button href={INQUIRY_HREF} variant="accent" size="touch">
+            {INQUIRY_LABEL}
           </Button>
           {isReady && user ? (
             <>
@@ -163,10 +163,7 @@ export function SiteHeader() {
           ) : null}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
-          <Button href="/get-started" variant="accent" size="sm">
-            Contact us
-          </Button>
+        <div className="flex items-center md:hidden">
           <button
             type="button"
             className="rounded-lg p-2 text-heading"
@@ -184,6 +181,9 @@ export function SiteHeader() {
           className="border-t border-border-subtle bg-surface px-4 py-4 md:hidden"
           aria-label="Mobile"
         >
+          <Button href={INQUIRY_HREF} variant="accent" size="touch" className="mb-3 w-full">
+            {INQUIRY_LABEL}
+          </Button>
           {primaryLinks.map((link) => (
             <Link
               key={`m-${link.href}-${link.label}`}
