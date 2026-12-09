@@ -404,6 +404,28 @@ h6 {
   }
 }
 
+/* Desktop: static row; marquee only on mobile */
+@media (min-width: 640px) {
+  .cycling-strip.cycling-strip-mobile-only {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow: visible;
+  }
+
+  .cycling-strip.cycling-strip-mobile-only .cycling-strip-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    transform: none;
+  }
+
+  .cycling-strip.cycling-strip-mobile-only .cycling-strip-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cycling-strip-track {
     animation: none;

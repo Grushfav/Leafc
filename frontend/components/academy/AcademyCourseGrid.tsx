@@ -91,16 +91,16 @@ function CourseCover({ course }: { course: AcademyCourse }) {
     <div
       className={
         isFallback
-          ? "relative flex aspect-[2/1] items-center justify-center overflow-hidden bg-brand-navy/5"
-          : "relative aspect-[2/1] overflow-hidden bg-charcoal"
+          ? "relative flex aspect-[5/2] items-center justify-center overflow-hidden bg-brand-navy/5"
+          : "relative aspect-[5/2] overflow-hidden bg-charcoal"
       }
     >
       <CmsImage
         src={src}
         alt=""
         fill
-        className={isFallback ? "object-contain p-5" : "object-cover"}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className={isFallback ? "object-contain p-3" : "object-cover"}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
       />
     </div>
   );
@@ -133,29 +133,31 @@ export function AcademyCourseGrid({
 
   if (variant === "training") {
     return (
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {courses.map((course) => (
           <article
             key={course.code}
-            className="flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface"
+            className="flex h-full flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface"
           >
             <CourseCover course={course} />
-            <div className="flex flex-1 flex-col p-4">
+            <div className="flex flex-1 flex-col p-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-xs font-semibold tracking-wide text-brand-gold-ink">
+                <p className="font-mono text-[11px] font-semibold tracking-wide text-brand-gold-ink">
                   {course.code}
                 </p>
                 <span className="rounded-full bg-brand-navy/8 px-2 py-0.5 font-heading text-[10px] font-semibold uppercase tracking-wide text-brand-navy">
                   {course.level}
                 </span>
               </div>
-              <h3 className="type-h3-card mt-2 text-brand-navy">{course.title}</h3>
+              <h3 className="mt-1.5 font-heading text-base font-semibold leading-snug text-brand-navy">
+                {course.title}
+              </h3>
               {course.description?.trim() ? (
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                   {course.description.trim()}
                 </p>
               ) : null}
-              <div className="mt-auto pt-3">
+              <div className="mt-auto pt-2.5">
                 <CourseMeta
                   dates={course.dates}
                   duration={course.duration}
@@ -171,16 +173,16 @@ export function AcademyCourseGrid({
   }
 
   return (
-    <div className="grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {courses.map((course) => (
         <article
           key={course.code}
-          className="flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-warm-white text-brand-navy shadow-md"
+          className="flex h-full flex-col overflow-hidden rounded-lg border border-white/15 bg-warm-white text-brand-navy shadow-md"
         >
           <CourseCover course={course} />
-          <div className="flex flex-1 flex-col p-4">
+          <div className="flex flex-1 flex-col p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-xs font-semibold tracking-wide text-brand-gold-ink">
+              <p className="font-mono text-[11px] font-semibold tracking-wide text-brand-gold-ink">
                 {course.code}
               </p>
               <span className="rounded-full bg-brand-navy/8 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wide text-brand-navy">
@@ -188,15 +190,17 @@ export function AcademyCourseGrid({
               </span>
             </div>
 
-            <h3 className="type-h3-card mt-2 text-brand-navy">{course.title}</h3>
+            <h3 className="mt-1.5 font-heading text-base font-semibold leading-snug text-brand-navy">
+              {course.title}
+            </h3>
 
             {course.description?.trim() ? (
-              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-brand-navy/65">
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-brand-navy/65">
                 {course.description.trim()}
               </p>
             ) : null}
 
-            <div className="mt-auto flex flex-col gap-3 pt-3">
+            <div className="mt-auto flex flex-col gap-2.5 pt-2.5">
               <CourseMeta
                 dates={course.dates}
                 duration={course.duration}
