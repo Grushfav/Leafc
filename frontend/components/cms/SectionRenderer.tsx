@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
@@ -210,7 +210,7 @@ function renderSection(
             </div>
             {section.mediaUrl ? (
               <div className="relative min-h-64 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
-                <Image
+                <CmsImage
                   src={mediaSrc(section.mediaUrl) ?? section.mediaUrl}
                   alt=""
                   fill
@@ -257,7 +257,7 @@ function renderSection(
             </div>
             {image ? (
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border-subtle">
-                <Image
+                <CmsImage
                   src={image}
                   alt={section.imageAlt ?? ""}
                   fill
@@ -311,7 +311,7 @@ function renderSection(
                   <>
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-warm-cream">
                       {image ? (
-                        <Image
+                        <CmsImage
                           src={image}
                           alt={card.imageAlt ?? card.title}
                           fill
@@ -417,7 +417,7 @@ function renderSection(
                   >
                     <div className="relative aspect-[4/3] bg-warm-cream">
                       {image ? (
-                        <Image
+                        <CmsImage
                           src={image}
                           alt={card.imageAlt ?? card.title}
                           fill

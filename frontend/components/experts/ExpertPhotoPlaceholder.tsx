@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { cn } from "@/lib/utils";
 
 type ExpertPhotoPlaceholderProps = {
@@ -53,7 +53,7 @@ export function ExpertPhotoPlaceholder({
           className,
         )}
       >
-        <Image
+        <CmsImage
           src={photoSrc}
           alt={name}
           fill

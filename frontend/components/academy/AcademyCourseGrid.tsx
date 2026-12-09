@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { useCmsResource } from "@/components/cms/useCmsResource";
 import { Button } from "@/components/ui/Button";
 import {
@@ -95,7 +95,7 @@ function CourseCover({ course }: { course: AcademyCourse }) {
           : "relative aspect-[2/1] overflow-hidden bg-charcoal"
       }
     >
-      <Image
+      <CmsImage
         src={src}
         alt=""
         fill

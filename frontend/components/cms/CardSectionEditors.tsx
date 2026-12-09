@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -158,7 +158,7 @@ export function CardGridEditor({
             />
             {thumb ? (
               <div className="relative h-28 w-44 overflow-hidden rounded-lg border">
-                <Image src={thumb} alt="" fill className="object-cover" />
+                <CmsImage src={thumb} alt="" fill className="object-cover" />
               </div>
             ) : null}
             <div>
@@ -249,7 +249,7 @@ export function PhotoCardsEditor({
             />
             {thumb ? (
               <div className="relative h-28 w-44 overflow-hidden rounded-lg border">
-                <Image src={thumb} alt="" fill className="object-cover" />
+                <CmsImage src={thumb} alt="" fill className="object-cover" />
               </div>
             ) : null}
             <input

@@ -19,7 +19,25 @@ type CmsGlobalContent =
   | PoliciesContent
   | SiteNoticeContent;
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(
+  /\/+$/,
+  "",
+);
+
+/**
+ * Host that serves `/uploads/...` (API origin by default).
+ * Use NEXT_PUBLIC_UPLOADS_BASE_URL when uploads live on a CDN/S3 public host
+ * or when NEXT_PUBLIC_API_URL includes a path prefix like `/v1` / `/api`.
+ */
+function uploadsBaseUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_UPLOADS_BASE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+  try {
+    return new URL(API_URL).origin;
+  } catch {
+    return API_URL;
+  }
+}
 
 async function parseJson<T>(response: Response): Promise<T> {
   const data = (await response.json()) as T | AuthError;
@@ -37,15 +55,36 @@ function authHeaders(token?: string | null): HeadersInit {
   return headers;
 }
 
+/**
+ * Turn CMS media paths into browser-loadable URLs for the static frontend.
+ * - Absolute http(s) / data URLs are returned unchanged (S3/R2 public URLs).
+ * - `/uploads/...` is prefixed with the API/uploads origin (not the API path).
+ * - Other site-relative paths (`/gallery/...`) stay relative to the frontend.
+ */
 export function resolveCmsAssetUrl(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
-  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/")) {
-    if (url.startsWith("/uploads/")) {
-      return `${API_URL}${url}`;
-    }
-    return url;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+
+  if (
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith("blob:")
+  ) {
+    return trimmed;
   }
-  return url;
+
+  if (trimmed.startsWith("/uploads/") || trimmed.startsWith("uploads/")) {
+    const path = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+    return `${uploadsBaseUrl()}${path}`;
+  }
+
+  if (trimmed.startsWith("/")) {
+    return trimmed;
+  }
+
+  return trimmed;
 }
 
 export async function fetchPublishedCmsPage(

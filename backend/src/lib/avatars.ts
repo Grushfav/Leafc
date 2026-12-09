@@ -5,6 +5,7 @@ import path from "node:path";
 import type { NextFunction, Request, Response } from "express";
 import multer from "multer";
 import {
+  absoluteLocalUploadUrl,
   deleteStoredObject,
   storeUploadedFile,
 } from "./object-storage.js";
@@ -69,7 +70,7 @@ export function parseAvatarUpload(
 }
 
 export function avatarPublicUrl(filename: string) {
-  return `${AVATAR_PUBLIC_PREFIX}${filename}`;
+  return absoluteLocalUploadUrl(`${AVATAR_PUBLIC_PREFIX}${filename}`);
 }
 
 export function avatarObjectKey(filename: string) {

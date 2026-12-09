@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
@@ -1271,7 +1271,7 @@ function ExpertFields({
         <p className="text-sm font-medium">Photo</p>
         {photo ? (
           <div className="relative h-40 w-32 overflow-hidden rounded-lg border">
-            <Image src={photo} alt="" fill className="object-cover" />
+            <CmsImage src={photo} alt="" fill className="object-cover" />
           </div>
         ) : null}
         <input

@@ -6,7 +6,7 @@
  * Only editable copy/media from the section document is injected.
  */
 
-import Image from "next/image";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
@@ -162,7 +162,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
               </div>
               {image ? (
                 <div className="relative aspect-[735/414] max-h-[414px] w-full bg-charcoal">
-                  <Image
+                  <CmsImage
                     src={image}
                     alt={section.imageAlt ?? ""}
                     fill

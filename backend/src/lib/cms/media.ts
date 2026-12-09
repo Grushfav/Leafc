@@ -3,7 +3,10 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { NextFunction, Request, Response } from "express";
 import multer from "multer";
-import { storeUploadedFile } from "../object-storage.js";
+import {
+  absoluteLocalUploadUrl,
+  storeUploadedFile,
+} from "../object-storage.js";
 
 export const CMS_MEDIA_DIR = path.join(process.cwd(), "uploads", "cms");
 export const CMS_MEDIA_PUBLIC_PREFIX = "/uploads/cms/";
@@ -64,7 +67,7 @@ export function parseCmsMediaUpload(
 }
 
 export function cmsMediaPublicUrl(filename: string) {
-  return `${CMS_MEDIA_PUBLIC_PREFIX}${filename}`;
+  return absoluteLocalUploadUrl(`${CMS_MEDIA_PUBLIC_PREFIX}${filename}`);
 }
 
 export function cmsMediaObjectKey(filename: string) {

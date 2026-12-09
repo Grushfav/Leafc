@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { CmsImage } from "@/components/cms/CmsImage";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
 import { cn } from "@/lib/utils";
 
@@ -158,7 +158,7 @@ export function PhotoCoverflowGallery({
                 onClick={() => go(-1)}
                 className="absolute left-0 z-10 hidden h-[78%] w-[18%] overflow-hidden rounded-xl opacity-70 transition hover:opacity-95 sm:block"
               >
-                <Image
+                <CmsImage
                   src={prev.src}
                   alt=""
                   fill
@@ -172,7 +172,7 @@ export function PhotoCoverflowGallery({
             ) : null}
 
             <div className="relative z-20 h-full w-full max-w-3xl overflow-hidden rounded-xl border-2 border-brand-gold shadow-xl sm:w-[64%]">
-              <Image
+              <CmsImage
                 src={current.src}
                 alt={current.imageAlt || current.title || ""}
                 fill
@@ -206,7 +206,7 @@ export function PhotoCoverflowGallery({
                 onClick={() => go(1)}
                 className="absolute right-0 z-10 hidden h-[78%] w-[18%] overflow-hidden rounded-xl opacity-70 transition hover:opacity-95 sm:block"
               >
-                <Image
+                <CmsImage
                   src={next.src}
                   alt=""
                   fill
@@ -273,7 +273,7 @@ export function PhotoCoverflowGallery({
                     : "border-transparent opacity-70 hover:opacity-100",
                 )}
               >
-                <Image
+                <CmsImage
                   src={slide.src}
                   alt=""
                   fill

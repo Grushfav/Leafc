@@ -110,10 +110,26 @@ export function isObjectStorageEnabled() {
   return getStorage().config !== null;
 }
 
+function localUploadsPublicBase(): string | undefined {
+  const value = firstEnv(
+    "PUBLIC_API_URL",
+    "API_PUBLIC_URL",
+    "UPLOADS_PUBLIC_BASE_URL",
+  );
+  return value ? stripTrailingSlash(value) : undefined;
+}
+
+/** Absolute or relative public URL for a local `/uploads/...` path. */
+export function absoluteLocalUploadUrl(relativePath: string) {
+  const path = relativePath.startsWith("/") ? relativePath : `/${relativePath}`;
+  const base = localUploadsPublicBase();
+  return base ? `${base}${path}` : path;
+}
+
 export function publicUrlForKey(key: string) {
   const { config } = getStorage();
   if (!config) {
-    return `/uploads/${key.replace(/^\/+/, "")}`;
+    return absoluteLocalUploadUrl(`/uploads/${key.replace(/^\/+/, "")}`);
   }
   return `${config.publicBaseUrl}/${key.replace(/^\/+/, "")}`;
 }
