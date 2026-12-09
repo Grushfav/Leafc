@@ -1,6 +1,7 @@
 "use client";
 
 import { useCmsFooterState } from "@/components/cms/usePublishedCms";
+import { CyclingStrip } from "@/components/ui/CyclingStrip";
 import { TRUST_BADGES } from "@/lib/nav";
 
 export function TrustStrip() {
@@ -14,22 +15,25 @@ export function TrustStrip() {
       aria-label="Trust"
       className="border-b border-border-subtle bg-warm-cream"
     >
-      <ul className="content-shell flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-4">
-        {badges.map((badge) => (
-          <li
-            key={badge}
-            className="type-eyebrow flex items-center gap-2 text-brand-navy"
-          >
-            <span
-              className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-navy text-[10px] text-white"
-              aria-hidden
-            >
-              ✓
-            </span>
-            {badge}
-          </li>
-        ))}
-      </ul>
+      <div className="py-4">
+        <CyclingStrip
+          items={badges}
+          gapClassName="gap-x-10"
+          durationSeconds={32}
+          itemClassName="type-eyebrow flex items-center gap-2 text-brand-navy"
+          renderItem={(badge) => (
+            <>
+              <span
+                className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-navy text-[10px] text-white"
+                aria-hidden
+              >
+                ✓
+              </span>
+              {badge}
+            </>
+          )}
+        />
+      </div>
     </section>
   );
 }

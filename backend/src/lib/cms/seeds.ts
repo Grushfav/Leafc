@@ -437,6 +437,65 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             ],
           },
           {
+            id: id("about-how-we-work"),
+            type: "cardGrid",
+            label: "Process",
+            heading: "How we work",
+            paragraph:
+              "Every engagement follows the same sequence. Scope and depth vary with the matter; the structure does not.",
+            cards: [
+              {
+                id: id("about-step-intake"),
+                title: "Confidential intake",
+                body: "A first conversation to understand the issue, who needs to be involved, and whether we are the right firm. No account required. You receive a written proposal before any fees.",
+              },
+              {
+                id: id("about-step-scope"),
+                title: "Scope and assign",
+                body: "We name the leading division, agree deliverables and confidentiality in writing, and confirm no paid work starts until that proposal is accepted.",
+              },
+              {
+                id: id("about-step-deliver"),
+                title: "Deliver and brief",
+                body: "Findings are communicated through clear reports, briefings, or training outcomes — work that can be explained under later review.",
+              },
+            ],
+          },
+          {
+            id: id("about-divisions"),
+            type: "cardGrid",
+            label: "Practice areas",
+            heading: "Our divisions",
+            paragraph:
+              "Four specialist units. Engagements are led by the division that fits the issue; more than one can be agreed before work begins.",
+            cards: [
+              {
+                id: id("about-div-consult"),
+                title: "Consultancy",
+                href: "/consultancy",
+                body: "Advisory, compliance frameworks, risk assessment, and governance support.",
+              },
+              {
+                id: id("about-div-ops"),
+                title: "Operations",
+                href: "/operations",
+                body: "Investigations, intelligence, digital forensics, and verification.",
+              },
+              {
+                id: id("about-div-train"),
+                title: "Training",
+                href: "/training",
+                body: "Structured programmes with case work and a LEAF-C certificate.",
+              },
+              {
+                id: id("about-div-poly"),
+                title: "Polygraph & Integrity",
+                href: "/polygraph",
+                body: "Certified examiners, documented protocol, and confidential reporting.",
+              },
+            ],
+          },
+          {
             id: id("about-experts"),
             type: "experts",
             heading: "Leadership",
@@ -644,5 +703,120 @@ export function upgradeHomeContent(current: unknown): PageContent {
   if (gallery && galleryIndex >= 0) {
     next.sections[galleryIndex] = gallery as PageContent["sections"][number];
   }
+  return next;
+}
+
+function aboutHasProcessAndDivisions(sections: unknown[]): boolean {
+  const cardGrids = sections.filter(
+    (section) =>
+      section &&
+      typeof section === "object" &&
+      (section as { type?: string }).type === "cardGrid",
+  ) as Array<{ heading?: string; label?: string }>;
+  const hasHowWeWork = cardGrids.some((section) =>
+    String(section.heading ?? "")
+      .toLowerCase()
+      .includes("how we work"),
+  );
+  const hasDivisions = cardGrids.some((section) => {
+    const heading = String(section.heading ?? "").toLowerCase();
+    const label = String(section.label ?? "").toLowerCase();
+    return heading.includes("division") || label.includes("practice");
+  });
+  return hasHowWeWork && hasDivisions;
+}
+
+/** True when a stored About draft is missing How we work / Our divisions grids. */
+export function isIncompleteAboutContent(content: unknown): boolean {
+  if (!content || typeof content !== "object") return true;
+  const sections = (content as { sections?: unknown }).sections;
+  if (!Array.isArray(sections) || sections.length < 5) return true;
+  return !aboutHasProcessAndDivisions(sections);
+}
+
+/**
+ * Rebuild About from the full seed while preserving customized hero / text / experts.
+ */
+export function upgradeAboutContent(current: unknown): PageContent {
+  const full = seedPageContent("about");
+  if (!current || typeof current !== "object") return full;
+  const sections = (current as { sections?: unknown[] }).sections;
+  if (!Array.isArray(sections)) return full;
+
+  const next = structuredClone(full);
+
+  const hero = sections.find(
+    (section) =>
+      section &&
+      typeof section === "object" &&
+      (section as { type?: string }).type === "hero",
+  );
+  if (hero) {
+    const heroIndex = next.sections.findIndex((section) => section.type === "hero");
+    if (heroIndex >= 0) {
+      next.sections[heroIndex] = hero as PageContent["sections"][number];
+    }
+  }
+
+  const richTexts = sections.filter(
+    (section) =>
+      section &&
+      typeof section === "object" &&
+      (section as { type?: string }).type === "richText",
+  ) as Array<Extract<PageContent["sections"][number], { type: "richText" }>>;
+
+  for (const rich of richTexts) {
+    const heading = String(rich.heading ?? "").toLowerCase();
+    const targetIndex = next.sections.findIndex((section) => {
+      if (section.type !== "richText") return false;
+      const seedHeading = String(section.heading ?? "").toLowerCase();
+      if (heading === "mission" || seedHeading === "mission") {
+        return seedHeading === "mission" && heading === "mission";
+      }
+      return seedHeading === heading || (heading.includes("who we") && seedHeading.includes("who we"));
+    });
+    if (targetIndex >= 0) {
+      next.sections[targetIndex] = {
+        ...(next.sections[targetIndex] as Extract<
+          PageContent["sections"][number],
+          { type: "richText" }
+        >),
+        ...rich,
+      };
+    }
+  }
+
+  const existingGrids = sections.filter(
+    (section) =>
+      section &&
+      typeof section === "object" &&
+      (section as { type?: string }).type === "cardGrid",
+  ) as Array<Extract<PageContent["sections"][number], { type: "cardGrid" }>>;
+
+  for (const grid of existingGrids) {
+    const heading = String(grid.heading ?? "").toLowerCase();
+    const targetIndex = next.sections.findIndex((section) => {
+      if (section.type !== "cardGrid") return false;
+      const seedHeading = String(section.heading ?? "").toLowerCase();
+      if (heading.includes("how we work")) return seedHeading.includes("how we work");
+      if (heading.includes("division")) return seedHeading.includes("division");
+      return false;
+    });
+    if (targetIndex >= 0) {
+      next.sections[targetIndex] = grid;
+    }
+  }
+
+  const experts = sections.find(
+    (section) =>
+      section &&
+      typeof section === "object" &&
+      (section as { type?: string }).type === "experts",
+  );
+  const expertsIndex = next.sections.findIndex((section) => section.type === "experts");
+  if (experts && expertsIndex >= 0) {
+    next.sections[expertsIndex] = experts as PageContent["sections"][number];
+  }
+
   return next;
 }

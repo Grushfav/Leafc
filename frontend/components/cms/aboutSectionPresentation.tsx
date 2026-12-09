@@ -3,7 +3,7 @@
 /**
  * Fixed visual chrome for the About page CMS sections.
  * Mission band, process list, division links, and office strip are design-locked.
- * Editable CMS copy feeds hero, mission, who-we-are, and leadership.
+ * Editable CMS copy feeds hero, mission, who-we-are, how we work, divisions, and leadership.
  */
 
 import Link from "next/link";
@@ -19,116 +19,24 @@ function mediaSrc(url?: string) {
   return resolveCmsAssetUrl(url);
 }
 
-const HOW_WE_WORK = [
-  {
-    title: "Confidential intake",
-    body: "A first conversation to understand the issue, who needs to be involved, and whether we are the right firm. No account required. You receive a written proposal before any fees.",
-  },
-  {
-    title: "Scope and assign",
-    body: "We name the leading division, agree deliverables and confidentiality in writing, and confirm no paid work starts until that proposal is accepted.",
-  },
-  {
-    title: "Deliver and brief",
-    body: "Findings are communicated through clear reports, briefings, or training outcomes — work that can be explained under later review.",
-  },
-] as const;
+function isHowWeWorkSection(section: Extract<Section, { type: "cardGrid" }>) {
+  return String(section.heading ?? "")
+    .toLowerCase()
+    .includes("how we work");
+}
 
-const DIVISION_COPY = [
-  {
-    href: "/consultancy",
-    title: "Consultancy",
-    body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-  },
-  {
-    href: "/operations",
-    title: "Operations",
-    body: "Investigations, intelligence, digital forensics, and verification.",
-  },
-  {
-    href: "/training",
-    title: "Training",
-    body: "Structured programmes with case work and a LEAF-C certificate.",
-  },
-  {
-    href: "/polygraph",
-    title: "Polygraph & Integrity",
-    body: "Certified examiners, documented protocol, and confidential reporting.",
-  },
-] as const;
-
-function ProcessAndDivisions() {
-  return (
-    <>
-      <p className="type-eyebrow text-brand-gold-ink">Process</p>
-      <h2 className="type-h2 mt-4 text-brand-navy">How we work</h2>
-      <p className="type-lead measure mt-6 text-muted-foreground">
-        Every engagement follows the same sequence. Scope and depth vary with the
-        matter; the structure does not.
-      </p>
-      <ol className="mt-10 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
-        {HOW_WE_WORK.map((item, index) => (
-          <li
-            key={item.title}
-            className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-8"
-          >
-            <p className="type-stat text-[2rem] text-brand-gold-ink sm:text-[2.5rem]">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <div>
-              <h3 className="type-h3-card text-brand-navy">
-                {item.title}
-              </h3>
-              <p className="type-body mt-2 text-muted-foreground">
-                {item.body}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <p className="type-eyebrow mt-16 text-brand-gold-ink">Practice areas</p>
-      <h2 className="type-h2 mt-4 text-brand-navy">Our divisions</h2>
-      <p className="type-body measure mt-4 text-muted-foreground">
-        Four specialist units. Engagements are led by the division that fits the
-        issue; more than one can be agreed before work begins.
-      </p>
-      <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
-        {DIVISION_COPY.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="group flex items-baseline justify-between gap-6 py-5 transition-colors"
-            >
-              <span className="min-w-0">
-                <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
-                  {item.title}
-                </span>
-                <span className="type-body mt-1 block text-muted-foreground">
-                  {item.body}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="shrink-0 text-brand-gold-ink transition-transform group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
+function isDivisionsSection(section: Extract<Section, { type: "cardGrid" }>) {
+  const heading = String(section.heading ?? "").toLowerCase();
+  const label = String(section.label ?? "").toLowerCase();
+  return heading.includes("division") || label.includes("practice");
 }
 
 function PublicOffice() {
   return (
     <section className="mt-16 border-t border-border-subtle pt-12">
-      <h2 className="font-heading text-2xl font-bold text-brand-navy">
-        Public office
-      </h2>
-      <p className="mt-2 font-heading text-lg font-semibold text-heading">
+      <p className="type-eyebrow text-brand-gold-ink">Contact</p>
+      <h2 className="type-h3 mt-4 text-brand-navy">Public office</h2>
+      <p className="mt-2 font-sans text-lg font-semibold text-heading">
         {SITE_EXPANSION}
       </p>
       <address className="mt-3 not-italic text-sm leading-relaxed text-muted-foreground">
@@ -239,17 +147,108 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
         </section>
       );
     }
+    case "cardGrid": {
+      if (isHowWeWorkSection(section)) {
+        return (
+          <section key={section.id} className="bg-background section-pad">
+            <div className="content-shell">
+              <p className="type-eyebrow text-brand-gold-ink">
+                {section.label || "Process"}
+              </p>
+              <h2 className="type-h2 mt-4 text-brand-navy">
+                {section.heading || "How we work"}
+              </h2>
+              {section.paragraph ? (
+                <p className="type-lead measure mt-6 text-muted-foreground">
+                  {section.paragraph}
+                </p>
+              ) : null}
+              <ol className="mt-10 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+                {section.cards.map((item, index) => (
+                  <li
+                    key={item.id}
+                    className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-8"
+                  >
+                    <p className="type-stat text-[2rem] text-brand-gold-ink sm:text-[2.5rem]">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <div>
+                      <h3 className="type-h3-card text-brand-navy">
+                        {item.title}
+                      </h3>
+                      {item.body ? (
+                        <p className="type-body mt-2 text-muted-foreground">
+                          {item.body}
+                        </p>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      }
+
+      if (isDivisionsSection(section)) {
+        return (
+          <section key={section.id} className="bg-background section-pad">
+            <div className="content-shell">
+              <p className="type-eyebrow text-brand-gold-ink">
+                {section.label || "Practice areas"}
+              </p>
+              <h2 className="type-h2 mt-4 text-brand-navy">
+                {section.heading || "Our divisions"}
+              </h2>
+              {section.paragraph ? (
+                <p className="type-body measure mt-4 text-muted-foreground">
+                  {section.paragraph}
+                </p>
+              ) : null}
+              <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+                {section.cards.map((item) => {
+                  const href = item.href || "#";
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        href={href}
+                        className="group flex items-baseline justify-between gap-6 py-5 transition-colors"
+                      >
+                        <span className="min-w-0">
+                          <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
+                            {item.title}
+                          </span>
+                          {item.body ? (
+                            <span className="type-body mt-1 block text-muted-foreground">
+                              {item.body}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span
+                          aria-hidden
+                          className="shrink-0 text-brand-gold-ink transition-transform group-hover:translate-x-1"
+                        >
+                          →
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+      }
+
+      return null;
+    }
     case "experts": {
       const visible = experts.filter((expert) => expert.published).slice(0, 6);
       return (
-        <div
-          key={section.id}
-          className="content-shell section-pad"
-        >
-          <ProcessAndDivisions />
+        <div key={section.id} className="content-shell section-pad">
           {visible.length > 0 ? (
             <>
-              <p className="type-eyebrow mt-16 text-brand-gold-ink">People</p>
+              <p className="type-eyebrow text-brand-gold-ink">People</p>
               <h2 className="type-h2 mt-4 text-brand-navy">
                 {section.heading || "Leadership"}
               </h2>
@@ -315,6 +314,7 @@ export function usesAboutPresentation(section: Section): boolean {
   return (
     section.type === "hero" ||
     section.type === "richText" ||
+    section.type === "cardGrid" ||
     section.type === "experts"
   );
 }

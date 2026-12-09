@@ -363,6 +363,59 @@ h6 {
   }
 }
 
+/* Infinite horizontal strip (trust badges, standards, etc.) */
+.cycling-strip {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.cycling-strip-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation-name: cycling-strip-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.cycling-strip:hover .cycling-strip-track {
+  animation-play-state: paused;
+}
+
+@keyframes cycling-strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycling-strip-track {
+    animation: none;
+  }
+
+  .cycling-strip {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow-x: auto;
+  }
+}
+
 /* Card hover lift */
 .hover-lift {
   transition:

@@ -35,9 +35,13 @@ export function sectionDisplayName(section: Section, slug?: CmsPageSlug): string
   }
 
   if (section.type === "cardGrid") {
+    if (heading?.toLowerCase().includes("how we work")) {
+      return heading || "How we work";
+    }
     if (heading?.toLowerCase().includes("industr")) return "Industries";
     if (
       label?.toLowerCase() === "services" ||
+      label?.toLowerCase().includes("practice") ||
       heading?.toLowerCase().includes("division")
     ) {
       return heading || "Our Divisions";

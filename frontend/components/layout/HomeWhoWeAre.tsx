@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { CyclingStrip } from "@/components/ui/CyclingStrip";
 
 export const HOME_DISCIPLINES = [
   "Investigations",
@@ -164,20 +165,20 @@ export function HomeWhoWeAre({
 
       {panel.footerTitle || panel.footerItems?.length ? (
         <div className="mt-12 bg-charcoal">
-          <div className="content-shell flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <div className="content-shell flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-8">
             {panel.footerTitle ? (
               <p className="type-eyebrow shrink-0 text-brand-gold">
                 {panel.footerTitle}
               </p>
             ) : null}
             {panel.footerItems?.length ? (
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {panel.footerItems.map((item) => (
-                  <li key={item} className="text-sm font-medium text-white/85">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <CyclingStrip
+                items={panel.footerItems}
+                className="min-w-0 flex-1"
+                gapClassName="gap-x-8"
+                durationSeconds={26}
+                itemClassName="text-sm font-medium text-white/85"
+              />
             ) : null}
           </div>
         </div>

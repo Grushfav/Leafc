@@ -14,8 +14,10 @@ import {
   DEFAULT_NAV,
   DEFAULT_NOTICE,
   isCmsPageSlug,
+  isIncompleteAboutContent,
   isIncompleteHomeContent,
   seedPageContent,
+  upgradeAboutContent,
   upgradeHomeContent,
 } from "../lib/cms/seeds.js";
 import type {
@@ -124,8 +126,14 @@ export async function ensurePageDraft(slug: string, userId?: number) {
     .limit(1);
 
   if (existing) {
-    if (slug === "home" && isIncompleteHomeContent(existing.draftContent)) {
-      const upgraded = upgradeHomeContent(existing.draftContent);
+    const needsHomeUpgrade =
+      slug === "home" && isIncompleteHomeContent(existing.draftContent);
+    const needsAboutUpgrade =
+      slug === "about" && isIncompleteAboutContent(existing.draftContent);
+    if (needsHomeUpgrade || needsAboutUpgrade) {
+      const upgraded = needsHomeUpgrade
+        ? upgradeHomeContent(existing.draftContent)
+        : upgradeAboutContent(existing.draftContent);
       // Upgrade draft only — never push upgrades into publishedContent on a read path.
       const [updated] = await db
         .update(cmsPages)

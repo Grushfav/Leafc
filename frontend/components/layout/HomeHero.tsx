@@ -217,7 +217,7 @@ export function HomeHero({
       />
 
       <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
-        <div className="hero-card max-w-2xl rounded-2xl bg-warm-white/30 p-5 shadow-lg backdrop-blur-md sm:p-7 lg:max-w-xl">
+        <div className="hero-card max-w-2xl rounded-2xl bg-warm-white/10 p-5 shadow-lg backdrop-blur-sm sm:p-7 lg:max-w-xl">
           {label ? (
             <Badge variant="accent" className="mb-5">
               {label}

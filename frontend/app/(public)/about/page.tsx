@@ -143,66 +143,74 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="content-shell section-pad">
-        <p className="type-eyebrow text-brand-gold-ink">Process</p>
-        <h2 className="type-h2 mt-4 text-brand-navy">How we work</h2>
-        <p className="type-lead measure mt-6 text-muted-foreground">
-          Every engagement follows the same sequence. Scope and depth vary with
-          the matter; the structure does not.
-        </p>
-        <ol className="mt-10 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
-          {howWeWork.map((item, index) => (
-            <li key={item.title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-8">
-              <p className="type-stat text-[2rem] text-brand-gold-ink sm:text-[2.5rem]">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div>
-                <h3 className="type-h3-card text-brand-navy">
-                  {item.title}
-                </h3>
-                <p className="type-body mt-2 text-muted-foreground">
-                  {item.body}
+      <section className="bg-background section-pad">
+        <div className="content-shell">
+          <p className="type-eyebrow text-brand-gold-ink">Process</p>
+          <h2 className="type-h2 mt-4 text-brand-navy">How we work</h2>
+          <p className="type-lead measure mt-6 text-muted-foreground">
+            Every engagement follows the same sequence. Scope and depth vary with
+            the matter; the structure does not.
+          </p>
+          <ol className="mt-10 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+            {howWeWork.map((item, index) => (
+              <li key={item.title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-8">
+                <p className="type-stat text-[2rem] text-brand-gold-ink sm:text-[2.5rem]">
+                  {String(index + 1).padStart(2, "0")}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <p className="type-eyebrow mt-16 text-brand-gold-ink">Practice areas</p>
-        <h2 className="type-h2 mt-4 text-brand-navy">Our divisions</h2>
-        <p className="type-body measure mt-4 text-muted-foreground">
-          Four specialist units. Engagements are led by the division that fits
-          the issue; more than one can be agreed before work begins.
-        </p>
-        <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
-          {divisionCopy.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="group flex items-baseline justify-between gap-6 py-5 transition-colors"
-              >
-                <span className="min-w-0">
-                  <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
+                <div>
+                  <h3 className="type-h3-card text-brand-navy">
                     {item.title}
-                  </span>
-                  <span className="type-body mt-1 block text-muted-foreground">
+                  </h3>
+                  <p className="type-body mt-2 text-muted-foreground">
                     {item.body}
-                  </span>
-                </span>
-                <span
-                  aria-hidden
-                  className="shrink-0 text-brand-gold-ink transition-transform group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
+      <section className="bg-background section-pad">
+        <div className="content-shell">
+          <p className="type-eyebrow text-brand-gold-ink">Practice areas</p>
+          <h2 className="type-h2 mt-4 text-brand-navy">Our divisions</h2>
+          <p className="type-body measure mt-4 text-muted-foreground">
+            Four specialist units. Engagements are led by the division that fits
+            the issue; more than one can be agreed before work begins.
+          </p>
+          <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+            {divisionCopy.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group flex items-baseline justify-between gap-6 py-5 transition-colors"
+                >
+                  <span className="min-w-0">
+                    <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
+                      {item.title}
+                    </span>
+                    <span className="type-body mt-1 block text-muted-foreground">
+                      {item.body}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-brand-gold-ink transition-transform group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="content-shell section-pad">
         {experts.length > 0 ? (
           <>
-            <p className="type-eyebrow mt-16 text-brand-gold-ink">People</p>
+            <p className="type-eyebrow text-brand-gold-ink">People</p>
             <h2 className="type-h2 mt-4 text-brand-navy">Leadership</h2>
             <div className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
               {experts.map((expert) => (
