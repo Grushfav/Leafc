@@ -116,8 +116,10 @@ export const DEFAULT_EXPERTS: ExpertDraft[] = [
     initials: "SH",
     title: "Director, Training",
     portrait: "female",
-    published: false,
+    published: true,
     sortOrder: 1,
+    summary:
+      "Leads LEAF-C Academy programmes and professional education across investigations, integrity, and financial crime.",
   },
   {
     slug: "jemar-bailey",
@@ -125,8 +127,10 @@ export const DEFAULT_EXPERTS: ExpertDraft[] = [
     initials: "JB",
     title: "Director, Intelligence and Investigations",
     portrait: "male",
-    published: false,
+    published: true,
     sortOrder: 2,
+    summary:
+      "Leads intelligence and investigative work across internal inquiries, financial crime, and operational case support.",
   },
 ];
 
@@ -186,8 +190,8 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "About",
             heading: "Who we are",
             paragraphs: [
-              "LEAF-C brings together experience in investigations, financial crime, compliance, intelligence, polygraph, digital forensics and professional education. The company was established to help organisations strengthen prevention, improve investigative readiness and make defensible decisions based on reliable information.",
-              "Our work serves organisations that require specialist capability without maintaining every discipline internally. We define the scope of each engagement, assign appropriate expertise and communicate findings through clear reports, briefings or training outcomes.",
+              "We help organisations strengthen prevention, improve investigative readiness, and decide with reliable information.",
+              "We serve organisations that need specialist capability without maintaining every discipline internally — defining the scope, assigning the right expertise, and reporting through clear findings, briefings, or training outcomes.",
             ],
             sidePanel: {
               stats: [
@@ -201,7 +205,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
                   label: "Combined years of experience",
                 },
               ],
-              footerTitle: "Certified examiners",
+              footerTitle: "Examination standards",
               footerItems: [
                 "UK Polygraph Association",
                 "American Polygraph Association (APA)",
@@ -215,63 +219,39 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Services",
             heading: "Our Divisions",
             paragraph:
-              "Multidisciplinary investigative, advisory, and training solutions for public and private sector clients worldwide.",
+              "Four practices. Engagements are led by the unit that fits the matter.",
             cards: [
               {
                 id: id("svc-consult"),
-                title: "Consultancy and Advisory",
+                title: "Consultancy",
                 href: "/consultancy",
                 image: "/services-consulting.png",
                 imageAlt: "Professional consultants in a partnership meeting",
-                accent: "navy",
-                items: [
-                  "Anti-fraud and compliance frameworks",
-                  "Risk assessments and audits",
-                  "Policy advisory and governance support",
-                  "Due diligence and whistleblower systems",
-                ],
+                body: "Advisory, compliance frameworks, risk assessment, and governance support.",
               },
               {
                 id: id("svc-ops"),
-                title: "Investigations and Operations",
+                title: "Operations",
                 href: "/operations",
                 image: "/services-investigation.jpeg",
                 imageAlt: "Investigator reviewing evidence",
-                accent: "orange",
-                items: [
-                  "Internal and insurance investigations",
-                  "Intelligence and surveillance",
-                  "Digital forensics and data analysis",
-                  "Background checks and verification",
-                ],
+                body: "Investigations, intelligence, digital forensics, and verification.",
               },
               {
                 id: id("svc-train"),
-                title: "Training and Capacity Building",
+                title: "Training",
                 href: "/training",
                 image: "/services-training.png",
                 imageAlt: "Professional training session",
-                accent: "bronze",
-                items: [
-                  "Certified professional training programmes",
-                  "Polygraph examiner training",
-                  "Digital forensics courses",
-                  "Regional academic partnerships",
-                ],
+                body: "Structured programmes with case work and a LEAF-C certificate.",
               },
               {
                 id: id("svc-polygraph"),
-                title: "Polygraph & Integrity Testing Unit",
+                title: "Polygraph & Integrity",
                 href: "/polygraph",
                 image: "/polygraph-lie-detector.jpeg",
                 imageAlt: "Certified polygraph lie detector examination equipment",
-                accent: "navy",
-                items: [
-                  "Pre-Employment Screening",
-                  "Integrity & Trust Assessments",
-                  "Investigative Examinations",
-                  "Post-Incident Verification",
-                ],
+                body: "Certified examiners, documented protocol, and confidential reporting.",
               },
             ],
           },
@@ -333,7 +313,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Training & Capacity Building",
             heading: "LEAF-C Academy",
             paragraph:
-              "Structured programmes in investigations, integrity, and financial crime, with case work and a LEAF-C certificate.",
+              "Structured programmes for professionals and institutions — investigations, integrity, and financial crime, with case work and a LEAF-C certificate.",
             buttonLabel: "View upcoming programmes",
             buttonHref: "/training",
           },
@@ -435,23 +415,31 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
           {
             id: id("about-hero"),
             type: "hero",
-            label: "About LEAF-C",
-            heading: "Integrity-led investigations and capacity building",
+            heading: "Law Enforcement Against Financial Crimes",
             paragraph:
-              "We help institutions prevent, detect, and respond to financial crime and integrity risks.",
+              "Specialist investigative, compliance, training, and integrity services for organisations that need capability without maintaining every discipline internally.",
+          },
+          {
+            id: id("about-mission"),
+            type: "richText",
+            heading: "Mission",
+            paragraphs: [
+              "Our mission is to give governments, enterprises, and justice partners clear, defensible findings and capability — through disciplined investigation, compliance advice, professional training, and integrity testing — so they can decide and act with confidence.",
+            ],
           },
           {
             id: id("about-body"),
             type: "richText",
             heading: "Who we are",
             paragraphs: [
-              "LEAF-C brings together investigators, trainers, and advisors experienced in law enforcement, corporate investigations, and professional education.",
+              "LEAF-C was established in Kingston, Jamaica to put specialist investigative and integrity capability within reach of private clients, companies, government agencies, and institutions that cannot — or should not — carry every discipline alone.",
+              "Engagements are led by the division that fits the issue. Inquiries are confidential from first contact. We respond within two business days.",
             ],
           },
           {
             id: id("about-experts"),
             type: "experts",
-            heading: "Leadership team",
+            heading: "Leadership",
           },
         ],
       };

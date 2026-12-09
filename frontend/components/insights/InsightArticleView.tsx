@@ -29,13 +29,13 @@ export function InsightArticleView({
             <Badge variant="outline-navy" className="mt-5">
               {categoryLabel}
             </Badge>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-brand-navy sm:text-4xl">
+            <h1 className="type-h2 mt-4 text-brand-navy">
               {article.title}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-brand-navy/80 sm:text-lg">
+            <p className="type-lead mt-4 text-brand-navy/80">
               {article.description}
             </p>
-            <p className="mt-4 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="type-eyebrow mt-4 text-muted-foreground">
               {article.date} · {article.readMinutes} min read
             </p>
           </div>
@@ -44,10 +44,9 @@ export function InsightArticleView({
         <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {article.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-heading text-xl font-bold text-brand-navy">
+              <h2 className="type-h3-card text-brand-navy">
                 {section.heading}
               </h2>
-              <div className="section-divider-duo mt-2" aria-hidden />
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {section.paragraphs?.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)}>{paragraph}</p>

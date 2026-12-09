@@ -38,6 +38,7 @@ export interface AcademyCoursePayload {
   code: string;
   title: string;
   description?: string;
+  imageUrl?: string | null;
   format: string;
   duration: string;
   dates: string;

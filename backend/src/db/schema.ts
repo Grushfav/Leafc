@@ -375,6 +375,7 @@ export const academyCourses = pgTable("academy_courses", {
   code: text("code").notNull().unique(),
   title: text("title").notNull(),
   description: text("description"),
+  imageUrl: text("image_url"),
   format: text("format").notNull(),
   duration: text("duration").notNull(),
   dates: text("dates").notNull(),

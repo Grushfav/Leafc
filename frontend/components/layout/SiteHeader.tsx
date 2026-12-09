@@ -62,15 +62,15 @@ export function SiteHeader() {
             className="h-11 w-auto sm:h-12"
           />
           <div className="leading-none">
-            <p className="font-heading text-[0.9375rem] font-bold tracking-[0.08em] text-brand-navy sm:text-base">
+            <p className="font-heading text-[0.9375rem] font-semibold tracking-[0.06em] text-brand-navy sm:text-base">
               LEAF-<span className="text-brand-gold">C</span>
             </p>
-            <p className="mt-0.5 font-heading text-xs font-medium uppercase leading-tight tracking-[0.08em] text-brand-navy/85 sm:mt-1">
+            <p className="type-eyebrow mt-0.5 text-[10px] text-brand-navy/85 sm:mt-1">
               Law Enforcement Against
             </p>
             <div className="mt-px flex items-center gap-1 sm:mt-0.5">
               <span className="h-px w-2.5 shrink-0 bg-brand-gold sm:w-3" aria-hidden />
-              <p className="font-heading text-xs font-medium uppercase leading-none tracking-[0.08em] text-brand-navy/85">
+              <p className="type-eyebrow text-[10px] text-brand-navy/85">
                 Financial Crimes
               </p>
               <span className="h-px w-2.5 shrink-0 bg-brand-gold sm:w-3" aria-hidden />
@@ -92,7 +92,7 @@ export function SiteHeader() {
               key={`${link.href}-${link.label}`}
               href={link.href}
               className={cn(
-                "rounded-lg px-3 py-2 font-heading text-sm font-medium transition-all duration-150",
+                "rounded-lg px-3 py-2 font-sans text-sm font-medium transition-all duration-150",
                 pathname === link.href || pathname.startsWith(`${link.href}/`)
                   ? "bg-accent text-accent-foreground shadow-sm"
                   : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
@@ -110,7 +110,7 @@ export function SiteHeader() {
               aria-expanded={divisionsOpen}
               aria-haspopup="true"
               className={cn(
-                "flex items-center gap-1 rounded-lg px-3 py-2 font-heading text-sm font-medium transition-all duration-150",
+                "flex items-center gap-1 rounded-lg px-3 py-2 font-sans text-sm font-medium transition-all duration-150",
                 isDivisionActive
                   ? "bg-charcoal text-white shadow-sm"
                   : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
@@ -189,12 +189,12 @@ export function SiteHeader() {
               key={`m-${link.href}-${link.label}`}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 font-heading text-sm font-medium text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
+              className="block rounded-lg px-3 py-2.5 font-sans text-sm font-medium text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
             >
               {link.label}
             </Link>
           ))}
-          <p className="mt-3 px-3 font-heading text-xs font-semibold uppercase tracking-wider text-brand-orange">
+          <p className="type-eyebrow mt-3 px-3 text-brand-orange">
             Divisions
           </p>
           {divisionLinks.map((item) => (

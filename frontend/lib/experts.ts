@@ -58,7 +58,9 @@ export const EXPERTS: ExpertProfile[] = [
     initials: "SH",
     title: "Director, Training",
     portrait: "female",
-    published: false,
+    published: true,
+    summary:
+      "Leads LEAF-C Academy programmes and professional education across investigations, integrity, and financial crime.",
   },
   {
     slug: "jemar-bailey",
@@ -66,7 +68,9 @@ export const EXPERTS: ExpertProfile[] = [
     initials: "JB",
     title: "Director, Intelligence and Investigations",
     portrait: "male",
-    published: false,
+    published: true,
+    summary:
+      "Leads intelligence and investigative work across internal inquiries, financial crime, and operational case support.",
   },
 ];
 

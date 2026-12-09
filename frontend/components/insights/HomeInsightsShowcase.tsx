@@ -48,8 +48,8 @@ export function HomeInsightsShowcase({
   const viewAllLabel = buttonLabel || "View all insights →";
 
   return (
-    <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-background section-pad">
+      <div className="content-shell relative">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             {heading ? (

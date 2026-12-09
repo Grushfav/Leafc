@@ -3,16 +3,17 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { CmsOrFallback } from "@/components/cms/CmsOrFallback";
 import { HomeHero } from "@/components/layout/HomeHero";
-import { DivisionPracticeCard } from "@/components/layout/DivisionPracticeCard";
+import { HomeAcademy } from "@/components/layout/HomeAcademy";
+import { HomeDivisions } from "@/components/layout/HomeDivisions";
+import { HomeWhoWeAre } from "@/components/layout/HomeWhoWeAre";
 import { SectionIntro } from "@/components/layout/SectionIntro";
 import { TrustStrip } from "@/components/layout/TrustStrip";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
-import { IconAlert, IconBriefcase, IconBuilding, IconClipboard, IconGlobe, IconGraduationCap, IconLock, IconMonitor, IconPulse, IconScale, IconSearch, IconUser } from "@/components/icons/MonoIcons";
+import { IconAlert, IconBuilding, IconClipboard, IconGlobe, IconGraduationCap, IconLock, IconMonitor, IconScale, IconUser } from "@/components/icons/MonoIcons";
 import { INSIGHTS, categoriesWithArticles, getCategoryLabel } from "@/lib/insights";
 import { getPublishedExperts } from "@/lib/experts";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
-import { AcademyCourseGrid } from "@/components/academy/AcademyCourseGrid";
 import { PhotoCoverflowGallery } from "@/components/cms/PhotoCoverflowGallery";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT } from "@/lib/nav";
@@ -59,65 +60,6 @@ const HOME_GALLERY_SLIDES = [
     category: "Field Operations",
     image: "/gallery/forensics-scene.jpg",
     imageAlt: "Investigators documenting a forensic scene",
-  },
-];
-
-const services = [
-  {
-    title: "Consultancy and Advisory",
-    href: "/consultancy",
-    image: "/services-consulting.png",
-    imageAlt: "Professional consultants in a partnership meeting",
-    accent: "navy" as const,
-    Icon: IconBriefcase,
-    items: [
-      "Anti-fraud and compliance frameworks",
-      "Risk assessments and audits",
-      "Policy advisory and governance support",
-      "Due diligence and whistleblower systems",
-    ],
-  },
-  {
-    title: "Investigations and Operations",
-    href: "/operations",
-    image: "/services-investigation.jpeg",
-    imageAlt: "Investigator reviewing evidence and intelligence in an operations center",
-    accent: "orange" as const,
-    Icon: IconSearch,
-    items: [
-      "Internal and insurance investigations",
-      "Intelligence and surveillance",
-      "Digital forensics and data analysis",
-      "Background checks and verification",
-    ],
-  },
-  {
-    title: "Training and Capacity Building",
-    href: "/training",
-    image: "/services-training.png",
-    imageAlt: "Professional training session with instructors and participants",
-    accent: "bronze" as const,
-    Icon: IconGraduationCap,
-    items: [
-      "Certified professional training programmes",
-      "Polygraph examiner training",
-      "Digital forensics courses",
-      "Regional academic partnerships",
-    ],
-  },
-  {
-    title: "Polygraph & Integrity Testing Unit",
-    href: "/polygraph",
-    image: "/polygraph-lie-detector.jpeg",
-    imageAlt: "Certified polygraph lie detector examination equipment",
-    accent: "navy" as const,
-    Icon: IconPulse,
-    items: [
-      "Pre-Employment Screening",
-      "Integrity & Trust Assessments",
-      "Investigative Examinations",
-      "Post-Incident Verification",
-    ],
   },
 ];
 
@@ -169,116 +111,15 @@ const industries = [
   },
 ];
 
-const polygraphCredentials = [
-  "UK Polygraph Association",
-  "American Polygraph Association (APA)",
-  "Canadian Polygraph Association (CPA)",
-];
-
 export default function HomePage() {
   return (
     <CmsOrFallback slug="home">
       <HomeHero />
       <TrustStrip />
 
-      <section className="relative overflow-hidden bg-warm-cream py-16 sm:py-20">
-        <div className="pattern-grid-warm absolute inset-0 opacity-30" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="Who we are" />
-          <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <div className="max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground">
-                <p>
-                  LEAF-C brings together experience in investigations,
-                  financial crime, compliance, intelligence, polygraph, digital
-                  forensics and professional education. The company was
-                  established to help organisations strengthen prevention,
-                  improve investigative readiness and make defensible decisions
-                  based on reliable information.
-                </p>
-                <p>
-                  Our work serves organisations that require specialist
-                  capability without maintaining every discipline internally.
-                  We define the scope of each engagement, assign appropriate
-                  expertise and communicate findings through clear reports,
-                  briefings or training outcomes.
-                </p>
-              </div>
-              <div className="mt-8 flex justify-center lg:justify-start">
-                <Button href="/about" variant="outline" size="md">
-                  About us
-                </Button>
-              </div>
-            </div>
+      <HomeWhoWeAre />
 
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-border-subtle">
-                <div className="grid sm:grid-cols-2">
-                  <div className="border-b border-border-subtle p-5 sm:border-b-0 sm:border-r">
-                    <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
-                      1,000+
-                    </p>
-                    <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
-                      Polygraph examinations
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Screening, investigation, and integrity assignments.
-                    </p>
-                  </div>
-                  <div className="p-5">
-                    <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
-                      25+
-                    </p>
-                    <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
-                      Combined years of experience
-                    </p>
-                  </div>
-                </div>
-                <div className="border-t border-white/10 bg-charcoal px-5 py-4">
-                  <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">
-                    Certified examiners
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {polygraphCredentials.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-white/90"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-warm-white pt-20 sm:pt-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="Our Divisions">
-            <p>
-              Multidisciplinary investigative, advisory, and training solutions
-              for public and private sector clients worldwide.
-            </p>
-          </SectionIntro>
-        </div>
-        <div className="mt-12 bg-brand-navy py-10 sm:py-14">
-          <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-            {services.map((service) => (
-              <DivisionPracticeCard
-                key={service.href}
-                href={service.href}
-                title={service.title}
-                image={service.image}
-                imageAlt={service.imageAlt}
-                items={service.items}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeDivisions />
 
       <PhotoCoverflowGallery
         heading="Inside our operations"
@@ -286,92 +127,42 @@ export default function HomePage() {
         slides={HOME_GALLERY_SLIDES}
       />
 
-      <section className="relative overflow-hidden bg-charcoal py-20 text-white sm:py-24">
-        <Image
-          src="/training_background.jpeg"
-          alt=""
-          width={736}
-          height={387}
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[387px] w-[736px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/70" aria-hidden />
-        <div
-          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="LEAF-C Academy" tone="light">
-            <p>
-              Structured programmes in investigations, integrity, and
-              financial crime, with case work and a LEAF-C certificate.
-            </p>
-          </SectionIntro>
-          <ul className="mt-5 flex flex-wrap justify-center gap-2">
-              {[
-                { label: "Investigate", detail: "Financial crime, fraud, and digital evidence" },
-                { label: "Examine", detail: "Interviewing, integrity testing, and case documentation" },
-                { label: "Certify", detail: "LEAF-C certificates; CPE on select courses" },
-              ].map((item) => (
-                <li
-                  key={item.label}
-                  className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-heading text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90"
-                  title={item.detail}
-                >
-                  {item.label}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/get-started"
-              className="mt-6 inline-block font-heading text-2xl font-extrabold tracking-tight text-brand-gold drop-shadow-[0_0_18px_rgba(212,175,55,0.45)] transition-all hover:text-brand-orange hover:drop-shadow-[0_0_24px_rgba(232,140,48,0.55)] sm:text-3xl"
-            >
-              Get started!
-            </Link>
+      <HomeAcademy />
 
-          <AcademyCourseGrid />
-
-          <div className="mt-10 flex justify-center">
-            <Button href="/training" variant="accent" size="md">
-              View upcoming programmes
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="Insights">
+      <section className="relative overflow-hidden bg-background section-pad">
+        <div className="content-shell relative">
+          <SectionIntro eyebrow="Guidance" heading="Insights">
             <p>
               Short briefings on fraud, integrity testing, digital evidence,
               and financial-crime risk for boards, counsel, and
               investigators. Written to be used, not to advertise a product.
             </p>
           </SectionIntro>
-          <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="section-intro-gap grid items-start gap-10 lg:grid-cols-12 lg:gap-[var(--gap-split)]">
             <div className="lg:col-span-5">
 
-              <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4">
+              <div className="grid grid-cols-3 gap-3 border-y border-border-subtle py-5">
                 <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
+                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                     {INSIGHTS.length}
                   </p>
-                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
+                  <p className="type-eyebrow mt-2 text-brand-gold-ink">
                     Published articles
                   </p>
                 </div>
                 <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
+                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                     {categoriesWithArticles().length}
                   </p>
-                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
+                  <p className="type-eyebrow mt-2 text-brand-gold-ink">
                     Active topics
                   </p>
                 </div>
                 <div>
-                  <p className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy sm:text-3xl">
+                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                     {INSIGHTS[0]?.readMinutes ?? 8}
                   </p>
-                  <p className="mt-1 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] text-brand-gold-ink">
+                  <p className="type-eyebrow mt-2 text-brand-gold-ink">
                     Min. typical read
                   </p>
                 </div>
@@ -381,7 +172,7 @@ export default function HomePage() {
                 {categoriesWithArticles().map((category) => (
                   <li
                     key={category.id}
-                    className="rounded-full bg-warm-cream px-3 py-1 font-heading text-[13px] font-semibold text-brand-navy"
+                    className="rounded-full bg-warm-cream px-3 py-1 font-sans text-[13px] font-semibold text-brand-navy"
                   >
                     {category.label}
                   </li>
@@ -408,10 +199,10 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent" aria-hidden />
                   <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-8">
-                    <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold">
+                    <p className="type-eyebrow text-brand-gold">
                       {getCategoryLabel(INSIGHTS[0].category)} · {INSIGHTS[0].readMinutes} min read
                     </p>
-                    <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+                    <h3 className="type-h3 mt-3 text-white">
                       {INSIGHTS[0].title}
                     </h3>
                     <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
@@ -438,13 +229,13 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
               {INSIGHTS.slice(1, 4).map((article) => (
-                <article key={article.slug} className="rounded-2xl bg-surface px-5 py-6 shadow-sm">
-                  <p className="font-heading text-[13px] font-semibold uppercase tracking-wide text-brand-gold-ink">
+                <article key={article.slug} className="border-t border-border-subtle px-1 py-6">
+                  <p className="type-eyebrow text-brand-gold-ink">
                     {getCategoryLabel(article.category)}
                   </p>
-                  <h3 className="mt-3 font-heading text-base font-bold leading-snug text-brand-navy">
+                  <h3 className="type-h3-card mt-3 text-brand-navy">
                     <Link
                       href={`/insights/${article.slug}`}
                       className="hover:underline decoration-brand-orange/50 underline-offset-4"
@@ -452,7 +243,7 @@ export default function HomePage() {
                       {article.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                  <p className="type-body mt-2 text-muted-foreground">
                     {article.description}
                   </p>
                   <Link
@@ -469,10 +260,10 @@ export default function HomePage() {
           <div className="mt-12 overflow-hidden rounded-3xl bg-charcoal px-6 py-8 text-white sm:px-10 sm:py-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold">
+                <p className="type-eyebrow text-brand-gold">
                   Confidential consultation
                 </p>
-                <h3 className="mt-3 font-heading text-2xl font-bold sm:text-3xl">
+                <h3 className="type-h3 mt-3 text-white">
                   Need advice on a live matter?
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">
@@ -487,7 +278,7 @@ export default function HomePage() {
                 </Button>
                 <Link
                   href="/insights"
-                  className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg border border-white/30 px-7 font-heading text-base font-semibold text-white transition-colors hover:bg-white hover:text-brand-navy"
+                  className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg border border-white/30 px-7 font-sans text-base font-semibold text-white transition-colors hover:bg-white hover:text-brand-navy"
                 >
                   All insights
                 </Link>
@@ -498,7 +289,7 @@ export default function HomePage() {
       </section>
 
       {/* Industries we serve */}
-      <section className="relative overflow-hidden py-20 sm:py-24">
+      <section className="relative overflow-hidden section-pad">
         <div
           className="absolute inset-0 bg-gradient-to-br from-warm-cream via-warm-white to-brand-orange/10"
           aria-hidden
@@ -510,9 +301,9 @@ export default function HomePage() {
         />
         <div className="pattern-grid-warm absolute inset-0 opacity-50" aria-hidden />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="Industries We Serve">
-            <p className="text-lg leading-relaxed">
+        <div className="content-shell relative">
+          <SectionIntro eyebrow="Who we serve" heading="Industries We Serve">
+            <p>
               LEAF‑C supports individuals, families, and institutions with the
               same investigative, compliance, and integrity testing rigor,
               across sectors, and to international standards of accuracy,
@@ -520,7 +311,7 @@ export default function HomePage() {
             </p>
           </SectionIntro>
 
-          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="section-intro-gap grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry) => (
               <article
                 key={industry.title}
@@ -541,10 +332,10 @@ export default function HomePage() {
                   </svg>
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-heading text-lg font-bold leading-7 text-brand-navy">
+                  <h3 className="type-h3-card text-brand-navy">
                     {industry.title}
                   </h3>
-                  <p className="mt-1 text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-1 type-body text-muted-foreground">
                     {industry.body}
                   </p>
                 </div>
@@ -560,22 +351,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-background py-20 sm:py-24">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro heading="Our Experts">
+      <section className="relative overflow-hidden bg-background section-pad">
+        <div className="content-shell relative">
+          <SectionIntro eyebrow="Leadership" heading="Our Experts">
             <p>
               The professionals who lead LEAF-C’s investigations, training,
               and integrity work.
             </p>
           </SectionIntro>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
             {getPublishedExperts()
               .slice(0, 6)
               .map((expert) => (
                 <article
                   key={expert.slug}
-                  className="flex h-full flex-col items-center rounded-2xl bg-surface px-5 py-5 text-center"
+                  className="flex h-full flex-col items-center px-5 py-5 text-center"
                 >
                   <ExpertPhotoPlaceholder
                     name={expert.name}
@@ -584,7 +375,7 @@ export default function HomePage() {
                     fit="cover"
                     className="h-24 w-24 sm:h-28 sm:w-28"
                   />
-                  <h3 className="mt-3 font-heading text-lg font-bold text-brand-navy">
+                  <h3 className="type-h3-card mt-3 text-brand-navy">
                     {expert.name}
                   </h3>
                     <p className="mt-1 text-sm font-medium text-brand-gold-ink">
@@ -603,18 +394,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-brand-navy py-20 text-white sm:py-24">
+      <section className="relative overflow-hidden bg-brand-navy text-white section-pad">
         <div
           className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
           aria-hidden
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="content-shell relative grid items-center gap-[var(--gap-split)] lg:grid-cols-2 lg:gap-[var(--gap-split-lg)]">
           <div>
-            <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight sm:text-[2.5rem] sm:leading-[3rem]">
-              Stay informed
-            </h2>
-            <div className="section-divider-duo mt-4" aria-hidden />
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+            <p className="type-eyebrow text-brand-gold">Newsletter</p>
+            <h2 className="type-h2 mt-4">Stay informed</h2>
+            <p className="type-lead measure mt-5 text-white/80">
               Programme dates, LEAF-C updates, and occasional offers. No
               account required.
             </p>
@@ -626,15 +415,15 @@ export default function HomePage() {
       </section>
 
       {/* Get started — service inquiry */}
-      <section id="get-started" className="border-t border-border-subtle bg-warm-cream py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+      <section id="get-started" className="border-t border-border-subtle bg-warm-cream section-pad">
+        <div className="content-shell">
+          <div className="grid items-start gap-[var(--gap-split)] lg:grid-cols-2 lg:gap-[var(--gap-split-lg)]">
             <div>
-              <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
+              <p className="type-eyebrow text-brand-gold-ink">Inquiry</p>
+              <h2 className="type-h2 mt-4 text-brand-navy">
                 Ready to use our services?
               </h2>
-              <div className="section-divider-duo mt-4" aria-hidden />
-              <p className="mt-6 text-lg leading-relaxed text-charcoal/80">
+              <p className="type-lead measure mt-6 text-charcoal/80">
                 Submit an inquiry to begin your engagement — whether you need
                 consultancy, investigations, training, or integrity screening.
                 Our intake team responds within two business days.
@@ -657,7 +446,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <address className="mt-8 not-italic text-sm text-muted-foreground">
-                <p className="font-heading text-sm font-semibold text-heading">
+                <p className="font-sans text-sm font-semibold text-heading">
                   {SITE_CONTACT.location}
                 </p>
                 <p className="mt-1">
@@ -678,7 +467,7 @@ export default function HomePage() {
               </address>
             </div>
             <div className="rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8">
-              <h3 className="font-heading text-lg font-semibold text-heading">
+              <h3 className="type-h3-card text-heading">
                 Service inquiry
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">

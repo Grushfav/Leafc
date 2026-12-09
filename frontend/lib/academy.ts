@@ -3,6 +3,7 @@ export type AcademyCourse = {
   code: string;
   title: string;
   description?: string | null;
+  imageUrl?: string | null;
   format: string;
   duration: string;
   dates: string;

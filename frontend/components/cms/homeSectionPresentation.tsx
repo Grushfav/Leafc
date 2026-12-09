@@ -7,14 +7,25 @@
  */
 
 import Image from "next/image";
-import { AcademyCourseGrid } from "@/components/academy/AcademyCourseGrid";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { PhotoCoverflowGallery } from "@/components/cms/PhotoCoverflowGallery";
 import { HomeInsightsShowcase } from "@/components/insights/HomeInsightsShowcase";
-import { DivisionPracticeCard } from "@/components/layout/DivisionPracticeCard";
+import {
+  DEFAULT_ACADEMY_HEADING,
+  DEFAULT_ACADEMY_PARAGRAPH,
+  HomeAcademy,
+} from "@/components/layout/HomeAcademy";
+import {
+  DEFAULT_DIVISIONS_INTRO,
+  HomeDivisions,
+} from "@/components/layout/HomeDivisions";
+import {
+  DEFAULT_WHO_WE_ARE_PARAGRAPHS,
+  HomeWhoWeAre,
+} from "@/components/layout/HomeWhoWeAre";
 import { SectionIntro } from "@/components/layout/SectionIntro";
 import { Button } from "@/components/ui/Button";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
@@ -25,26 +36,6 @@ function mediaSrc(url?: string) {
   return resolveCmsAssetUrl(url);
 }
 
-const DEFAULT_ABOUT_SIDE_PANEL = {
-  stats: [
-    {
-      value: "1,000+",
-      label: "Polygraph examinations",
-      body: "Screening, investigation, and integrity assignments.",
-    },
-    {
-      value: "25+",
-      label: "Combined years of experience",
-    },
-  ],
-  footerTitle: "Certified examiners",
-  footerItems: [
-    "UK Polygraph Association",
-    "American Polygraph Association (APA)",
-    "Canadian Polygraph Association (CPA)",
-  ],
-};
-
 function isIndustriesGrid(section: Extract<Section, { type: "cardGrid" }>) {
   const heading = (section.heading ?? "").toLowerCase();
   const label = (section.label ?? "").toLowerCase();
@@ -54,89 +45,17 @@ function isIndustriesGrid(section: Extract<Section, { type: "cardGrid" }>) {
 export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
   switch (section.type) {
     case "richText": {
-      const sidePanel =
-        section.sidePanel?.stats?.length
-          ? section.sidePanel
-          : DEFAULT_ABOUT_SIDE_PANEL;
-      const [primaryStat, secondaryStat] = sidePanel.stats;
+      const paragraphs =
+        section.paragraphs.filter(Boolean).length > 0
+          ? section.paragraphs
+          : [...DEFAULT_WHO_WE_ARE_PARAGRAPHS];
       return (
-        <section
-          key={section.id}
-          className="relative overflow-hidden bg-warm-cream py-16 sm:py-20"
-        >
-          <div className="pattern-grid-warm absolute inset-0 opacity-30" aria-hidden />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionIntro heading={section.heading} />
-            <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-6">
-                <div className="max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground">
-                  {section.paragraphs.map((paragraph, index) => (
-                    <p key={`${section.id}-p-${index}`}>{paragraph}</p>
-                  ))}
-                </div>
-                <div className="mt-8 flex justify-center lg:justify-start">
-                  <Button href="/about" variant="outline" size="md">
-                    About us
-                  </Button>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-border-subtle">
-                  <div className="grid sm:grid-cols-2">
-                    <div className="border-b border-border-subtle p-5 sm:border-b-0 sm:border-r">
-                      <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
-                        {primaryStat?.value}
-                      </p>
-                      <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
-                        {primaryStat?.label}
-                      </p>
-                      {primaryStat?.body ? (
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {primaryStat.body}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="p-5">
-                      <p className="font-heading text-4xl font-extrabold tracking-tight text-brand-navy">
-                        {secondaryStat?.value}
-                      </p>
-                      <p className="mt-2 font-heading text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink">
-                        {secondaryStat?.label}
-                      </p>
-                      {secondaryStat?.body ? (
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {secondaryStat.body}
-                        </p>
-                      ) : null}
-                    </div>
-                  </div>
-                  {sidePanel.footerTitle || sidePanel.footerItems?.length ? (
-                    <div className="border-t border-white/10 bg-charcoal px-5 py-4">
-                      {sidePanel.footerTitle ? (
-                        <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">
-                          {sidePanel.footerTitle}
-                        </p>
-                      ) : null}
-                      {sidePanel.footerItems?.length ? (
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {sidePanel.footerItems.map((item) => (
-                            <li
-                              key={item}
-                              className="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-white/90"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div key={section.id}>
+          <HomeWhoWeAre
+            paragraphs={paragraphs}
+            sidePanel={section.sidePanel ?? null}
+          />
+        </div>
       );
     }
 
@@ -145,7 +64,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
         return (
           <section
             key={section.id}
-            className="relative overflow-hidden py-20 sm:py-24"
+            className="relative overflow-hidden section-pad"
           >
             <div
               className="absolute inset-0 bg-gradient-to-br from-warm-cream via-warm-white to-brand-orange/10"
@@ -157,7 +76,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
               aria-hidden
             />
             <div className="pattern-grid-warm absolute inset-0 opacity-50" aria-hidden />
-            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="content-shell relative">
               <SectionIntro heading={section.heading}>
                 {section.paragraph ? <p>{section.paragraph}</p> : null}
               </SectionIntro>
@@ -206,50 +125,20 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
         );
       }
 
-      const hasPolygraphCard = section.cards.some((card) =>
-        (card.title ?? "").toLowerCase().includes("polygraph"),
-      );
-      const divisionCards = hasPolygraphCard
-        ? section.cards
-        : [
-            ...section.cards,
-            {
-              id: `${section.id}-polygraph`,
-              title: "Polygraph & Integrity Testing Unit",
-              href: "/polygraph",
-              image: "/polygraph-lie-detector.jpeg",
-              imageAlt: "Certified polygraph lie detector examination equipment",
-              items: [
-                "Pre-Employment Screening",
-                "Integrity & Trust Assessments",
-                "Investigative Examinations",
-                "Post-Incident Verification",
-              ],
-            },
-          ];
-
       return (
-        <section key={section.id} className="bg-warm-white pt-20 sm:pt-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionIntro heading={section.heading}>
-              {section.paragraph ? <p>{section.paragraph}</p> : null}
-            </SectionIntro>
-          </div>
-          <div className="mt-12 bg-brand-navy py-10 sm:py-14">
-            <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-              {divisionCards.map((card) => (
-                <DivisionPracticeCard
-                  key={card.id}
-                  href={card.href}
-                  title={card.title}
-                  image={mediaSrc(card.image)}
-                  imageAlt={card.imageAlt}
-                  items={card.items}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
+        <div key={section.id}>
+          <HomeDivisions
+            heading={section.heading || "Our Divisions"}
+            paragraph={DEFAULT_DIVISIONS_INTRO}
+            cards={section.cards.map((card) => ({
+              href: card.href,
+              title: card.title,
+              body: card.body,
+              image: mediaSrc(card.image) ?? card.image,
+              imageAlt: card.imageAlt,
+            }))}
+          />
+        </div>
       );
     }
 
@@ -260,8 +149,8 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
       }
       const image = mediaSrc(section.image) ?? section.image;
       return (
-        <section key={section.id} className="bg-warm-white py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section key={section.id} className="bg-warm-white section-pad">
+          <div className="content-shell">
             <SectionIntro heading={section.heading} />
             <div className="mx-auto mt-12 grid max-w-6xl overflow-hidden rounded-2xl bg-brand-navy lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
               <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
@@ -301,41 +190,14 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
 
     case "academy":
       return (
-        <section
-          key={section.id}
-          className="relative overflow-hidden bg-charcoal py-20 text-white sm:py-24"
-        >
-          <Image
-            src="/training_background.jpeg"
-            alt=""
-            width={736}
-            height={387}
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[387px] w-[736px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25"
+        <div key={section.id}>
+          <HomeAcademy
+            heading={section.heading || DEFAULT_ACADEMY_HEADING}
+            paragraph={DEFAULT_ACADEMY_PARAGRAPH}
+            buttonLabel={section.buttonLabel}
+            buttonHref={section.buttonHref}
           />
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/70"
-            aria-hidden
-          />
-          <div
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
-            aria-hidden
-          />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionIntro heading={section.heading} tone="light">
-              {section.paragraph ? <p>{section.paragraph}</p> : null}
-            </SectionIntro>
-            <div className="mt-10">
-              <AcademyCourseGrid />
-            </div>
-            {section.buttonLabel && section.buttonHref ? (
-              <div className="mt-10 flex justify-center">
-                <Button href={section.buttonHref} variant="accent" size="md">
-                  {section.buttonLabel}
-                </Button>
-              </div>
-            ) : null}
-          </div>
-        </section>
+        </div>
       );
 
     case "insights":
@@ -358,9 +220,9 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
       return (
         <section
           key={section.id}
-          className="relative overflow-hidden bg-background py-20 sm:py-24"
+          className="relative overflow-hidden bg-background section-pad"
         >
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="content-shell relative">
             <SectionIntro heading={section.heading}>
               {section.paragraph ? <p>{section.paragraph}</p> : null}
             </SectionIntro>
@@ -416,7 +278,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
       return (
         <section
           key={section.id}
-          className="relative overflow-hidden bg-brand-navy py-20 text-white sm:py-24"
+          className="relative overflow-hidden bg-brand-navy text-white section-pad"
         >
           <div
             className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
@@ -448,9 +310,9 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
         <section
           key={section.id}
           id="get-started"
-          className="border-t border-border-subtle bg-warm-cream py-16 sm:py-20"
+          className="border-t border-border-subtle bg-warm-cream section-pad"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="content-shell">
             <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
                 {section.heading ? (

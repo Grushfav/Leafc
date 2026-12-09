@@ -94,11 +94,10 @@ export function SiteFooter() {
       <div className="h-1 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold" aria-hidden />
 
       <div className="pattern-grid">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="content-shell py-12">
           <div className="grid gap-10 md:grid-cols-4">
             <div>
-              <p className="font-heading text-xl font-bold">LEAF-C</p>
-              <div className="section-divider-duo mt-3" aria-hidden />
+              <p className="font-heading text-xl font-semibold tracking-tight">LEAF-C</p>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{blurb}</p>
               <address className="mt-5 not-italic text-sm text-white/75">
                 <p>{location}</p>
@@ -140,7 +139,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-brand-orange">
+              <h3 className="type-eyebrow text-brand-orange">
                 Divisions
               </h3>
               <ul className="mt-4 space-y-2">
@@ -158,7 +157,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-brand-orange">
+              <h3 className="type-eyebrow text-brand-orange">
                 Company
               </h3>
               <ul className="mt-4 space-y-2">
@@ -176,7 +175,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-brand-orange">
+              <h3 className="type-eyebrow text-brand-orange">
                 Governance
               </h3>
               <ul className="mt-4 space-y-2">

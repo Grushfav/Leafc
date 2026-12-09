@@ -42,44 +42,43 @@ export function InsightsListing() {
   return (
     <>
       {featured ? (
-        <section className="bg-background py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="bg-background section-pad">
+          <div className="content-shell">
             <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">
+                <p className="type-eyebrow text-brand-orange">
                   Featured briefing
                 </p>
-                <h2 className="mt-3 font-heading text-3xl font-bold text-brand-navy">
+                <h2 className="type-h2 mt-4 text-brand-navy">
                   Latest from Insights
                 </h2>
-                <div className="section-divider-duo mt-4" aria-hidden />
-                <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+                <p className="type-body mt-6 text-muted-foreground">
                   Short briefings on fraud, integrity testing, digital evidence,
                   and financial-crime risk for boards, counsel, and
                   investigators.
                 </p>
-                <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4">
+                <div className="mt-8 grid grid-cols-3 gap-3 border-y border-border-subtle py-5">
                   <div>
-                    <p className="font-heading text-2xl font-extrabold text-brand-navy">
+                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                       {articles.length}
                     </p>
-                    <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                    <p className="type-eyebrow mt-2 text-brand-orange">
                       Articles
                     </p>
                   </div>
                   <div>
-                    <p className="font-heading text-2xl font-extrabold text-brand-navy">
+                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                       {populatedCategories.length}
                     </p>
-                    <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                    <p className="type-eyebrow mt-2 text-brand-orange">
                       Topics
                     </p>
                   </div>
                   <div>
-                    <p className="font-heading text-2xl font-extrabold text-brand-navy">
+                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
                       {featured.readMinutes}
                     </p>
-                    <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
+                    <p className="type-eyebrow mt-2 text-brand-orange">
                       Min. read
                     </p>
                   </div>
@@ -89,7 +88,7 @@ export function InsightsListing() {
                     <a
                       key={category.id}
                       href={`#${category.id}`}
-                      className="rounded-full bg-warm-cream px-3 py-1.5 font-heading text-[11px] font-semibold text-brand-navy hover:bg-brand-orange/15"
+                      className="rounded-full bg-warm-cream px-3 py-1.5 font-sans text-[11px] font-semibold text-brand-navy hover:bg-brand-orange/15"
                     >
                       {category.label}
                     </a>

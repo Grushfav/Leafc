@@ -43,17 +43,27 @@
   --error: #b91c1c;
   --info: var(--charcoal-muted);
 
-  /* Typography scale */
+  /* Typography scale — public site design system */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
+  --text-base: 1rem; /* 16px floor for body */
+  --text-lg: 1.125rem; /* 18px */
+  --text-lead: 1.25rem; /* 20px lead */
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
+  --text-h3-card: 1.25rem; /* ~20px dense cards */
+  --text-h3: 2rem; /* 32px mobile floor for display H3 */
+  --text-h3-lg: 2.375rem; /* ~38px desktop display H3 */
+  --text-h2: 2.5rem; /* 40px mobile */
+  --text-h2-lg: 3.75rem; /* 60px desktop section H2 */
+  --text-stat: 3.25rem; /* 52px mobile */
+  --text-stat-lg: 4rem; /* 64px desktop */
+  --tracking-eyebrow: 0.18em;
+  --measure: 38rem; /* ~60–75ch */
 
-  /* Spacing */
+  /* Spacing rhythm */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -62,6 +72,15 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --section-y: 4.5rem; /* 72px mobile */
+  --section-y-lg: 7rem; /* 112px desktop */
+  --section-intro-gap: 4.5rem; /* 72px */
+  --gap-split: 4.5rem;
+  --gap-split-lg: 5.5rem;
+  --gap-cards: 2rem; /* 32px */
+  --content-max: 77.5rem; /* 1240px */
+  --content-px: 1.5rem; /* 24px mobile */
+  --content-px-lg: 4rem; /* 64px desktop */
 
   /* Shadows — warm charcoal tint, not navy */
   --shadow-sm: 0 1px 3px rgb(26 26 26 / 0.06);
@@ -126,7 +145,7 @@
   --color-warm-cream: var(--warm-cream);
   --color-warm-sand: var(--warm-sand);
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-montserrat);
+  --font-heading: var(--font-cormorant);
   --shadow-glow: var(--shadow-glow);
   --shadow-card: var(--shadow-card);
 }
@@ -135,6 +154,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.7;
 }
 
 h1,
@@ -143,7 +164,114 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading), system-ui, sans-serif;
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-weight: 600;
+}
+
+/* Layout shells */
+.content-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--content-max);
+  padding-inline: var(--content-px);
+}
+
+@media (min-width: 1024px) {
+  .content-shell {
+    padding-inline: var(--content-px-lg);
+  }
+}
+
+.section-pad {
+  padding-block: var(--section-y);
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding-block: var(--section-y-lg);
+  }
+}
+
+.section-intro-gap {
+  margin-top: var(--section-intro-gap);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* Type utilities */
+.type-eyebrow {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.type-h2 {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@media (min-width: 640px) {
+  .type-h2 {
+    font-size: var(--text-h2-lg);
+  }
+}
+
+.type-h3 {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .type-h3 {
+    font-size: var(--text-h3-lg);
+  }
+}
+
+.type-h3-card {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: var(--text-h3-card);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.type-stat {
+  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-size: var(--text-stat);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .type-stat {
+    font-size: var(--text-stat-lg);
+  }
+}
+
+.type-lead {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.type-body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 /* Dark hero banners — explicit light text; do not use text-heading here */

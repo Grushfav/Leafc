@@ -109,7 +109,7 @@ export default async function InsightArticlePage({
             <Badge variant="outline-navy" className="mt-5">
               {categoryLabel}
             </Badge>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-brand-navy sm:text-4xl">
+            <h1 className="type-h2 mt-4 text-brand-navy">
               {article.title}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-brand-navy/80 sm:text-lg">

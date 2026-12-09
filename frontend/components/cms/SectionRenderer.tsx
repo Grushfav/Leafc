@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AcademyCourseGrid } from "@/components/academy/AcademyCourseGrid";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
@@ -11,7 +10,16 @@ import {
   DEFAULT_HERO_VIDEO_WEBM,
   HomeHero,
 } from "@/components/layout/HomeHero";
+import {
+  DEFAULT_ACADEMY_HEADING,
+  DEFAULT_ACADEMY_PARAGRAPH,
+  HomeAcademy,
+} from "@/components/layout/HomeAcademy";
 import { TrustStrip } from "@/components/layout/TrustStrip";
+import {
+  renderAboutSection,
+  usesAboutPresentation,
+} from "@/components/cms/aboutSectionPresentation";
 import {
   renderHomeSection,
   usesHomePresentation,
@@ -71,8 +79,8 @@ function ExpertsBlock({
 }) {
   const visible = experts.filter((expert) => expert.published);
   return (
-    <section className="bg-warm-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-warm-white section-pad">
+      <div className="content-shell">
         <SectionIntro
           label={section.label}
           heading={section.heading}
@@ -135,6 +143,10 @@ function renderSection(
     return renderHomeSection(section, experts);
   }
 
+  if (slug === "about" && usesAboutPresentation(section)) {
+    return renderAboutSection(section, experts);
+  }
+
   switch (section.type) {
     case "hero":
       if (isVideoHero(section)) {
@@ -168,7 +180,7 @@ function renderSection(
           className="relative overflow-hidden bg-brand-navy text-white"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(173,140,83,0.25),transparent_45%)]" />
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
+          <div className="content-shell relative grid gap-10 section-pad lg:grid-cols-2">
             <div>
               {section.label ? (
                 <p className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-brand-gold">
@@ -212,7 +224,7 @@ function renderSection(
       );
     case "richText":
       return (
-        <section key={section.id} className="bg-warm-white py-16 sm:py-20">
+        <section key={section.id} className="bg-warm-white section-pad">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               label={section.label}
@@ -229,7 +241,7 @@ function renderSection(
     case "textImage": {
       const image = mediaSrc(section.image);
       return (
-        <section key={section.id} className="bg-warm-cream/40 py-16 sm:py-20">
+        <section key={section.id} className="bg-warm-cream/40 section-pad">
           <div
             className={cn(
               "mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8",
@@ -279,9 +291,9 @@ function renderSection(
       return (
         <section
           key={section.id}
-          className="relative overflow-hidden bg-background py-20 sm:py-24"
+          className="relative overflow-hidden bg-background section-pad"
         >
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="content-shell relative">
             <SectionIntro
               label={section.label}
               heading={section.heading}
@@ -388,8 +400,8 @@ function renderSection(
     }
     case "photoCards":
       return (
-        <section key={section.id} className="bg-warm-cream/50 py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section key={section.id} className="bg-warm-cream/50 section-pad">
+          <div className="content-shell">
             <SectionIntro
               label={section.label}
               heading={section.heading}
@@ -453,7 +465,7 @@ function renderSection(
       );
     case "inquiry":
       return (
-        <section key={section.id} className="bg-warm-white py-16 sm:py-20">
+        <section key={section.id} className="bg-warm-white section-pad">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               label={section.label}
@@ -468,40 +480,14 @@ function renderSection(
       );
     case "academy":
       return (
-        <section
-          key={section.id}
-          className="relative overflow-hidden bg-charcoal py-20 text-white sm:py-24"
-        >
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div>
-              {section.label ? (
-                <Badge variant="accent" className="shadow-sm">
-                  {section.label}
-                </Badge>
-              ) : null}
-              {section.heading ? (
-                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-                  {section.heading}
-                </h2>
-              ) : null}
-              {section.paragraph ? (
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-                  {section.paragraph}
-                </p>
-              ) : null}
-            </div>
-            <div className="mt-10">
-              <AcademyCourseGrid />
-            </div>
-            {section.buttonLabel && section.buttonHref ? (
-              <div className="mt-10 flex justify-center">
-                <Button href={section.buttonHref} variant="accent" size="md">
-                  {section.buttonLabel}
-                </Button>
-              </div>
-            ) : null}
-          </div>
-        </section>
+        <div key={section.id}>
+          <HomeAcademy
+            heading={section.heading || DEFAULT_ACADEMY_HEADING}
+            paragraph={section.paragraph || DEFAULT_ACADEMY_PARAGRAPH}
+            buttonLabel={section.buttonLabel}
+            buttonHref={section.buttonHref}
+          />
+        </div>
       );
     case "insights":
       return (
@@ -518,7 +504,7 @@ function renderSection(
       return (
         <section
           key={section.id}
-          className="relative overflow-hidden bg-brand-navy py-20 text-white sm:py-24"
+          className="relative overflow-hidden bg-brand-navy text-white section-pad"
         >
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
             <div>
@@ -528,7 +514,7 @@ function renderSection(
                 </p>
               ) : null}
               {section.heading ? (
-                <h2 className="mt-3 font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">
+                <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
                   {section.heading}
                 </h2>
               ) : null}

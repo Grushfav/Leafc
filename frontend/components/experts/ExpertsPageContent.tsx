@@ -67,7 +67,7 @@ export function ExpertsPageContent() {
       />
 
       {featured ? (
-        <section className="bg-background py-16 sm:py-20">
+        <section className="bg-background section-pad">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
             <div className="flex justify-center lg:col-span-3 lg:justify-start">
               <ExpertPhotoPlaceholder
@@ -154,8 +154,8 @@ export function ExpertsPageContent() {
       ) : null}
 
       {published.length > 1 ? (
-        <section className="border-t border-border-subtle bg-warm-cream py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-border-subtle bg-warm-cream section-pad">
+          <div className="content-shell">
             <h2 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
               Leadership
             </h2>

@@ -25,6 +25,7 @@ interface CourseBody {
   code?: string;
   title?: string;
   description?: string | null;
+  imageUrl?: string | null;
   format?: string;
   duration?: string;
   dates?: string;
@@ -34,11 +35,14 @@ interface CourseBody {
   sortOrder?: unknown;
 }
 
+const IMAGE_URL_MAX = 500;
+
 const columns = {
   id: academyCourses.id,
   code: academyCourses.code,
   title: academyCourses.title,
   description: academyCourses.description,
+  imageUrl: academyCourses.imageUrl,
   format: academyCourses.format,
   duration: academyCourses.duration,
   dates: academyCourses.dates,
@@ -109,11 +113,21 @@ function validateCourse(
     }
   }
 
+  if (body.imageUrl !== undefined && body.imageUrl !== null && body.imageUrl !== "") {
+    if (typeof body.imageUrl !== "string" || body.imageUrl.trim().length > IMAGE_URL_MAX) {
+      errors.imageUrl = `Image URL must be ${IMAGE_URL_MAX} characters or fewer.`;
+    }
+  }
+
   return { errors, comingSoon };
 }
 
 function optionalCourseText(value: unknown): string {
   return isNonEmptyString(value) ? value.trim() : "";
+}
+
+function optionalImageUrl(value: unknown): string | null {
+  return isNonEmptyString(value) ? value.trim() : null;
 }
 
 academyPublicRouter.get("/", async (_req, res) => {
@@ -163,6 +177,8 @@ academyAdminRouter.post("/", async (req, res) => {
         code: body.code!.trim(),
         title: body.title!.trim(),
         description: isNonEmptyString(body.description) ? body.description.trim() : null,
+        imageUrl:
+          body.imageUrl !== undefined ? optionalImageUrl(body.imageUrl) : null,
         format: comingSoon ? optionalCourseText(body.format) : body.format!.trim(),
         duration: comingSoon ? optionalCourseText(body.duration) : body.duration!.trim(),
         dates: comingSoon ? optionalCourseText(body.dates) : body.dates!.trim(),
@@ -257,6 +273,10 @@ academyAdminRouter.patch("/:id", async (req, res) => {
               ? body.description.trim()
               : null
             : existing.description,
+        imageUrl:
+          body.imageUrl !== undefined
+            ? optionalImageUrl(body.imageUrl)
+            : existing.imageUrl,
         format: nextFormat,
         duration: nextDuration,
         dates: nextDates,

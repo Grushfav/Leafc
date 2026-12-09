@@ -29,9 +29,9 @@ export default function OperationsPage() {
           className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="content-shell relative section-pad">
           <Badge variant="accent" className="mb-4">{content.heroBadge}</Badge>
-          <h1 className="hero-heading text-4xl font-bold sm:text-5xl">
+          <h1 className="hero-heading type-h2">
             {content.heroTitle}
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/80">
@@ -56,10 +56,10 @@ export default function OperationsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="content-shell py-12">
         <div className="flex items-center gap-3">
           <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="font-heading text-2xl font-bold text-brand-navy">
+          <h2 className="type-h3 text-brand-navy">
             {content.introTitle}
           </h2>
         </div>

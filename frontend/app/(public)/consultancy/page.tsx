@@ -39,11 +39,11 @@ export default function ConsultancyPage() {
           className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="content-shell relative section-pad">
           <Badge variant="accent" className="mb-4 animate-fade-in-up">
             {content.heroBadge}
           </Badge>
-          <h1 className="hero-heading text-4xl font-bold sm:text-5xl animate-fade-in-up animate-delay-1">
+          <h1 className="hero-heading type-h2 animate-fade-in-up animate-delay-1">
             {content.heroTitle}
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/80 animate-fade-in-up animate-delay-2">
@@ -54,8 +54,8 @@ export default function ConsultancyPage() {
 
       {/* Process timeline */}
       <section className="border-b border-border-subtle bg-warm-cream py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-lg font-semibold text-heading">{content.introTitle}</h2>
+        <div className="content-shell">
+          <h2 className="type-h3-card text-heading">{content.introTitle}</h2>
           <div className="mt-5 grid max-w-5xl gap-5 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -75,10 +75,10 @@ export default function ConsultancyPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="content-shell py-12">
         <div className="flex items-center gap-3">
           <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="font-heading text-2xl font-bold text-brand-navy">
+          <h2 className="type-h3 text-brand-navy">
             {content.listTitle}
           </h2>
         </div>

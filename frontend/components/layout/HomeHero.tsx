@@ -216,14 +216,14 @@ export function HomeHero({
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-[5.1rem] pb-[4.25rem] sm:px-6 sm:pt-[6.8rem] sm:pb-[5.1rem] lg:px-8">
+      <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
         <div className="hero-card max-w-2xl rounded-2xl bg-warm-white/30 p-5 shadow-lg backdrop-blur-md sm:p-7 lg:max-w-xl">
           {label ? (
             <Badge variant="accent" className="mb-5">
               {label}
             </Badge>
           ) : null}
-          <h1 className="text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-brand-navy lg:text-[3.5rem] lg:leading-[4rem]">
+          <h1 className="type-h2 text-brand-navy lg:text-[3.5rem] lg:leading-[1.05]">
             {heading}
           </h1>
           {paragraph ? (

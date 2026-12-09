@@ -36,7 +36,7 @@ function buttonClassName(
   className?: string,
 ) {
   return cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-heading font-semibold",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-sans text-sm font-semibold tracking-wide",
     "transition-all duration-200 ease-out",
     "disabled:pointer-events-none disabled:opacity-50",
     "active:scale-[0.98]",

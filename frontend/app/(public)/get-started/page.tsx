@@ -76,7 +76,7 @@ export default function GetStartedPage() {
           className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="content-shell relative section-pad">
           <Badge variant="accent" className="mb-4">
             Get Started
           </Badge>
@@ -91,7 +91,7 @@ export default function GetStartedPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background section-pad">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-7">
             <div className="section-divider-duo" aria-hidden />
@@ -205,7 +205,7 @@ export default function GetStartedPage() {
           </Card>
         </div>
 
-        <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="content-shell mt-16">
           <h2 className="font-heading text-xl font-bold text-brand-navy">
             Services we can discuss
           </h2>

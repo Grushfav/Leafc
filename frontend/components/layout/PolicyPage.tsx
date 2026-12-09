@@ -19,13 +19,13 @@ export function PolicyPage({
       <section className="border-b border-border-subtle bg-warm-cream">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <Badge variant="accent">{badge}</Badge>
-          <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-brand-navy sm:text-4xl">
+          <h1 className="type-h2 mt-5 text-brand-navy">
             {title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-brand-navy/80">
+          <p className="type-lead mt-4 text-brand-navy/80">
             {description}
           </p>
-          <p className="mt-4 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="type-eyebrow mt-4 text-muted-foreground">
             Effective {updated}
           </p>
         </div>
@@ -46,8 +46,7 @@ export function PolicySection({
 }) {
   return (
     <section>
-      <h2 className="font-heading text-xl font-bold text-brand-navy">{title}</h2>
-      <div className="section-divider-duo mt-2" aria-hidden />
+      <h2 className="type-h3-card text-brand-navy">{title}</h2>
       <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
         {children}
       </div>

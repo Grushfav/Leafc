@@ -29,6 +29,7 @@ import {
   updateAcademyCourse,
   type AcademyPageCopy,
 } from "@/lib/content";
+import { resolveCmsAssetUrl, uploadCmsMedia } from "@/lib/cms/api";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_LEVELS = ["Foundation", "Intermediate", "Advanced"] as const;
@@ -58,6 +59,7 @@ const emptyForm = {
   code: "",
   title: "",
   description: "",
+  imageUrl: "",
   format: "",
   duration: "",
   dateStart: "",
@@ -295,6 +297,7 @@ export default function DashboardAcademyPage() {
       code: course.code,
       title: course.title,
       description: course.description ?? "",
+      imageUrl: course.imageUrl ?? "",
       format: course.format,
       duration: course.duration,
       dateStart: parsedDates.start,
@@ -386,6 +389,7 @@ export default function DashboardAcademyPage() {
       code: form.code.trim(),
       title: form.title.trim(),
       description: form.description.trim(),
+      imageUrl: form.imageUrl.trim() || null,
       format: form.format.trim(),
       duration: form.duration.trim(),
       dates: dateStart
@@ -924,6 +928,61 @@ export default function DashboardAcademyPage() {
                 error={errors.description}
                 hint="Optional"
               />
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-heading">Course image</p>
+                <p className="text-xs text-muted-foreground">
+                  Optional. If empty, the public site shows the LEAF-C logo.
+                </p>
+                {form.imageUrl ? (
+                  <div className="relative aspect-[16/10] max-w-sm overflow-hidden rounded-xl border border-border-subtle bg-brand-navy/5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={resolveCmsAssetUrl(form.imageUrl) ?? form.imageUrl}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  <label className="inline-flex cursor-pointer items-center">
+                    <span className="sr-only">Upload course image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="text-sm"
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (!file || !token) return;
+                        void uploadCmsMedia(token, file)
+                          .then((url) =>
+                            setForm((current) => ({ ...current, imageUrl: url })),
+                          )
+                          .catch(() =>
+                            setSubmitError("Unable to upload the course image."),
+                          );
+                      }}
+                    />
+                  </label>
+                  {form.imageUrl ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() =>
+                        setForm((current) => ({ ...current, imageUrl: "" }))
+                      }
+                    >
+                      Remove image
+                    </Button>
+                  ) : null}
+                </div>
+                {errors.imageUrl ? (
+                  <p className="text-sm text-error" role="alert">
+                    {errors.imageUrl}
+                  </p>
+                ) : null}
+              </div>
               <label className="flex items-center gap-2 text-sm text-heading">
                 <input
                   type="checkbox"

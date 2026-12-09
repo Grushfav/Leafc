@@ -103,19 +103,17 @@ export function PhotoCoverflowGallery({
   }
 
   return (
-    <section className="relative overflow-hidden bg-warm-cream py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-warm-cream section-pad">
+      <div className="content-shell">
         <div className="mx-auto max-w-2xl text-center">
           {heading ? (
-            <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
-              {heading}
-            </h2>
+            <h2 className="type-h2 text-brand-navy">{heading}</h2>
           ) : null}
           {heading ? (
-            <div className="section-divider-duo section-divider-center mt-4" aria-hidden />
+            <div className="section-divider-duo section-divider-center mt-5" aria-hidden />
           ) : null}
           {paragraph ? (
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="type-lead mx-auto mt-5 max-w-2xl text-muted-foreground">
               {paragraph}
             </p>
           ) : null}
@@ -191,7 +189,7 @@ export function PhotoCoverflowGallery({
                   {current.category}
                 </p>
                 {current.title ? (
-                  <h3 className="mt-1 font-heading text-xl font-bold text-white sm:text-2xl">
+                  <h3 className="type-h3-card mt-1 text-white sm:text-2xl">
                     {current.title}
                   </h3>
                 ) : null}
