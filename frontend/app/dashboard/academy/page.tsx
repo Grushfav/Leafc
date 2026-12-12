@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
@@ -207,6 +207,9 @@ export default function DashboardAcademyPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageDragOver, setImageDragOver] = useState(false);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   const [page, setPage] = useState<AcademyPageCopy>(emptyPage);
   const [pageLoaded, setPageLoaded] = useState(false);
@@ -933,50 +936,109 @@ export default function DashboardAcademyPage() {
                 <p className="text-xs text-muted-foreground">
                   Optional. If empty, the public site shows the LEAF-C logo.
                 </p>
+                <input
+                  ref={imageInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!file || !file.type.startsWith("image/") || !token) return;
+                    setImageBusy(true);
+                    void uploadCmsMedia(token, file)
+                      .then((url) =>
+                        setForm((current) => ({ ...current, imageUrl: url })),
+                      )
+                      .catch(() =>
+                        setSubmitError("Unable to upload the course image."),
+                      )
+                      .finally(() => setImageBusy(false));
+                  }}
+                />
                 {form.imageUrl ? (
-                  <div className="relative aspect-[16/10] max-w-sm overflow-hidden rounded-xl border border-border-subtle bg-brand-navy/5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={resolveCmsAssetUrl(form.imageUrl) ?? form.imageUrl}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+                  <div className="flex flex-wrap items-start gap-3">
+                    <div className="relative aspect-[16/10] w-full max-w-sm overflow-hidden rounded-xl border border-border-subtle bg-brand-navy/5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={resolveCmsAssetUrl(form.imageUrl) ?? form.imageUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={imageBusy || isSubmitting}
+                        onClick={() => imageInputRef.current?.click()}
+                      >
+                        Replace image
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        disabled={imageBusy || isSubmitting}
+                        onClick={() =>
+                          setForm((current) => ({ ...current, imageUrl: "" }))
+                        }
+                      >
+                        Remove image
+                      </Button>
+                    </div>
                   </div>
-                ) : null}
-                <div className="flex flex-wrap gap-2">
-                  <label className="inline-flex cursor-pointer items-center">
-                    <span className="sr-only">Upload course image</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="text-sm"
-                      onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        event.target.value = "";
-                        if (!file || !token) return;
-                        void uploadCmsMedia(token, file)
-                          .then((url) =>
-                            setForm((current) => ({ ...current, imageUrl: url })),
-                          )
-                          .catch(() =>
-                            setSubmitError("Unable to upload the course image."),
-                          );
-                      }}
-                    />
-                  </label>
-                  {form.imageUrl ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        setForm((current) => ({ ...current, imageUrl: "" }))
-                      }
-                    >
-                      Remove image
-                    </Button>
-                  ) : null}
-                </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={imageBusy || isSubmitting || !token}
+                    onClick={() => imageInputRef.current?.click()}
+                    onDragEnter={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setImageDragOver(true);
+                    }}
+                    onDragOver={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setImageDragOver(true);
+                    }}
+                    onDragLeave={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setImageDragOver(false);
+                    }}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      setImageDragOver(false);
+                      const file = event.dataTransfer.files?.[0];
+                      if (!file || !file.type.startsWith("image/") || !token) return;
+                      setImageBusy(true);
+                      void uploadCmsMedia(token, file)
+                        .then((url) =>
+                          setForm((current) => ({ ...current, imageUrl: url })),
+                        )
+                        .catch(() =>
+                          setSubmitError("Unable to upload the course image."),
+                        )
+                        .finally(() => setImageBusy(false));
+                    }}
+                    className={cn(
+                      "flex aspect-[16/10] w-full max-w-sm flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed px-4 text-center transition-colors",
+                      imageDragOver
+                        ? "border-brand-orange bg-brand-orange/10 text-brand-navy"
+                        : "border-border-subtle bg-surface text-muted-foreground hover:border-brand-navy/40 hover:bg-warm-white",
+                      (imageBusy || isSubmitting) && "pointer-events-none opacity-60",
+                    )}
+                  >
+                    <span className="text-sm font-medium text-charcoal">
+                      {imageBusy ? "Uploading…" : "Drop image here"}
+                    </span>
+                    <span className="text-xs">or click to browse · JPG, PNG, WebP</span>
+                  </button>
+                )}
                 {errors.imageUrl ? (
                   <p className="text-sm text-error" role="alert">
                     {errors.imageUrl}

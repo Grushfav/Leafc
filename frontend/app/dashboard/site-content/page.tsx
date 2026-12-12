@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CmsImage } from "@/components/cms/CmsImage";
 import { DashboardShell } from "@/components/layout/DashboardShell";
@@ -1202,7 +1202,14 @@ function ExpertFields({
   onUpload: (file: File, onUrl: (url: string) => void) => Promise<void>;
 }) {
   const [form, setForm] = useState(draft);
+  const [dragOver, setDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const photo = resolveCmsAssetUrl(form.photoUrl ?? undefined);
+
+  const applyPhotoFile = (file: File | undefined) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    void onUpload(file, (url) => setForm((current) => ({ ...current, photoUrl: url })));
+  };
 
   return (
     <div className="space-y-4">
@@ -1295,20 +1302,82 @@ function ExpertFields({
       </label>
       <div className="space-y-2">
         <p className="text-sm font-medium">Photo</p>
-        {photo ? (
-          <div className="relative h-40 w-32 overflow-hidden rounded-lg border">
-            <CmsImage src={photo} alt="" fill className="object-cover" />
-          </div>
-        ) : null}
         <input
+          ref={fileInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
           onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            void onUpload(file, (url) => setForm((current) => ({ ...current, photoUrl: url })));
+            applyPhotoFile(event.target.files?.[0]);
+            event.target.value = "";
           }}
         />
+        {photo ? (
+          <div className="flex flex-wrap items-start gap-3">
+            <div className="relative h-40 w-32 overflow-hidden rounded-lg border border-border-subtle">
+              <CmsImage src={photo} alt="" fill className="object-cover" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                Replace photo
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={busy}
+                onClick={() => setForm((current) => ({ ...current, photoUrl: null }))}
+              >
+                Remove photo
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => fileInputRef.current?.click()}
+            onDragEnter={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setDragOver(true);
+            }}
+            onDragOver={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setDragOver(true);
+            }}
+            onDragLeave={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setDragOver(false);
+            }}
+            onDrop={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setDragOver(false);
+              applyPhotoFile(event.dataTransfer.files?.[0]);
+            }}
+            className={cn(
+              "flex h-40 w-full max-w-xs flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed px-4 text-center transition-colors",
+              dragOver
+                ? "border-brand-orange bg-brand-orange/10 text-brand-navy"
+                : "border-border-subtle bg-surface text-muted-foreground hover:border-brand-navy/40 hover:bg-warm-white",
+              busy && "pointer-events-none opacity-60",
+            )}
+          >
+            <span className="text-sm font-medium text-charcoal">
+              Drop image here
+            </span>
+            <span className="text-xs">or click to browse · JPG, PNG, WebP</span>
+          </button>
+        )}
       </div>
       <div className="flex flex-wrap gap-2">
         <Button type="button" disabled={busy} onClick={() => onSave(form)}>

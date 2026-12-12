@@ -1,10 +1,7 @@
 "use client";
 
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/layout/PageHero";
-import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
-import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
 import {
   ExpertMemberGrid,
   expertFromProfile,
@@ -70,102 +67,15 @@ export function ExpertsPageContent() {
         }
       />
 
-      {featured ? (
-        <section className="bg-background section-pad">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-            <div className="flex justify-center lg:col-span-3 lg:justify-start">
-              <ExpertPhotoPlaceholder
-                name={featured.name}
-                portrait={featured.portrait}
-                photoSrc={featured.photoSrc}
-                fit="cover"
-                className="h-36 w-36 sm:h-44 sm:w-44"
-              />
-            </div>
-            <div className="lg:col-span-9">
-              <Badge variant="outline-navy">{featured.title}</Badge>
-              <h2 className="mt-4 font-heading text-3xl font-bold text-brand-navy sm:text-4xl">
-                {featured.name}
-              </h2>
-              <div className="section-divider-duo mt-4" aria-hidden />
-              <ExpertContactLinks expert={featured} className="mt-5 justify-start" />
-              {featured.summary ? (
-                <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-                  {featured.summary}
-                </p>
-              ) : null}
-
-              {featured.specialistAreas && featured.specialistAreas.length > 0 ? (
-                <div className="mt-8">
-                  <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                    Specialist areas
-                  </h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {featured.specialistAreas.map((area) => (
-                      <li
-                        key={area}
-                        className="rounded-full border border-brand-navy/15 bg-warm-cream/80 px-3 py-1 text-xs font-medium text-brand-navy"
-                      >
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {featured.experience && featured.experience.length > 0 ? (
-                <div className="mt-8">
-                  <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                    Relevant experience
-                  </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                    {featured.experience.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              <div className="mt-8 grid gap-8 sm:grid-cols-2">
-                {featured.qualifications && featured.qualifications.length > 0 ? (
-                  <div>
-                    <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                      Qualifications
-                    </h3>
-                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
-                      {featured.qualifications.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {featured.memberships && featured.memberships.length > 0 ? (
-                  <div>
-                    <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                      Professional credentials
-                    </h3>
-                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
-                      {featured.memberships.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {published.length > 1 ? (
-        <section className="border-t border-border-subtle bg-warm-cream section-pad">
+      {published.length > 0 ? (
+        <section className="bg-warm-cream section-pad">
           <div className="content-shell">
             <h2 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
               Leadership
             </h2>
             <div className="section-divider-duo mt-4" aria-hidden />
             <ExpertMemberGrid
-              experts={published.slice(1).map(expertFromProfile)}
+              experts={published.map(expertFromProfile)}
               className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
               cardClassName="rounded-2xl bg-surface px-6 py-8"
               photoClassName="h-32 w-32 sm:h-36 sm:w-36"
