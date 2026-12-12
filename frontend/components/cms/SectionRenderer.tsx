@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { CmsImage } from "@/components/cms/CmsImage";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
-import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
-import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
+import {
+  ExpertMemberGrid,
+  expertFromDraft,
+} from "@/components/experts/ExpertMemberCard";
 import {
   DEFAULT_HERO_VIDEO_MP4,
   DEFAULT_HERO_VIDEO_WEBM,
@@ -86,48 +88,15 @@ function ExpertsBlock({
           heading={section.heading}
           paragraph={section.paragraph}
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((expert) => {
-            const photo = mediaSrc(expert.photoUrl ?? undefined);
-            return (
-              <article
-                key={expert.slug}
-                className="flex h-full flex-col items-center rounded-2xl border border-border-subtle bg-surface px-6 py-8 text-center"
-              >
-                <ExpertPhotoPlaceholder
-                  name={expert.name}
-                  portrait={expert.portrait ?? "male"}
-                  photoSrc={photo}
-                  fit="cover"
-                  className="h-32 w-32 sm:h-36 sm:w-36"
-                />
-                <h3 className="mt-5 font-heading text-lg font-semibold text-brand-navy">
-                  {expert.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{expert.title}</p>
-                {expert.summary ? (
-                  <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-                    {expert.summary}
-                  </p>
-                ) : null}
-                <div className="mt-4">
-                  <ExpertContactLinks
-                    expert={{
-                      slug: expert.slug,
-                      name: expert.name,
-                      initials: expert.initials ?? expert.name.slice(0, 2),
-                      title: expert.title,
-                      portrait: expert.portrait ?? "male",
-                      published: expert.published,
-                      email: expert.email ?? undefined,
-                      linkedin: expert.linkedin ?? undefined,
-                    }}
-                  />
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <ExpertMemberGrid
+          experts={visible.map((expert) =>
+            expertFromDraft(expert, mediaSrc(expert.photoUrl ?? undefined)),
+          )}
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          cardClassName="rounded-2xl border border-border-subtle bg-surface px-6 py-8"
+          photoClassName="h-32 w-32 sm:h-36 sm:w-36"
+          showSummaryPreview
+        />
       </div>
     </section>
   );

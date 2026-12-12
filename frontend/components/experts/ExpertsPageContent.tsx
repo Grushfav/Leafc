@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/layout/PageHero";
 import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
 import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
+import {
+  ExpertMemberGrid,
+  expertFromProfile,
+} from "@/components/experts/ExpertMemberCard";
 import { CmsHold } from "@/components/cms/CmsHold";
 import { useCmsExpertsState } from "@/components/cms/usePublishedCms";
 import {
@@ -160,67 +164,13 @@ export function ExpertsPageContent() {
               Leadership
             </h2>
             <div className="section-divider-duo mt-4" aria-hidden />
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {published.slice(1).map((expert) => (
-                <article
-                  key={expert.slug}
-                  className="flex h-full flex-col items-center rounded-2xl bg-surface px-6 py-8 text-center"
-                >
-                  <ExpertPhotoPlaceholder
-                    name={expert.name}
-                    portrait={expert.portrait}
-                    photoSrc={expert.photoSrc}
-                    fit="cover"
-                    className="h-32 w-32 sm:h-36 sm:w-36"
-                  />
-                  <h3 className="mt-5 font-heading text-lg font-bold text-brand-navy">
-                    {expert.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {expert.title}
-                  </p>
-                  <ExpertContactLinks expert={expert} className="mt-4" />
-
-                  {expert.summary ? (
-                    <p className="mt-5 w-full text-left text-sm leading-relaxed text-muted-foreground">
-                      {expert.summary}
-                    </p>
-                  ) : null}
-
-                  {expert.specialistAreas &&
-                  expert.specialistAreas.length > 0 ? (
-                    <div className="mt-6 w-full text-left">
-                      <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                        Specialist areas
-                      </h4>
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {expert.specialistAreas.map((area) => (
-                          <li
-                            key={area}
-                            className="rounded-full border border-brand-navy/15 bg-warm-cream/80 px-3 py-1 text-xs font-medium text-brand-navy"
-                          >
-                            {area}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-
-                  {expert.experience && expert.experience.length > 0 ? (
-                    <div className="mt-6 w-full text-left">
-                      <h4 className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange">
-                        Relevant experience
-                      </h4>
-                      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                        {expert.experience.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-                </article>
-              ))}
-            </div>
+            <ExpertMemberGrid
+              experts={published.slice(1).map(expertFromProfile)}
+              className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              cardClassName="rounded-2xl bg-surface px-6 py-8"
+              photoClassName="h-32 w-32 sm:h-36 sm:w-36"
+              showSummaryPreview
+            />
           </div>
         </section>
       ) : null}

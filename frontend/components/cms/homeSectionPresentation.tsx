@@ -8,8 +8,10 @@
 
 import { CmsImage } from "@/components/cms/CmsImage";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
-import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
-import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
+import {
+  ExpertMemberGrid,
+  expertFromDraft,
+} from "@/components/experts/ExpertMemberCard";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { PhotoCoverflowGallery } from "@/components/cms/PhotoCoverflowGallery";
 import { HomeInsightsShowcase } from "@/components/insights/HomeInsightsShowcase";
@@ -98,11 +100,11 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
                       </svg>
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-heading text-lg font-bold leading-7 text-brand-navy">
+                      <h3 className="type-h3-card text-brand-navy">
                         {card.title}
                       </h3>
                       {card.body ? (
-                        <p className="mt-1 text-base leading-relaxed text-muted-foreground">
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                           {card.body}
                         </p>
                       ) : null}
@@ -226,44 +228,14 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
             <SectionIntro heading={section.heading}>
               {section.paragraph ? <p>{section.paragraph}</p> : null}
             </SectionIntro>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {visible.map((expert) => {
-                const photo = mediaSrc(expert.photoUrl ?? undefined);
-                return (
-                  <article
-                    key={expert.slug}
-                    className="flex h-full flex-col items-center rounded-2xl bg-surface px-5 py-5 text-center"
-                  >
-                    <ExpertPhotoPlaceholder
-                      name={expert.name}
-                      portrait={expert.portrait ?? "male"}
-                      photoSrc={photo}
-                      fit="cover"
-                      className="h-24 w-24 sm:h-28 sm:w-28"
-                    />
-                    <h3 className="mt-3 font-heading text-lg font-bold text-brand-navy">
-                      {expert.name}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-brand-gold-ink">
-                      {expert.title}
-                    </p>
-                    <ExpertContactLinks
-                      expert={{
-                        slug: expert.slug,
-                        name: expert.name,
-                        initials: expert.initials ?? expert.name.slice(0, 2),
-                        title: expert.title,
-                        portrait: expert.portrait ?? "male",
-                        published: expert.published,
-                        email: expert.email ?? undefined,
-                        linkedin: expert.linkedin ?? undefined,
-                      }}
-                      className="mt-3"
-                    />
-                  </article>
-                );
-              })}
-            </div>
+            <ExpertMemberGrid
+              experts={visible.map((expert) =>
+                expertFromDraft(expert, mediaSrc(expert.photoUrl ?? undefined)),
+              )}
+              className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              cardClassName="rounded-2xl bg-surface"
+              photoClassName="h-24 w-24 sm:h-28 sm:w-28"
+            />
             <div className="mt-12 flex justify-center">
               <Button href="/experts" variant="outline" size="md">
                 View experts

@@ -12,8 +12,8 @@ import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { IconAlert, IconBuilding, IconClipboard, IconGlobe, IconGraduationCap, IconLock, IconMonitor, IconScale, IconUser } from "@/components/icons/MonoIcons";
 import { INSIGHTS, categoriesWithArticles, getCategoryLabel } from "@/lib/insights";
 import { getPublishedExperts } from "@/lib/experts";
-import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
-import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
+import { ExpertMemberGrid } from "@/components/experts/ExpertMemberCard";
+import { expertFromProfile } from "@/lib/expert-member";
 import { PhotoCoverflowGallery } from "@/components/cms/PhotoCoverflowGallery";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT } from "@/lib/nav";
@@ -243,7 +243,7 @@ export default function HomePage() {
                       {article.title}
                     </Link>
                   </h3>
-                  <p className="type-body mt-2 text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {article.description}
                   </p>
                   <Link
@@ -335,7 +335,7 @@ export default function HomePage() {
                   <h3 className="type-h3-card text-brand-navy">
                     {industry.title}
                   </h3>
-                  <p className="mt-1 type-body text-muted-foreground">
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {industry.body}
                   </p>
                 </div>
@@ -360,31 +360,14 @@ export default function HomePage() {
             </p>
           </SectionIntro>
 
-          <div className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
-            {getPublishedExperts()
+          <ExpertMemberGrid
+            experts={getPublishedExperts()
               .slice(0, 6)
-              .map((expert) => (
-                <article
-                  key={expert.slug}
-                  className="flex h-full flex-col items-center px-5 py-5 text-center"
-                >
-                  <ExpertPhotoPlaceholder
-                    name={expert.name}
-                    portrait={expert.portrait}
-                    photoSrc={expert.photoSrc}
-                    fit="cover"
-                    className="h-24 w-24 sm:h-28 sm:w-28"
-                  />
-                  <h3 className="type-h3-card mt-3 text-brand-navy">
-                    {expert.name}
-                  </h3>
-                    <p className="mt-1 text-sm font-medium text-brand-gold-ink">
-                    {expert.title}
-                  </p>
-                  <ExpertContactLinks expert={expert} className="mt-3" />
-                </article>
-              ))}
-          </div>
+              .map(expertFromProfile)}
+            className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3"
+            cardClassName="px-5 py-5"
+            photoClassName="h-24 w-24 sm:h-28 sm:w-28"
+          />
 
           <div className="mt-12 flex justify-center">
             <Button href="/experts" variant="outline" size="md">

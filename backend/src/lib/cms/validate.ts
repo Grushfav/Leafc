@@ -29,7 +29,10 @@ function asOptionalString(value: unknown): string | undefined {
 
 function asStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string");
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.replace(/^[\s•\-\*]+/, "").trim())
+    .filter(Boolean);
 }
 
 function isAllowedHref(href: string): boolean {

@@ -97,25 +97,77 @@ function expertDraftFromRow(row: typeof cmsExperts.$inferSelect): ExpertDraft {
   };
 }
 
+function columnsFromExpertDraft(draft: ExpertDraft) {
+  return {
+    slug: draft.slug,
+    name: draft.name,
+    title: draft.title,
+    photoUrl: draft.photoUrl ?? null,
+    initials: draft.initials ?? null,
+    portrait: draft.portrait ?? "male",
+    email: draft.email ?? null,
+    linkedin: draft.linkedin ?? null,
+    summary: draft.summary ?? null,
+    specialistAreas: draft.specialistAreas ?? [],
+    experience: draft.experience ?? [],
+    qualifications: draft.qualifications ?? [],
+    memberships: draft.memberships ?? [],
+    published: draft.published,
+    sortOrder: draft.sortOrder,
+  };
+}
+
 function publishedExpertFromRow(row: typeof cmsExperts.$inferSelect) {
+  // Prefer draft list fields when published columns were never synced after Save.
+  const draft = expertDraftFromRow(row);
+  const pickList = (column: string[] | null | undefined, fromDraft: string[] | undefined) => {
+    const col = column ?? [];
+    const draftList = fromDraft ?? [];
+    return col.length > 0 ? col : draftList;
+  };
   return {
     id: row.id,
-    slug: row.slug,
-    name: row.name,
-    title: row.title,
-    photoUrl: row.photoUrl,
-    initials: row.initials,
-    portrait: row.portrait === "female" ? "female" : "male",
-    email: row.email,
-    linkedin: row.linkedin,
-    summary: row.summary,
-    specialistAreas: row.specialistAreas ?? [],
-    experience: row.experience ?? [],
-    qualifications: row.qualifications ?? [],
-    memberships: row.memberships ?? [],
+    slug: row.slug || draft.slug,
+    name: row.name || draft.name,
+    title: row.title || draft.title,
+    photoUrl: row.photoUrl ?? draft.photoUrl ?? null,
+    initials: row.initials ?? draft.initials ?? null,
+    portrait: (row.portrait === "female" || draft.portrait === "female" ? "female" : "male") as
+      | "male"
+      | "female",
+    email: row.email ?? draft.email ?? null,
+    linkedin: row.linkedin ?? draft.linkedin ?? null,
+    summary: row.summary ?? draft.summary ?? null,
+    specialistAreas: pickList(row.specialistAreas, draft.specialistAreas),
+    experience: pickList(row.experience, draft.experience),
+    qualifications: pickList(row.qualifications, draft.qualifications),
+    memberships: pickList(row.memberships, draft.memberships),
     published: row.published,
     sortOrder: row.sortOrder,
   };
+}
+
+/** Copy draft list fields into empty published columns (heal saves that never hit Make live). */
+async function syncExpertColumnsFromDrafts() {
+  const rows = await db.select().from(cmsExperts);
+  for (const row of rows) {
+    const draft = expertDraftFromRow(row);
+    const needsSync =
+      ((draft.specialistAreas?.length ?? 0) > 0 && !(row.specialistAreas?.length)) ||
+      ((draft.experience?.length ?? 0) > 0 && !(row.experience?.length)) ||
+      ((draft.qualifications?.length ?? 0) > 0 && !(row.qualifications?.length)) ||
+      ((draft.memberships?.length ?? 0) > 0 && !(row.memberships?.length)) ||
+      ((draft.summary?.length ?? 0) > 0 && !row.summary);
+    if (!needsSync) continue;
+    await db
+      .update(cmsExperts)
+      .set({
+        ...columnsFromExpertDraft(draft),
+        draft,
+        updatedAt: new Date(),
+      })
+      .where(eq(cmsExperts.id, row.id));
+  }
 }
 
 export async function ensurePageDraft(slug: string, userId?: number) {
@@ -274,6 +326,7 @@ cmsPublicRouter.get("/pages/:slug", async (req, res) => {
 
 cmsPublicRouter.get("/experts", async (_req, res) => {
   try {
+    await syncExpertColumnsFromDrafts();
     const rows = await db
       .select()
       .from(cmsExperts)
@@ -694,7 +747,7 @@ cmsAdminRouter.put("/experts/:id", async (req, res) => {
     const [updated] = await db
       .update(cmsExperts)
       .set({
-        slug: parsed.value.slug,
+        ...columnsFromExpertDraft(parsed.value),
         draft: parsed.value,
         updatedById: req.auth!.id,
         updatedAt: new Date(),
@@ -770,21 +823,8 @@ cmsAdminRouter.post("/experts/publish", async (req, res) => {
       await db
         .update(cmsExperts)
         .set({
-          slug: draft.slug,
-          name: draft.name,
-          title: draft.title,
-          photoUrl: draft.photoUrl ?? null,
-          initials: draft.initials ?? null,
-          portrait: draft.portrait ?? "male",
-          email: draft.email ?? null,
-          linkedin: draft.linkedin ?? null,
-          summary: draft.summary ?? null,
-          specialistAreas: draft.specialistAreas ?? [],
-          experience: draft.experience ?? [],
-          qualifications: draft.qualifications ?? [],
-          memberships: draft.memberships ?? [],
-          published: draft.published,
-          sortOrder: draft.sortOrder,
+          ...columnsFromExpertDraft(draft),
+          draft,
           publishedAt: now,
           updatedById: req.auth!.id,
           updatedAt: now,

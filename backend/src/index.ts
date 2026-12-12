@@ -67,7 +67,21 @@ app.use(
   }),
 );
 app.use(express.json());
-app.use("/uploads", express.static(uploadsRoot));
+// CMS/avatar files use unique names (UUID), so long-lived browser cache is safe.
+app.use(
+  "/uploads",
+  express.static(uploadsRoot, {
+    maxAge: "365d",
+    immutable: true,
+    etag: true,
+    lastModified: true,
+    setHeaders(res, filePath) {
+      if (/\.(jpe?g|png|webp|gif|svg|ico|avif)$/i.test(filePath)) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      }
+    },
+  }),
+);
 
 app.get("/", (_req, res) => {
   res.json({ message: "Leafc API" });

@@ -60,7 +60,7 @@ export function SectionIntro({
       {children ? (
         <div
           className={cn(
-            "type-lead mt-5",
+            "type-body mt-5",
             centered ? "mx-auto max-w-2xl" : "measure",
             tone === "light" ? "text-white/80" : "text-muted-foreground",
           )}

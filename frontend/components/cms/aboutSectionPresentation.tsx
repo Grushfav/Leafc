@@ -7,8 +7,10 @@
  */
 
 import Link from "next/link";
-import { ExpertContactLinks } from "@/components/experts/ExpertContactLinks";
-import { ExpertPhotoPlaceholder } from "@/components/experts/ExpertPhotoPlaceholder";
+import {
+  ExpertMemberGrid,
+  expertFromDraft,
+} from "@/components/experts/ExpertMemberCard";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
@@ -253,48 +255,15 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
               <h2 className="type-h2 mt-4 text-brand-navy">
                 {section.heading || "Leadership"}
               </h2>
-              <div className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
-                {visible.map((expert) => {
-                  const photo = mediaSrc(expert.photoUrl ?? undefined);
-                  return (
-                    <article
-                      key={expert.slug}
-                      className="flex h-full flex-col items-center px-2 py-4 text-center"
-                    >
-                      <ExpertPhotoPlaceholder
-                        name={expert.name}
-                        portrait={expert.portrait ?? "male"}
-                        photoSrc={photo}
-                        className="h-24 w-24 sm:h-28 sm:w-28"
-                      />
-                      <h3 className="type-h3-card mt-4 text-brand-navy">
-                        {expert.name}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-brand-gold-ink">
-                        {expert.title}
-                      </p>
-                      {expert.summary ? (
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                          {expert.summary}
-                        </p>
-                      ) : null}
-                      <ExpertContactLinks
-                        expert={{
-                          slug: expert.slug,
-                          name: expert.name,
-                          initials: expert.initials ?? expert.name.slice(0, 2),
-                          title: expert.title,
-                          portrait: expert.portrait ?? "male",
-                          published: expert.published,
-                          email: expert.email ?? undefined,
-                          linkedin: expert.linkedin ?? undefined,
-                        }}
-                        className="mt-4"
-                      />
-                    </article>
-                  );
-                })}
-              </div>
+              <ExpertMemberGrid
+                experts={visible.map((expert) =>
+                  expertFromDraft(expert, mediaSrc(expert.photoUrl ?? undefined)),
+                )}
+                className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3"
+                cardClassName="px-2 py-4"
+                photoClassName="h-24 w-24 sm:h-28 sm:w-28"
+                showSummaryPreview
+              />
               <div className="mt-8">
                 <Button href="/experts" variant="outline" size="sm">
                   View experts

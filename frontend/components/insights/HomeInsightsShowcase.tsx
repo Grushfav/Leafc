@@ -154,7 +154,7 @@ export function HomeInsightsShowcase({
                 <p className="text-sm text-brand-gold-ink">
                   {getCategoryLabel(article.category)}
                 </p>
-                <h3 className="mt-3 font-heading text-base font-bold leading-snug text-brand-navy">
+                <h3 className="type-h3-card mt-3 text-brand-navy">
                   <Link
                     href={`/insights/${article.slug}`}
                     className="hover:underline decoration-brand-orange/50 underline-offset-4"
@@ -162,7 +162,7 @@ export function HomeInsightsShowcase({
                     {article.title}
                   </Link>
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {article.description}
                 </p>
                 <Link

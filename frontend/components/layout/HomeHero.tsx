@@ -222,7 +222,7 @@ export function HomeHero({
           className="hero-card max-w-2xl rounded-2xl p-5 shadow-lg sm:p-7 lg:max-w-xl"
           style={{
             background:
-              "linear-gradient(145deg, rgba(8,6,4,0.78) 0%, rgba(28,18,8,0.72) 45%, rgba(173,140,83,0.42) 100%)",
+              "linear-gradient(145deg, rgba(8,6,4,0.32) 0%, rgba(28,18,8,0.28) 45%, rgba(173,140,83,0.16) 100%)",
             border: "1px solid rgba(200,164,93,0.4)",
             backdropFilter: "blur(14px)",
             WebkitBackdropFilter: "blur(14px)",

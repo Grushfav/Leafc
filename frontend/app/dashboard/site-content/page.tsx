@@ -1259,6 +1259,32 @@ function ExpertFields({
           })
         }
       />
+      <Textarea
+        label="Qualifications (one per line)"
+        value={(form.qualifications ?? []).join("\n")}
+        onChange={(event) =>
+          setForm({
+            ...form,
+            qualifications: event.target.value
+              .split("\n")
+              .map((line) => line.trim())
+              .filter(Boolean),
+          })
+        }
+      />
+      <Textarea
+        label="Professional credentials (one per line)"
+        value={(form.memberships ?? []).join("\n")}
+        onChange={(event) =>
+          setForm({
+            ...form,
+            memberships: event.target.value
+              .split("\n")
+              .map((line) => line.trim())
+              .filter(Boolean),
+          })
+        }
+      />
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"

@@ -8,7 +8,7 @@
  * Only browser code should read or write it (storage access is guarded).
  */
 
-const STORAGE_PREFIX = "leafc:cms:v2:";
+const STORAGE_PREFIX = "leafc:cms:v3:";
 
 const memory = new Map<string, unknown>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -24,19 +24,25 @@ function storage(): Storage | null {
   }
 }
 
-/** Drop the previous sessionStorage-only cache so we do not keep stale keys. */
+/** Drop older CMS cache keys so stale expert/page payloads are not reused. */
 function clearLegacySessionCache() {
   if (typeof window === "undefined") return;
-  try {
-    const session = window.sessionStorage;
-    const keys: string[] = [];
-    for (let i = 0; i < session.length; i += 1) {
-      const key = session.key(i);
-      if (key?.startsWith("leafc:cms:v1:")) keys.push(key);
+  for (const store of [window.sessionStorage, window.localStorage]) {
+    try {
+      const keys: string[] = [];
+      for (let i = 0; i < store.length; i += 1) {
+        const key = store.key(i);
+        if (
+          key?.startsWith("leafc:cms:v1:") ||
+          key?.startsWith("leafc:cms:v2:")
+        ) {
+          keys.push(key);
+        }
+      }
+      for (const key of keys) store.removeItem(key);
+    } catch {
+      // Ignore storage access errors.
     }
-    for (const key of keys) session.removeItem(key);
-  } catch {
-    // Ignore storage access errors.
   }
 }
 
