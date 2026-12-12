@@ -487,7 +487,8 @@ h6 {
 .kpi-accent-charcoal,
 .kpi-accent-navy { border-left: 4px solid var(--brand-navy-light); }
 
-/* Hero copy is in the first paint. Do not park it off-screen until the video ends. */
+/* Hero copy is in the first paint. Do not park it off-screen until the video ends.
+   Panel fill is set inline on HomeHero so Turbopack CSS cache cannot drop it. */
 .hero-card,
 .hero-wash {
   opacity: 1;

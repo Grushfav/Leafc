@@ -11,7 +11,7 @@ export const SERVICE_INTEREST_OPTIONS = [
   { value: "training", label: "Training & certification" },
   { value: "polygraph", label: "Polygraph & integrity testing" },
   { value: "multiple", label: "Multiple services" },
-  { value: "unsure", label: "Not sure yet — need guidance" },
+  { value: "unsure", label: "Not sure yet, need guidance" },
 ] as const;
 
 export type ClientType = (typeof CLIENT_TYPE_OPTIONS)[number]["value"];

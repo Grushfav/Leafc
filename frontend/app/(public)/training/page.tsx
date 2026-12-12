@@ -28,13 +28,9 @@ export default function TrainingPage() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-charcoal/65" aria-hidden />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
-          aria-hidden
-        />
         <div className="content-shell relative section-pad">
-          <Badge variant="accent" className="mb-4">{content.heroBadge}</Badge>
+          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+            <Badge variant="accent" className="mb-4">{content.heroBadge}</Badge>
           <h1 className="hero-heading type-h2">
             {content.heroTitle}
           </h1>
@@ -47,6 +43,7 @@ export default function TrainingPage() {
                 {f}
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>

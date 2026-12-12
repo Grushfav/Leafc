@@ -95,6 +95,7 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
                   href={section.secondaryCta?.href ?? "/experts"}
                   variant="outline"
                   size="md"
+                  className="border-white/70 text-white hover:bg-white hover:text-brand-navy"
                 >
                   {section.secondaryCta?.label ?? "Our Experts"}
                 </Button>
@@ -110,7 +111,7 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
       if (isMission) {
         const missionCopy =
           section.paragraphs[0] ??
-          "Our mission is to give governments, enterprises, and justice partners clear, defensible findings and capability — through disciplined investigation, compliance advice, professional training, and integrity testing — so they can decide and act with confidence.";
+          "Our mission is to give governments, enterprises, and justice partners clear, defensible findings and capability, through disciplined investigation, compliance advice, professional training, and integrity testing, so they can decide and act with confidence.";
         return (
           <section
             key={section.id}

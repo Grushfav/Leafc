@@ -55,6 +55,7 @@ export function Button({
   disabled,
   children,
   onClick,
+  style,
   ...props
 }: ButtonProps) {
   const classes = buttonClassName(variant, size, className);
@@ -67,6 +68,7 @@ export function Button({
         <a
           href={href}
           className={linkClass}
+          style={style}
           aria-disabled={disabled || undefined}
           tabIndex={disabled ? -1 : undefined}
           target="_blank"
@@ -81,6 +83,7 @@ export function Button({
       <Link
         href={href}
         className={linkClass}
+        style={style}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : undefined}
         onClick={onClick as MouseEventHandler<HTMLAnchorElement> | undefined}
@@ -94,6 +97,7 @@ export function Button({
     <button
       type={type}
       className={classes}
+      style={style}
       disabled={disabled}
       onClick={onClick}
       {...props}

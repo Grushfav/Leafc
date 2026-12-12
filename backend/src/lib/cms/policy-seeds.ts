@@ -22,9 +22,9 @@ export const DEFAULT_POLICIES: PoliciesContent = {
         {
           id: sid("priv-who"),
           title: "Who we are",
-          body: `LEAF-C — Law Enforcement Against Financial Crimes — provides investigative, consultancy, training, and integrity-testing services for public and private sector clients. This policy applies to leafc.net, leafc.co, and the authenticated workspace.
+          body: `LEAF-C, Law Enforcement Against Financial Crimes, provides investigative, consultancy, training, and integrity-testing services for public and private sector clients. This policy applies to leafc.co and the authenticated workspace.
 
-Public location: Kingston, Jamaica. Questions about this policy: support@leafc.net.`,
+Public location: Kingston, Jamaica. Questions about this policy: support@leafc.co.`,
         },
         {
           id: sid("priv-collect"),
@@ -118,7 +118,7 @@ It should be read with our Privacy Policy, which explains what we collect from w
       title: "Terms and Conditions",
       badge: "Governance",
       description:
-        "These terms explain the basis on which you may use leafc.net and related LEAF-C services.",
+        "These terms explain the basis on which you may use leafc.co and related LEAF-C services.",
       updated: "15 November 2026",
       published: true,
       sortOrder: 2,
@@ -126,7 +126,7 @@ It should be read with our Privacy Policy, which explains what we collect from w
         {
           id: sid("terms-use"),
           title: "Using this website",
-          body: `By using leafc.net you agree to these terms. The site provides general information about LEAF-C services. It does not create a client relationship by itself. Formal engagements begin only when both parties agree in writing.`,
+          body: `By using leafc.co you agree to these terms. The site provides general information about LEAF-C services. It does not create a client relationship by itself. Formal engagements begin only when both parties agree in writing.`,
         },
         {
           id: sid("terms-content"),
@@ -136,7 +136,7 @@ It should be read with our Privacy Policy, which explains what we collect from w
         {
           id: sid("terms-contact"),
           title: "Contact",
-          body: `Questions about these terms: support@leafc.net. Public location: Kingston, Jamaica.`,
+          body: `Questions about these terms: support@leafc.co. Public location: Kingston, Jamaica.`,
         },
       ],
     },

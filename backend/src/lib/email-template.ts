@@ -11,7 +11,7 @@ export const EMAIL_BRAND = {
   name: "LEAF-C",
   tagline: "Law Enforcement Against Financial Crimes",
   location: "Kingston, Jamaica",
-  contactEmail: "support@leafc.net",
+  contactEmail: "support@leafc.co",
 } as const;
 
 const COLOR = {

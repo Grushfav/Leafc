@@ -40,8 +40,15 @@ export function usePublishedCmsPage(slug: CmsPageSlug) {
   const preview = isPreviewQuery();
   const usePreview = preview && Boolean(token) && canEditSiteContent(user);
 
-  // Wait for auth to resolve so we make one request (published or draft), not two.
-  const key = isReady ? (usePreview ? `page:${slug}:preview` : `page:${slug}`) : null;
+  // Published pages load immediately (and can hydrate from localStorage).
+  // Preview waits for auth so we do not fetch published then draft.
+  const key = preview
+    ? isReady
+      ? usePreview
+        ? `page:${slug}:preview`
+        : `page:${slug}`
+      : null
+    : `page:${slug}`;
 
   const { data, status } = useCmsResource<PageContent | null>(
     key,

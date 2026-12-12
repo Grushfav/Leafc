@@ -1,4 +1,4 @@
-const PUBLIC_SITE_FALLBACK = "https://leafc.net";
+const PUBLIC_SITE_FALLBACK = "https://leafc.co";
 
 function configuredOrigins(): string[] {
   return (process.env.FRONTEND_ORIGIN ?? "")

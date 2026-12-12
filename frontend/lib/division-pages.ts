@@ -143,7 +143,7 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     heroBadge: "Training Division",
     heroTitle: "Professional Development Programmes",
     heroIntro:
-      "Accredited training in investigative methodology, forensic science, and international regulatory compliance — building professional capacity.",
+      "Accredited training in investigative methodology, forensic science, and international regulatory compliance, building professional capacity.",
     highlights: [
       "LEAF-C accredited certificates",
       "CPE credits for select courses",
@@ -208,17 +208,17 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     witnessTitle: "Expert witness and reporting",
     witnessParagraphs: [
       "Where the instructing organisation may later need the work to stand up in a hearing or in court, examiners can describe their protocol, chain of custody, and limitations in plain language. Documented analysis is prepared for tribunals, hearings, and court of law.",
-      "Results inform — they do not automatically determine — employment or disciplinary decisions. They belong in a confidential file with a narrow distribution list.",
+      "Results inform, they do not automatically determine, employment or disciplinary decisions. They belong in a confidential file with a narrow distribution list.",
     ],
     suitableTitle: "When an examination is useful",
     suitable: [
       {
         title: "High-trust hiring",
-        body: "An additional integrity measure for posts with unsupervised access to cash, controlled goods, investigative files, IT administration, or vulnerable people — sitting inside a wider background-check process.",
+        body: "An additional integrity measure for posts with unsupervised access to cash, controlled goods, investigative files, IT administration, or vulnerable people, sitting inside a wider background-check process.",
       },
       {
         title: "A defined incident",
-        body: "A specific, testable question after an allegation or loss — not a broad loyalty test, and not a substitute for records, CCTV, or access-log review.",
+        body: "A specific, testable question after an allegation or loss, not a broad loyalty test, and not a substitute for records, CCTV, or access-log review.",
       },
       {
         title: "Written integrity programmes",
@@ -244,7 +244,7 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
       "UK Polygraph Association · American Polygraph Association (APA) · Canadian Polygraph Association (CPA)",
     guideTitle: "Practical guidance",
     guideBody:
-      "When an organisation should consider a polygraph examination — and when it should not.",
+      "When an organisation should consider a polygraph examination, and when it should not.",
     guideLabel: "Read the brief",
     photoCaption: "Controlled examination environment · APA-aligned protocol",
     photoTags: [

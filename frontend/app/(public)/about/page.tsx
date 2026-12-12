@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 const howWeWork = [
   {
@@ -37,7 +37,7 @@ const howWeWork = [
   },
   {
     title: "Deliver and brief",
-    body: "Findings are communicated through clear reports, briefings, or training outcomes — work that can be explained under later review.",
+    body: "Findings are communicated through clear reports, briefings, or training outcomes, work that can be explained under later review.",
   },
 ] as const;
 
@@ -103,7 +103,12 @@ export default function AboutPage() {
             <Button href="/get-started" variant="accent" size="md">
               Start an inquiry
             </Button>
-            <Button href="/experts" variant="outline" size="md">
+            <Button
+              href="/experts"
+              variant="outline"
+              size="md"
+              className="border-white/70 text-white hover:bg-white hover:text-brand-navy"
+            >
               Our Experts
             </Button>
           </>
@@ -115,9 +120,9 @@ export default function AboutPage() {
           <p className="type-eyebrow text-brand-gold">Mission</p>
           <h2 className="type-h2 mt-4 max-w-4xl">
             Our mission is to give governments, enterprises, and justice
-            partners clear, defensible findings and capability — through
+            partners clear, defensible findings and capability, through
             disciplined investigation, compliance advice, professional
-            training, and integrity testing — so they can decide and act with
+            training, and integrity testing, so they can decide and act with
             confidence.
           </h2>
         </div>
@@ -132,7 +137,7 @@ export default function AboutPage() {
               LEAF-C was established in Kingston, Jamaica to put specialist
               investigative and integrity capability within reach of private
               clients, companies, government agencies, and institutions that
-              cannot — or should not — carry every discipline alone.
+              cannot, or should not, carry every discipline alone.
             </p>
             <p>
               Engagements are led by the division that fits the issue.

@@ -13,7 +13,7 @@ export const HOME_DISCIPLINES = [
 
 export const DEFAULT_WHO_WE_ARE_PARAGRAPHS = [
   "We help organisations strengthen prevention, improve investigative readiness, and decide with reliable information.",
-  "We serve organisations that need specialist capability without maintaining every discipline internally — defining the scope, assigning the right expertise, and reporting through clear findings, briefings, or training outcomes.",
+  "We serve organisations that need specialist capability without maintaining every discipline internally, defining the scope, assigning the right expertise, and reporting through clear findings, briefings, or training outcomes.",
 ] as const;
 
 export type WhoWeAreSidePanel = {

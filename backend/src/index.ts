@@ -47,8 +47,6 @@ function parseOrigins(value: string | undefined): string[] {
 
 const allowedOrigins = new Set([
   "http://localhost:3000",
-  "https://leafc.net",
-  "https://www.leafc.net",
   "https://leafc.co",
   "https://www.leafc.co",
   ...parseOrigins(process.env.FRONTEND_ORIGIN),

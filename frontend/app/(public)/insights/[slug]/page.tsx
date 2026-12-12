@@ -10,7 +10,7 @@ import {
   relatedInsights,
 } from "@/lib/insights";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;

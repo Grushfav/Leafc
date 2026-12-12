@@ -49,18 +49,28 @@ export function SiteFooter() {
     navStatus === "loading" ||
     policiesStatus === "loading";
 
-  const blurb = cmsFooter?.blurb ?? `${SITE_EXPANSION} — delivering investigative excellence and compliance solutions for public and private sector clients worldwide.`;
+  const blurb = cmsFooter?.blurb ?? `${SITE_EXPANSION}, delivering investigative excellence and compliance solutions for public and private sector clients worldwide.`;
   const location = cmsFooter?.location ?? SITE_CONTACT.location;
   const phoneDisplay = cmsFooter?.phoneDisplay ?? SITE_CONTACT.phoneDisplay;
   const phoneHref = cmsFooter?.phoneHref ?? SITE_CONTACT.phoneHref;
   const email = cmsFooter?.email ?? SITE_CONTACT.email;
-  const social = cmsFooter?.social?.length
-    ? cmsFooter.social
-    : SOCIAL_LINKS.map((item) => ({
-        id: item.label,
-        label: item.label,
-        href: item.href,
-      }));
+  const socialDefaults = new Map(
+    SOCIAL_LINKS.map((item) => [item.label.toLowerCase(), item.href]),
+  );
+  const social = (
+    cmsFooter?.social?.length
+      ? cmsFooter.social
+      : SOCIAL_LINKS.map((item) => ({
+          id: item.label,
+          label: item.label,
+          href: item.href,
+        }))
+  )
+    .filter((item) => item.label.toLowerCase() !== "facebook")
+    .map((item) => ({
+      ...item,
+      href: socialDefaults.get(item.label.toLowerCase()) ?? item.href,
+    }));
   const company = useMemo(() => {
     if (cmsFooter?.companyLinks?.length) {
       return cmsFooter.companyLinks.filter((item) => item.visible);

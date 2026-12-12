@@ -1,9 +1,10 @@
 import { SiteNoticePopup } from "@/components/cms/SiteNoticePopup";
+import { FloatingNewsletterCta } from "@/components/layout/FloatingNewsletterCta";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE_CONTACT, SITE_EXPANSION } from "@/lib/nav";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -32,6 +33,7 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <FloatingNewsletterCta />
       <SiteNoticePopup />
     </>
   );

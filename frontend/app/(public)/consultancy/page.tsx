@@ -24,7 +24,7 @@ export default function ConsultancyPage() {
 
   return (
     <>
-      {/* Division Hero — charcoal + orange accent */}
+      {/* Division Hero, charcoal + orange accent */}
       <section className="relative overflow-hidden bg-charcoal text-white">
         <Image
           src="/consulting_backgroung.jpeg"
@@ -34,13 +34,9 @@ export default function ConsultancyPage() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-charcoal/65" aria-hidden />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
-          aria-hidden
-        />
         <div className="content-shell relative section-pad">
-          <Badge variant="accent" className="mb-4 animate-fade-in-up">
+          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+            <Badge variant="accent" className="mb-4 animate-fade-in-up">
             {content.heroBadge}
           </Badge>
           <h1 className="hero-heading type-h2 animate-fade-in-up animate-delay-1">
@@ -49,6 +45,7 @@ export default function ConsultancyPage() {
           <p className="mt-6 max-w-2xl text-lg text-white/80 animate-fade-in-up animate-delay-2">
             {content.heroIntro}
           </p>
+          </div>
         </div>
       </section>
 

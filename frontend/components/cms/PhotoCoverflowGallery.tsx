@@ -14,13 +14,6 @@ export type GallerySlide = {
   category?: string;
 };
 
-const FALLBACK_CATEGORIES = [
-  "Investigations",
-  "Training",
-  "Compliance",
-  "Field Operations",
-] as const;
-
 function slideCategory(slide: GallerySlide): string {
   if (slide.category?.trim()) return slide.category.trim();
   if (slide.subtitle?.trim()) return slide.subtitle.trim();
@@ -60,43 +53,20 @@ export function PhotoCoverflowGallery({
     [slides],
   );
 
-  const categories = useMemo(() => {
-    const found = new Set(items.map((item) => item.category));
-    const ordered: string[] = FALLBACK_CATEGORIES.filter((category) =>
-      found.has(category),
-    );
-    for (const category of found) {
-      if (!ordered.includes(category)) ordered.push(category);
-    }
-    return ordered;
-  }, [items]);
-
-  const [filter, setFilter] = useState("All");
   const [active, setActive] = useState(0);
 
-  const filtered = useMemo(() => {
-    if (filter === "All") return items;
-    return items.filter((item) => item.category === filter);
-  }, [filter, items]);
-
   useEffect(() => {
-    setActive(0);
-  }, [filter]);
-
-  useEffect(() => {
-    if (active >= filtered.length) setActive(0);
-  }, [active, filtered.length]);
+    if (active >= items.length) setActive(0);
+  }, [active, items.length]);
 
   if (!items.length) return null;
 
-  const count = filtered.length;
-  if (!count) return null;
-
-  const current = filtered[Math.min(active, count - 1)]!;
+  const count = items.length;
+  const current = items[Math.min(active, count - 1)]!;
   const prevIndex = (active - 1 + count) % count;
   const nextIndex = (active + 1) % count;
-  const prev = filtered[prevIndex]!;
-  const next = filtered[nextIndex]!;
+  const prev = items[prevIndex]!;
+  const next = items[nextIndex]!;
 
   function go(delta: number) {
     setActive((value) => (value + delta + count) % count);
@@ -117,36 +87,6 @@ export function PhotoCoverflowGallery({
               {paragraph}
             </p>
           ) : null}
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => setFilter("All")}
-            className={cn(
-              "rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors",
-              filter === "All"
-                ? "bg-brand-gold text-brand-navy"
-                : "border border-brand-navy/15 bg-surface text-brand-navy hover:border-brand-gold/50",
-            )}
-          >
-            All
-          </button>
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setFilter(category)}
-              className={cn(
-                "rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors",
-                filter === category
-                  ? "bg-brand-gold text-brand-navy"
-                  : "border border-brand-navy/15 bg-surface text-brand-navy hover:border-brand-gold/50",
-              )}
-            >
-              {category}
-            </button>
-          ))}
         </div>
 
         <div className="relative mx-auto mt-10 max-w-6xl">
@@ -243,7 +183,7 @@ export function PhotoCoverflowGallery({
 
           {count > 1 ? (
             <div className="mt-5 flex items-center justify-center gap-2">
-              {filtered.map((slide, index) => (
+              {items.map((slide, index) => (
                 <button
                   key={slide.id}
                   type="button"
@@ -260,7 +200,7 @@ export function PhotoCoverflowGallery({
           ) : null}
 
           <div className="mt-6 flex items-center justify-center gap-2 overflow-x-auto pb-1">
-            {filtered.map((slide, index) => (
+            {items.map((slide, index) => (
               <button
                 key={`thumb-${slide.id}`}
                 type="button"

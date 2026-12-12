@@ -110,7 +110,7 @@ export function mergeExperts(
     sortOrder?: number;
   }>,
 ): ExpertProfile[] {
-  // Empty remote means CMS returned no published experts — do not resurrect hardcoded locals.
+  // Empty remote means CMS returned no published experts, do not resurrect hardcoded locals.
   if (!remote.length) return [];
   const localBySlug = new Map(local.map((expert) => [expert.slug, expert]));
   return [...remote]

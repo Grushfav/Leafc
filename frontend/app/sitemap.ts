@@ -3,7 +3,7 @@ import { INSIGHTS } from "@/lib/insights";
 
 export const dynamic = "force-static";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 const publicRoutes: {
   path: string;

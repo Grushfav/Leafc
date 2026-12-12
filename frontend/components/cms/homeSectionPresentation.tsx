@@ -2,7 +2,7 @@
 
 /**
  * Fixed visual chrome for the Home page CMS sections.
- * Backgrounds, patterns, and text alignment are design-locked — not CMS fields.
+ * Backgrounds, patterns, and text alignment are design-locked, not CMS fields.
  * Only editable copy/media from the section document is injected.
  */
 
@@ -278,7 +278,8 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
       return (
         <section
           key={section.id}
-          className="relative overflow-hidden bg-brand-navy text-white section-pad"
+          id="stay-informed"
+          className="relative overflow-hidden bg-brand-navy text-white section-pad scroll-mt-24"
         >
           <div
             className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
@@ -352,7 +353,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
                   Service inquiry
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Choose your service, add your details, and submit — three quick steps.
+                  Choose your service, add your details, and submit, three quick steps.
                 </p>
                 <ServiceInquiryForm className="mt-6" compact />
               </div>

@@ -394,7 +394,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-brand-navy text-white section-pad">
+      <section
+        id="stay-informed"
+        className="relative overflow-hidden bg-brand-navy text-white section-pad scroll-mt-24"
+      >
         <div
           className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold"
           aria-hidden
@@ -414,7 +417,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Get started — service inquiry */}
+      {/* Get started, service inquiry */}
       <section id="get-started" className="border-t border-border-subtle bg-warm-cream section-pad">
         <div className="content-shell">
           <div className="grid items-start gap-[var(--gap-split)] lg:grid-cols-2 lg:gap-[var(--gap-split-lg)]">
@@ -424,7 +427,7 @@ export default function HomePage() {
                 Ready to use our services?
               </h2>
               <p className="type-lead measure mt-6 text-charcoal/80">
-                Submit an inquiry to begin your engagement — whether you need
+                Submit an inquiry to begin your engagement, whether you need
                 consultancy, investigations, training, or integrity screening.
                 Our intake team responds within two business days.
               </p>
@@ -471,7 +474,7 @@ export default function HomePage() {
                 Service inquiry
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Choose your service, add your details, and submit — three quick steps.
+                Choose your service, add your details, and submit, three quick steps.
               </p>
               <ServiceInquiryForm className="mt-6" compact />
             </div>

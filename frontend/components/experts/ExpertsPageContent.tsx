@@ -13,7 +13,7 @@ import {
   mergeExperts,
 } from "@/lib/experts";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 export function ExpertsPageContent() {
   const { experts: remote, status } = useCmsExpertsState();

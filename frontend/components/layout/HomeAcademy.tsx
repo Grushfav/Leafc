@@ -7,7 +7,7 @@ export const ACADEMY_MURAL_SRC = "/Leafc_academy_section_img.png";
 
 export const DEFAULT_ACADEMY_HEADING = "LEAF-C Academy";
 export const DEFAULT_ACADEMY_PARAGRAPH =
-  "Structured programmes for professionals and institutions — investigations, integrity, and financial crime, with case work and a LEAF-C certificate.";
+  "Structured programmes for professionals and institutions, investigations, integrity, and financial crime, with case work and a LEAF-C certificate.";
 
 const ACADEMY_VALUES = [
   "Knowledge",
@@ -37,7 +37,7 @@ export function HomeAcademy({
         priority={false}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-charcoal/85 via-charcoal/78 to-charcoal/92"
+        className="absolute inset-0 bg-gradient-to-b from-charcoal/55 via-charcoal/45 to-charcoal/65"
         aria-hidden
       />
       <div

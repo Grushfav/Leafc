@@ -1,13 +1,14 @@
 /**
- * Small stale-while-revalidate cache for published CMS responses.
+ * Stale-while-revalidate cache for published CMS responses.
  *
  * - In-memory map: instant on in-site navigation.
- * - sessionStorage: instant on refresh / repeat visits within the tab session.
+ * - localStorage: survives refresh and new tabs so return visits never
+ *   flash built-in fallback copy while the API loads.
  *
- * Only browser code should read or write it (sessionStorage access is guarded).
+ * Only browser code should read or write it (storage access is guarded).
  */
 
-const STORAGE_PREFIX = "leafc:cms:v1:";
+const STORAGE_PREFIX = "leafc:cms:v2:";
 
 const memory = new Map<string, unknown>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -17,13 +18,36 @@ export type CacheHit<T> = { hit: true; value: T } | { hit: false };
 function storage(): Storage | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.sessionStorage;
+    return window.localStorage;
   } catch {
     return null;
   }
 }
 
+/** Drop the previous sessionStorage-only cache so we do not keep stale keys. */
+function clearLegacySessionCache() {
+  if (typeof window === "undefined") return;
+  try {
+    const session = window.sessionStorage;
+    const keys: string[] = [];
+    for (let i = 0; i < session.length; i += 1) {
+      const key = session.key(i);
+      if (key?.startsWith("leafc:cms:v1:")) keys.push(key);
+    }
+    for (const key of keys) session.removeItem(key);
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+let legacyCleared = false;
+
 export function readCmsCache<T>(key: string): CacheHit<T> {
+  if (!legacyCleared) {
+    legacyCleared = true;
+    clearLegacySessionCache();
+  }
+
   if (memory.has(key)) {
     return { hit: true, value: memory.get(key) as T };
   }

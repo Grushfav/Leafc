@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CmsFadeIn } from "@/components/cms/CmsHold";
+import { CmsFadeIn, CmsHold } from "@/components/cms/CmsHold";
 import { SectionRenderer } from "@/components/cms/SectionRenderer";
 import {
   useCmsExpertsState,
@@ -19,9 +19,14 @@ export function CmsOrFallback({
   const { content, status, preview } = usePublishedCmsPage(slug);
   const { experts } = useCmsExpertsState();
 
-  // First paint is the built-in page, including the hero headline.
-  // Published CMS replaces it after the request settles.
-  if (status === "loading" || !content) {
+  // Hold while loading so built-in static copy never flashes before CMS.
+  // Cached CMS is applied in useLayoutEffect before paint on return visits.
+  if (status === "loading") {
+    return <CmsHold />;
+  }
+
+  // Only use the built-in page if the API failed/timed out or returned nothing.
+  if (status === "timeout" || status === "failed" || !content) {
     return <>{children}</>;
   }
 
@@ -36,7 +41,7 @@ export function CmsOrFallback({
     <CmsFadeIn>
       {preview ? (
         <div className="bg-brand-navy px-4 py-2 text-center text-sm text-white">
-          Previewing unpublished draft — visitors still see the live published version.
+          Previewing unpublished draft, visitors still see the live published version.
         </div>
       ) : null}
       <SectionRenderer content={content} experts={experts ?? []} slug={slug} />

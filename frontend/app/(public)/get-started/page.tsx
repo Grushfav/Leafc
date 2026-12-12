@@ -71,13 +71,9 @@ export default function GetStartedPage() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-charcoal/65" aria-hidden />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-transparent"
-          aria-hidden
-        />
         <div className="content-shell relative section-pad">
-          <Badge variant="accent" className="mb-4">
+          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+            <Badge variant="accent" className="mb-4">
             Get Started
           </Badge>
           <h1 className="hero-heading max-w-3xl text-4xl font-bold sm:text-5xl">
@@ -88,6 +84,7 @@ export default function GetStartedPage() {
             training, or integrity screening, submit an inquiry and our team will
             guide you through the next steps.
           </p>
+          </div>
         </div>
       </section>
 
@@ -179,7 +176,7 @@ export default function GetStartedPage() {
                 </address>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   All inquiries are handled confidentially. For sensitive matters,
-                  note your confidentiality requirements in the message field — our
+                  note your confidentiality requirements in the message field, our
                   intake team follows strict chain-of-custody protocols from first
                   contact.
                 </p>

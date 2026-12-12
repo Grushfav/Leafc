@@ -19,7 +19,7 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | LEAF-C",
   },
   description:
-    "LEAF-C — Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
+    "LEAF-C, Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     siteName: "LEAF-C",
     title: "LEAF-C | Law Enforcement Against Financial Crimes",
     description:
-      "LEAF-C — Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
+      "LEAF-C, Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
   },
   twitter: {
     card: "summary_large_image",
     title: "LEAF-C | Law Enforcement Against Financial Crimes",
     description:
-      "LEAF-C — Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
+      "LEAF-C, Law Enforcement Against Financial Crimes. Multidisciplinary investigative, compliance, and training services for public and private sector clients.",
   },
 };
 

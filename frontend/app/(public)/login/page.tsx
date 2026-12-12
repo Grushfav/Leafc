@@ -9,7 +9,7 @@ export default function LoginPage() {
       <PageHero
         badge="Staff sign in"
         title="LEAF-C workspace"
-        description="Admins and agents sign in here. Clients do not need an account — use Get Started to request services."
+        description="Admins and agents sign in here. Clients do not need an account, use Get Started to request services."
         imageSrc="/hero-justice.svg"
         imageClassName="object-cover object-[center_right]"
         actions={

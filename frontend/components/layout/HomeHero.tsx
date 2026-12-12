@@ -31,7 +31,7 @@ const DEFAULT_CONTENT = {
   paragraph:
     "LEAF‑C provides multidisciplinary investigative, compliance, and training services, combining institutional rigor with deep expertise to support governments, enterprises, and justice partners worldwide.",
   primaryCta: { label: INQUIRY_LABEL, href: INQUIRY_HREF },
-  secondaryCta: { label: "Explore Divisions", href: "/consultancy" },
+  secondaryCta: { label: "Our courses", href: "/training" },
 } as const;
 
 export function HomeHero({
@@ -155,6 +155,12 @@ export function HomeHero({
   const primary = primaryCta
     ? { ...primaryCta, label: inquiryLabel(primaryCta.label) }
     : null;
+  const secondary =
+    secondaryCta &&
+    (secondaryCta.href === "/experts" ||
+      secondaryCta.label.trim().toLowerCase() === "our experts")
+      ? { label: "Our courses", href: "/training" }
+      : secondaryCta;
 
   return (
     <section className="relative min-h-[442px] overflow-hidden bg-charcoal sm:min-h-[520px]">
@@ -211,23 +217,33 @@ export function HomeHero({
         </video>
       )}
 
-      <div
-        className="hero-wash absolute inset-0 bg-gradient-to-r from-warm-white/80 from-0% via-warm-white/55 via-[38%] to-transparent to-[58%]"
-        aria-hidden
-      />
-
       <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
-        <div className="hero-card max-w-2xl rounded-2xl bg-warm-white/20 p-5 shadow-lg backdrop-blur-sm sm:p-7 lg:max-w-xl">
+        <div
+          className="hero-card max-w-2xl rounded-2xl p-5 shadow-lg sm:p-7 lg:max-w-xl"
+          style={{
+            background:
+              "linear-gradient(145deg, rgba(8,6,4,0.78) 0%, rgba(28,18,8,0.72) 45%, rgba(173,140,83,0.42) 100%)",
+            border: "1px solid rgba(200,164,93,0.4)",
+            backdropFilter: "blur(14px)",
+            WebkitBackdropFilter: "blur(14px)",
+          }}
+        >
           {label ? (
             <Badge variant="accent" className="mb-5">
               {label}
             </Badge>
           ) : null}
-          <h1 className="type-h2 text-brand-navy lg:text-[3.5rem] lg:leading-[1.05]">
+          <h1
+            className="type-h2 lg:text-[3.5rem] lg:leading-[1.05]"
+            style={{ color: "var(--warm-white)" }}
+          >
             {heading}
           </h1>
           {paragraph ? (
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-navy/80 sm:text-lg">
+            <p
+              className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
+              style={{ color: "rgba(255,255,255,0.88)" }}
+            >
               {paragraph}
             </p>
           ) : null}
@@ -237,9 +253,18 @@ export function HomeHero({
                 {primary.label}
               </Button>
             ) : null}
-            {secondaryCta ? (
-              <Button href={secondaryCta.href} variant="outline" size="lg">
-                {secondaryCta.label}
+            {secondary ? (
+              <Button
+                href={secondary.href}
+                variant="outline"
+                size="lg"
+                className="border-white/70 hover:brightness-95"
+                style={{
+                  color: "var(--brand-navy-light)",
+                  backgroundColor: "var(--warm-white)",
+                }}
+              >
+                {secondary.label}
               </Button>
             ) : null}
           </div>

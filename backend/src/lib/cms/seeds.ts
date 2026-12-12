@@ -48,16 +48,27 @@ export const DEFAULT_NAV: NavContent = {
 export const DEFAULT_FOOTER: FooterContent = {
   version: 1,
   blurb:
-    "Law Enforcement Against Financial Crimes — delivering investigative excellence and compliance solutions for public and private sector clients worldwide.",
+    "Law Enforcement Against Financial Crimes, delivering investigative excellence and compliance solutions for public and private sector clients worldwide.",
   location: "Kingston, Jamaica",
   phoneDisplay: "(876) 484-7802",
   phoneHref: "tel:+18764847802",
-  email: "support@leafc.net",
+  email: "support@leafc.co",
   social: [
-    { id: "soc-ig", label: "Instagram", href: "https://www.instagram.com/leafc" },
-    { id: "soc-tt", label: "TikTok", href: "https://www.tiktok.com/@leafc" },
-    { id: "soc-li", label: "LinkedIn", href: "https://www.linkedin.com/company/leaf-c" },
-    { id: "soc-fb", label: "Facebook", href: "https://www.facebook.com/leafc" },
+    {
+      id: "soc-ig",
+      label: "Instagram",
+      href: "https://www.instagram.com/leafc.co?lqvp=NzY4OHpseGNreWI0",
+    },
+    {
+      id: "soc-tt",
+      label: "TikTok",
+      href: "https://www.tiktok.com/@leafc.co?_r=1&_t=ZS-9C9MTQ3zovZ",
+    },
+    {
+      id: "soc-li",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/leaf-c-ltd/about/",
+    },
   ],
   companyLinks: [
     { id: "co-about", label: "About us", href: "/about", visible: true },
@@ -182,7 +193,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             mediaType: "video",
             mediaUrl: "/Lady_justice_Video.webm",
             primaryCta: { label: "Start an inquiry", href: "/get-started" },
-            secondaryCta: { label: "Explore Divisions", href: "/consultancy" },
+            secondaryCta: { label: "Our courses", href: "/training" },
           },
           {
             id: id("home-about"),
@@ -191,7 +202,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             heading: "Who we are",
             paragraphs: [
               "We help organisations strengthen prevention, improve investigative readiness, and decide with reliable information.",
-              "We serve organisations that need specialist capability without maintaining every discipline internally — defining the scope, assigning the right expertise, and reporting through clear findings, briefings, or training outcomes.",
+              "We serve organisations that need specialist capability without maintaining every discipline internally, defining the scope, assigning the right expertise, and reporting through clear findings, briefings, or training outcomes.",
             ],
             sidePanel: {
               stats: [
@@ -313,7 +324,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Training & Capacity Building",
             heading: "LEAF-C Academy",
             paragraph:
-              "Structured programmes for professionals and institutions — investigations, integrity, and financial crime, with case work and a LEAF-C certificate.",
+              "Structured programmes for professionals and institutions, investigations, integrity, and financial crime, with case work and a LEAF-C certificate.",
             buttonLabel: "View upcoming programmes",
             buttonHref: "/training",
           },
@@ -404,7 +415,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Start an inquiry",
             heading: "Ready to use our services?",
             paragraph:
-              "Submit an inquiry to begin your engagement — whether you need consultancy, investigations, training, or integrity screening. Our intake team responds within two business days.",
+              "Submit an inquiry to begin your engagement, whether you need consultancy, investigations, training, or integrity screening. Our intake team responds within two business days.",
           },
         ],
       };
@@ -424,7 +435,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             type: "richText",
             heading: "Mission",
             paragraphs: [
-              "Our mission is to give governments, enterprises, and justice partners clear, defensible findings and capability — through disciplined investigation, compliance advice, professional training, and integrity testing — so they can decide and act with confidence.",
+              "Our mission is to give governments, enterprises, and justice partners clear, defensible findings and capability, through disciplined investigation, compliance advice, professional training, and integrity testing, so they can decide and act with confidence.",
             ],
           },
           {
@@ -432,7 +443,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             type: "richText",
             heading: "Who we are",
             paragraphs: [
-              "LEAF-C was established in Kingston, Jamaica to put specialist investigative and integrity capability within reach of private clients, companies, government agencies, and institutions that cannot — or should not — carry every discipline alone.",
+              "LEAF-C was established in Kingston, Jamaica to put specialist investigative and integrity capability within reach of private clients, companies, government agencies, and institutions that cannot, or should not, carry every discipline alone.",
               "Engagements are led by the division that fits the issue. Inquiries are confidential from first contact. We respond within two business days.",
             ],
           },
@@ -457,7 +468,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               {
                 id: id("about-step-deliver"),
                 title: "Deliver and brief",
-                body: "Findings are communicated through clear reports, briefings, or training outcomes — work that can be explained under later review.",
+                body: "Findings are communicated through clear reports, briefings, or training outcomes, work that can be explained under later review.",
               },
             ],
           },

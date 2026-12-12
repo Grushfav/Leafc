@@ -26,7 +26,7 @@ export function CardGridEditor({
   return (
     <div className="space-y-4">
       <p className="text-sm font-medium text-brand-navy">
-        Service cards — edit title, bullets, image, and link
+        Service cards, edit title, bullets, image, and link
       </p>
       {section.cards.map((card, index) => {
         const thumb = resolveCmsAssetUrl(card.image);

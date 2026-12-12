@@ -41,11 +41,15 @@ export function useDivisionPageState(slug: DivisionSlug): {
   const { user, token, isReady } = useAuth();
   const usePreview = isPreviewQuery() && Boolean(token) && canEditSiteContent(user);
 
-  const key = isReady
-    ? usePreview
-      ? `page:${slug}:preview`
-      : `page:${slug}`
-    : null;
+  // Published divisions load immediately so localStorage can paint before the API.
+  const preview = isPreviewQuery();
+  const key = preview
+    ? isReady
+      ? usePreview
+        ? `page:${slug}:preview`
+        : `page:${slug}`
+      : null
+    : `page:${slug}`;
 
   const { data, status } = useCmsResource<PageContent | null>(
     key,

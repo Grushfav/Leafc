@@ -30,7 +30,7 @@ export const SITE_CONTACT = {
   location: "Kingston, Jamaica",
   phoneDisplay: "(876) 484-7802",
   phoneHref: "tel:+18764847802",
-  email: "support@leafc.net",
+  email: "support@leafc.co",
 } as const;
 
 export const DIVISION_LINKS = [
@@ -48,8 +48,16 @@ export const PRIMARY_NAV_LINKS = [
 ] as const;
 
 export const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/leafc", label: "Instagram" },
-  { href: "https://www.tiktok.com/@leafc", label: "TikTok" },
-  { href: "https://www.linkedin.com/company/leaf-c", label: "LinkedIn" },
-  { href: "https://www.facebook.com/leafc", label: "Facebook" },
+  {
+    href: "https://www.instagram.com/leafc.co?lqvp=NzY4OHpseGNreWI0",
+    label: "Instagram",
+  },
+  {
+    href: "https://www.tiktok.com/@leafc.co?_r=1&_t=ZS-9C9MTQ3zovZ",
+    label: "TikTok",
+  },
+  {
+    href: "https://www.linkedin.com/company/leaf-c-ltd/about/",
+    label: "LinkedIn",
+  },
 ] as const;
