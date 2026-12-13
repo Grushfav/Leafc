@@ -46,7 +46,8 @@ export function HomeHero({
   const videoRef = useRef<HTMLVideoElement>(null);
   const frozenRef = useRef(false);
   const safetyTimeoutRef = useRef<number>(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  /** Video only on sm+ and when motion is allowed; mobile uses the poster photo. */
+  const [playVideo, setPlayVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
   const showVideoFrame = useCallback(() => {
@@ -64,30 +65,37 @@ export function HomeHero({
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 640px)");
     const sync = () => {
-      if (media.matches) {
-        setReduceMotion(true);
+      const enabled = desktop.matches && !motion.matches;
+      setPlayVideo(enabled);
+      if (!enabled) {
         frozenRef.current = true;
+        setVideoReady(false);
+      } else {
+        frozenRef.current = false;
       }
     };
     sync();
-    media.addEventListener("change", sync);
+    motion.addEventListener("change", sync);
+    desktop.addEventListener("change", sync);
     return () => {
-      media.removeEventListener("change", sync);
+      motion.removeEventListener("change", sync);
+      desktop.removeEventListener("change", sync);
       window.clearTimeout(safetyTimeoutRef.current);
     };
   }, []);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (!playVideo) return;
     const timeout = window.setTimeout(freezeLastFrame, INTRO_FALLBACK_MS);
     return () => window.clearTimeout(timeout);
-  }, [reduceMotion, freezeLastFrame]);
+  }, [playVideo, freezeLastFrame]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reduceMotion) return;
+    if (!video || !playVideo) return;
 
     video.defaultMuted = true;
     video.muted = true;
@@ -150,7 +158,7 @@ export function HomeHero({
       document.removeEventListener("visibilitychange", restoreAfterReturn);
       window.removeEventListener("pageshow", restoreAfterReturn);
     };
-  }, [reduceMotion, freezeLastFrame]);
+  }, [playVideo, freezeLastFrame]);
 
   const primary = primaryCta
     ? { ...primaryCta, label: inquiryLabel(primaryCta.label) }
@@ -172,7 +180,7 @@ export function HomeHero({
         className={HERO_MEDIA_CLASS}
         sizes="100vw"
       />
-      {reduceMotion ? null : (
+      {playVideo ? (
         <video
           ref={videoRef}
           className={cn(
@@ -215,19 +223,10 @@ export function HomeHero({
           <source src={videoSrc} type="video/webm" />
           <source src={videoSrcMp4} type="video/mp4" />
         </video>
-      )}
+      ) : null}
 
       <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
-        <div
-          className="hero-card max-w-2xl rounded-2xl p-5 shadow-lg sm:p-7 lg:max-w-xl"
-          style={{
-            background:
-              "linear-gradient(145deg, rgba(8,6,4,0.32) 0%, rgba(28,18,8,0.28) 45%, rgba(173,140,83,0.16) 100%)",
-            border: "1px solid rgba(200,164,93,0.4)",
-            backdropFilter: "blur(14px)",
-            WebkitBackdropFilter: "blur(14px)",
-          }}
-        >
+        <div className="hero-card max-w-2xl lg:max-w-xl">
           {label ? (
             <Badge variant="accent" className="mb-5">
               {label}
