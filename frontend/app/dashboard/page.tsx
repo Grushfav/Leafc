@@ -11,6 +11,7 @@ import {
 import {
   formatCompactDate,
   formatSessionWhen,
+  clientTypeLabel,
   inquiryStatusBadgeVariant,
   inquiryStatusLabel,
   serviceInterestLabel,
@@ -25,11 +26,14 @@ import { Badge } from "@/components/ui/Badge";
 import { PageLoader } from "@/components/ui/LogoLoader";
 import { useAuth } from "@/components/auth/AuthProvider";
 import {
+  assignInquiry,
   fetchDashboardSummary,
   fetchInquiries,
+  fetchInquiryMembers,
   isStaffRole,
   type AuthError,
   type DashboardSummary,
+  type InquiryMember,
   type InquiryRecord,
 } from "@/lib/auth";
 import {
@@ -84,8 +88,11 @@ export default function DashboardPage() {
   const { user, token, isReady } = useAuth();
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [inquiries, setInquiries] = useState<InquiryRecord[] | null>(null);
+  const [members, setMembers] = useState<InquiryMember[]>([]);
   const [sessions, setSessions] = useState<TrainingSession[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [assigningId, setAssigningId] = useState<number | null>(null);
+  const [assignError, setAssignError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isReady) return;
@@ -103,10 +110,12 @@ export default function DashboardPage() {
           fetchDashboardSummary(token),
           fetchInquiries(token),
           fetchTrainingSessions(token),
-        ]).then(([nextSummary, nextInquiries, nextSessions]) => {
+          fetchInquiryMembers(token),
+        ]).then(([nextSummary, nextInquiries, nextSessions, nextMembers]) => {
           setSummary(nextSummary);
           setInquiries(nextInquiries);
           setSessions(nextSessions);
+          setMembers(nextMembers);
         })
       : Promise.all([fetchDashboardSummary(token), fetchInquiries(token)]).then(
           ([nextSummary, nextInquiries]) => {
@@ -144,6 +153,26 @@ export default function DashboardPage() {
       ),
     [inquiries],
   );
+
+  async function handleAssignInquiry(
+    inquiryId: number,
+    assignedToId: number | null,
+  ) {
+    if (!token) return;
+    setAssignError(null);
+    setAssigningId(inquiryId);
+    try {
+      const updated = await assignInquiry(token, inquiryId, assignedToId);
+      setInquiries((current) =>
+        (current ?? []).map((item) => (item.id === updated.id ? updated : item)),
+      );
+    } catch (error) {
+      const apiError = error as AuthError;
+      setAssignError(apiError.error ?? "Unable to assign this inquiry.");
+    } finally {
+      setAssigningId(null);
+    }
+  }
 
   if (!isReady || !user) {
     return <PageLoader label="Loading workspace…" />;
@@ -274,8 +303,8 @@ export default function DashboardPage() {
           title={staff ? "Incoming inquiries" : "Your inquiries"}
           description={
             staff
-              ? "Live submissions from the public intake form."
-              : "Requests submitted with this account email."
+              ? "Live submissions from the public intake form. Open a row for the full request and notes."
+              : "Requests submitted with this account email. Open a row for the full request and notes."
           }
           loading={inquiries === null}
           loadingLabel="Loading inquiries…"
@@ -304,13 +333,30 @@ export default function DashboardPage() {
               title={item.fullName}
               email={item.email}
               phone={item.phone}
-              meta={serviceInterestLabel(item.serviceInterest)}
+              organization={item.organization}
+              clientType={clientTypeLabel(item.clientType)}
+              service={serviceInterestLabel(item.serviceInterest)}
+              message={item.message}
+              assignedToId={item.assignedToId}
+              assignedToName={item.assignedToName}
               status={
                 <Badge variant={inquiryStatusBadgeVariant(item.status)}>
                   {inquiryStatusLabel(item.status)}
                 </Badge>
               }
+              statusLabel={inquiryStatusLabel(item.status)}
               date={formatCompactDate(item.createdAt)}
+              canAssign={staff}
+              members={members}
+              assigning={assigningId === item.id}
+              assignError={staff ? assignError : null}
+              onAssign={
+                staff
+                  ? (assignedToId) => {
+                      void handleAssignInquiry(item.id, assignedToId);
+                    }
+                  : undefined
+              }
             />
           ))}
         </WorkQueue>

@@ -107,6 +107,13 @@ export interface RegisterPayload {
   organizationName?: string;
 }
 
+export interface InquiryMember {
+  id: number;
+  name: string;
+  email: string;
+  role: AccountRole;
+}
+
 export interface InquiryRecord {
   id: number;
   referenceNumber: string;
@@ -116,7 +123,11 @@ export interface InquiryRecord {
   organization: string | null;
   clientType: string;
   serviceInterest: string;
+  message?: string | null;
   status: string;
+  assignedToId?: number | null;
+  assignedToName?: string | null;
+  assignedToEmail?: string | null;
   createdAt: string;
 }
 
@@ -378,6 +389,30 @@ export async function fetchInquiries(
   });
   const data = await parseJson<{ inquiries: InquiryRecord[] }>(response);
   return data.inquiries;
+}
+
+export async function fetchInquiryMembers(
+  token: string,
+): Promise<InquiryMember[]> {
+  const response = await fetch(`${API_URL}/inquiries/members`, {
+    headers: authHeaders(token),
+  });
+  const data = await parseJson<{ members: InquiryMember[] }>(response);
+  return data.members;
+}
+
+export async function assignInquiry(
+  token: string,
+  inquiryId: number,
+  assignedToId: number | null,
+): Promise<InquiryRecord> {
+  const response = await fetch(`${API_URL}/inquiries/${inquiryId}/assign`, {
+    method: "PATCH",
+    headers: authHeaders(token),
+    body: JSON.stringify({ assignedToId }),
+  });
+  const data = await parseJson<{ inquiry: InquiryRecord }>(response);
+  return data.inquiry;
 }
 
 export async function fetchInvite(rawToken: string) {

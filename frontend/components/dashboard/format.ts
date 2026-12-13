@@ -1,4 +1,4 @@
-import { SERVICE_INTEREST_OPTIONS } from "@/lib/api";
+import { CLIENT_TYPE_OPTIONS, SERVICE_INTEREST_OPTIONS } from "@/lib/api";
 
 export function formatCompactDate(value: string) {
   return new Date(value).toLocaleDateString(undefined, {
@@ -31,6 +31,13 @@ export function serviceInterestLabel(value: string) {
   return (
     SERVICE_SHORT_LABELS[value] ??
     SERVICE_INTEREST_OPTIONS.find((option) => option.value === value)?.label ??
+    value.replace(/_/g, " ")
+  );
+}
+
+export function clientTypeLabel(value: string) {
+  return (
+    CLIENT_TYPE_OPTIONS.find((option) => option.value === value)?.label ??
     value.replace(/_/g, " ")
   );
 }

@@ -467,6 +467,7 @@ export const serviceInquiries = pgTable("service_inquiries", {
   serviceInterest: inquiryServiceInterestEnum("service_interest").notNull(),
   message: text("message").notNull(),
   status: inquiryStatusEnum("status").notNull().default("new"),
+  assignedToId: integer("assigned_to_id").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -478,6 +479,7 @@ export const usersRelations = relations(users, ({ one, many }) => ({
     references: [divisions.id],
   }),
   assignedCases: many(cases, { relationName: "assignedCases" }),
+  assignedInquiries: many(serviceInquiries, { relationName: "assignedInquiries" }),
   clientCases: many(cases, { relationName: "clientCases" }),
   caseAssignments: many(caseAssignments),
   caseNotes: many(caseNotes),
@@ -502,6 +504,14 @@ export const academyCoursesRelations = relations(academyCourses, ({ one }) => ({
   createdBy: one(users, {
     fields: [academyCourses.createdById],
     references: [users.id],
+  }),
+}));
+
+export const serviceInquiriesRelations = relations(serviceInquiries, ({ one }) => ({
+  assignedTo: one(users, {
+    fields: [serviceInquiries.assignedToId],
+    references: [users.id],
+    relationName: "assignedInquiries",
   }),
 }));
 

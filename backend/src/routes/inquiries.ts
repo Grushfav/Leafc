@@ -1,9 +1,15 @@
 import { Router } from "express";
-import { desc, eq } from "drizzle-orm";
-import { serviceInquiries } from "../db/schema.js";
+import { and, desc, eq, inArray } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
+import { serviceInquiries, users } from "../db/schema.js";
 import { db } from "../db/index.js";
 import { sendInquiryEmails } from "../lib/inquiry-mail.js";
-import { isStaffRole, requireAuth } from "../middleware/auth.js";
+import {
+  isStaffRole,
+  requireAuth,
+  requireStaff,
+  STAFF_ROLES,
+} from "../middleware/auth.js";
 
 export const inquiriesRouter = Router();
 
@@ -149,47 +155,45 @@ inquiriesRouter.post("/", async (req, res) => {
   }
 });
 
+const assignee = alias(users, "inquiry_assignee");
+
+const inquiryColumns = {
+  id: serviceInquiries.id,
+  referenceNumber: serviceInquiries.referenceNumber,
+  fullName: serviceInquiries.fullName,
+  email: serviceInquiries.email,
+  phone: serviceInquiries.phone,
+  organization: serviceInquiries.organization,
+  clientType: serviceInquiries.clientType,
+  serviceInterest: serviceInquiries.serviceInterest,
+  message: serviceInquiries.message,
+  status: serviceInquiries.status,
+  assignedToId: serviceInquiries.assignedToId,
+  assignedToName: assignee.name,
+  assignedToEmail: assignee.email,
+  createdAt: serviceInquiries.createdAt,
+} as const;
+
+function parseId(value: string | string[] | undefined): number | null {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (!raw) return null;
+  const id = Number(raw);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
 inquiriesRouter.get("/", requireAuth, async (req, res) => {
   try {
-    if (isStaffRole(req.auth!.role)) {
-      const rows = await db
-        .select({
-          id: serviceInquiries.id,
-          referenceNumber: serviceInquiries.referenceNumber,
-          fullName: serviceInquiries.fullName,
-          email: serviceInquiries.email,
-          phone: serviceInquiries.phone,
-          organization: serviceInquiries.organization,
-          clientType: serviceInquiries.clientType,
-          serviceInterest: serviceInquiries.serviceInterest,
-          status: serviceInquiries.status,
-          createdAt: serviceInquiries.createdAt,
-        })
-        .from(serviceInquiries)
-        .orderBy(desc(serviceInquiries.createdAt))
-        .limit(50);
-
-      res.json({ inquiries: rows });
-      return;
-    }
-
-    const rows = await db
-      .select({
-        id: serviceInquiries.id,
-        referenceNumber: serviceInquiries.referenceNumber,
-        fullName: serviceInquiries.fullName,
-        email: serviceInquiries.email,
-        phone: serviceInquiries.phone,
-        organization: serviceInquiries.organization,
-        clientType: serviceInquiries.clientType,
-        serviceInterest: serviceInquiries.serviceInterest,
-        status: serviceInquiries.status,
-        createdAt: serviceInquiries.createdAt,
-      })
+    const base = db
+      .select(inquiryColumns)
       .from(serviceInquiries)
-      .where(eq(serviceInquiries.email, req.auth!.email))
-      .orderBy(desc(serviceInquiries.createdAt))
-      .limit(50);
+      .leftJoin(assignee, eq(assignee.id, serviceInquiries.assignedToId));
+
+    const rows = isStaffRole(req.auth!.role)
+      ? await base.orderBy(desc(serviceInquiries.createdAt)).limit(50)
+      : await base
+          .where(eq(serviceInquiries.email, req.auth!.email))
+          .orderBy(desc(serviceInquiries.createdAt))
+          .limit(50);
 
     res.json({ inquiries: rows });
   } catch (error) {
@@ -197,3 +201,94 @@ inquiriesRouter.get("/", requireAuth, async (req, res) => {
     res.status(500).json({ error: "Unable to load inquiries." });
   }
 });
+
+inquiriesRouter.get("/members", requireAuth, requireStaff, async (_req, res) => {
+  try {
+    const members = await db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        role: users.role,
+      })
+      .from(users)
+      .where(
+        and(inArray(users.role, [...STAFF_ROLES]), eq(users.isActive, true)),
+      )
+      .orderBy(users.name);
+
+    res.json({ members });
+  } catch (error) {
+    console.error("Failed to list inquiry members:", error);
+    res.status(500).json({ error: "Unable to load members." });
+  }
+});
+
+inquiriesRouter.patch(
+  "/:id/assign",
+  requireAuth,
+  requireStaff,
+  async (req, res) => {
+    const id = parseId(req.params.id);
+    if (!id) {
+      res.status(400).json({ error: "Invalid inquiry id." });
+      return;
+    }
+
+    const raw = (req.body as { assignedToId?: unknown }).assignedToId;
+    const assignedToId =
+      raw === null || raw === "" || raw === undefined ? null : Number(raw);
+
+    if (assignedToId !== null && (!Number.isInteger(assignedToId) || assignedToId <= 0)) {
+      res.status(400).json({ error: "Select a valid member." });
+      return;
+    }
+
+    try {
+      const [existing] = await db
+        .select({ id: serviceInquiries.id })
+        .from(serviceInquiries)
+        .where(eq(serviceInquiries.id, id))
+        .limit(1);
+
+      if (!existing) {
+        res.status(404).json({ error: "Inquiry not found." });
+        return;
+      }
+
+      if (assignedToId !== null) {
+        const [member] = await db
+          .select({
+            id: users.id,
+            isActive: users.isActive,
+            role: users.role,
+          })
+          .from(users)
+          .where(eq(users.id, assignedToId))
+          .limit(1);
+
+        if (!member || !member.isActive || !isStaffRole(member.role)) {
+          res.status(400).json({ error: "Select an active LEAF-C member." });
+          return;
+        }
+      }
+
+      await db
+        .update(serviceInquiries)
+        .set({ assignedToId })
+        .where(eq(serviceInquiries.id, id));
+
+      const [inquiry] = await db
+        .select(inquiryColumns)
+        .from(serviceInquiries)
+        .leftJoin(assignee, eq(assignee.id, serviceInquiries.assignedToId))
+        .where(eq(serviceInquiries.id, id))
+        .limit(1);
+
+      res.json({ inquiry });
+    } catch (error) {
+      console.error("Failed to assign inquiry:", error);
+      res.status(500).json({ error: "Unable to assign the inquiry." });
+    }
+  },
+);
