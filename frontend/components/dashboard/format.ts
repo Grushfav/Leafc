@@ -46,6 +46,22 @@ export function inquiryStatusLabel(status: string) {
   return status.replace(/_/g, " ");
 }
 
+export function newsletterStatusLabel(
+  status: "pending" | "subscribed" | "unsubscribed",
+) {
+  if (status === "subscribed") return "Subscribed";
+  if (status === "pending") return "Pending";
+  return "Unsubscribed";
+}
+
+export function newsletterStatusBadgeVariant(
+  status: "pending" | "subscribed" | "unsubscribed",
+): "success" | "warning" | "muted" {
+  if (status === "subscribed") return "success";
+  if (status === "pending") return "warning";
+  return "muted";
+}
+
 export function inquiryStatusBadgeVariant(
   status: string,
 ): "warning" | "outline-navy" | "accent" | "muted" {

@@ -18,7 +18,7 @@ export const DEFAULT_HOME_DIVISIONS = [
   },
   {
     href: "/training",
-    title: "Training",
+    title: "LEAF-C Academy",
     body: "Structured programmes with case work and a LEAF-C certificate.",
     image: "/services-training.png",
     imageAlt: "Professional training session with instructors and participants",
@@ -56,7 +56,7 @@ function resolveDivisions(cards?: DivisionCard[]) {
     const cms = byHref.get(fallback.href);
     return {
       href: fallback.href,
-      title: fallback.title,
+      title: cms?.title?.trim() || fallback.title,
       body: cms?.body?.trim() || fallback.body,
       image: cms?.image || fallback.image,
       imageAlt: cms?.imageAlt || fallback.imageAlt,

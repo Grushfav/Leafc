@@ -138,6 +138,7 @@ export interface DashboardSummary {
   newInquiries?: number;
   members?: number;
   trainingSessions?: number;
+  newsletterSubscribers?: number;
 }
 
 export function isStaffRole(role: AccountRole): role is StaffRole {

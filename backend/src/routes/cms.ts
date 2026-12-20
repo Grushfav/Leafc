@@ -6,13 +6,25 @@ import {
   discardUploadedFile,
   isAllowedImageFile,
 } from "../lib/avatars.js";
-import { parseCmsMediaUpload, persistCmsMediaUpload } from "../lib/cms/media.js";
+import {
+  isCmsImageMime,
+  MAX_CMS_MEDIA_BYTES,
+  parseCmsMediaUpload,
+  persistCmsMediaUpload,
+} from "../lib/cms/media.js";
+import {
+  isAllowedVideoFile,
+  isCmsVideoMime,
+  MAX_CMS_VIDEO_SECONDS,
+  readVideoDurationSeconds,
+} from "../lib/cms/video.js";
 import { DEFAULT_POLICIES } from "../lib/cms/policy-seeds.js";
 import {
   DEFAULT_EXPERTS,
   DEFAULT_FOOTER,
   DEFAULT_NAV,
   DEFAULT_NOTICE,
+  healHomeDivisionCards,
   isCmsPageSlug,
   isIncompleteAboutContent,
   isIncompleteHomeContent,
@@ -182,15 +194,25 @@ export async function ensurePageDraft(slug: string, userId?: number) {
       slug === "home" && isIncompleteHomeContent(existing.draftContent);
     const needsAboutUpgrade =
       slug === "about" && isIncompleteAboutContent(existing.draftContent);
-    if (needsHomeUpgrade || needsAboutUpgrade) {
-      const upgraded = needsHomeUpgrade
-        ? upgradeHomeContent(existing.draftContent)
-        : upgradeAboutContent(existing.draftContent);
+    let draft = needsHomeUpgrade
+      ? upgradeHomeContent(existing.draftContent)
+      : needsAboutUpgrade
+        ? upgradeAboutContent(existing.draftContent)
+        : existing.draftContent;
+    let changed = needsHomeUpgrade || needsAboutUpgrade;
+    if (slug === "home") {
+      const healed = healHomeDivisionCards(draft);
+      if (healed.changed) {
+        draft = healed.content;
+        changed = true;
+      }
+    }
+    if (changed) {
       // Upgrade draft only — never push upgrades into publishedContent on a read path.
       const [updated] = await db
         .update(cmsPages)
         .set({
-          draftContent: upgraded,
+          draftContent: draft,
           updatedById: userId,
           updatedAt: new Date(),
         })
@@ -310,10 +332,14 @@ cmsPublicRouter.get("/pages/:slug", async (req, res) => {
       res.json({ page: null });
       return;
     }
+    const content =
+      slug === "home"
+        ? healHomeDivisionCards(row.publishedContent).content
+        : row.publishedContent;
     res.json({
       page: {
         slug: row.slug,
-        content: row.publishedContent,
+        content,
         publishedAt: row.publishedAt,
         updatedAt: row.updatedAt,
       },
@@ -1014,10 +1040,45 @@ cmsAdminRouter.post("/media", parseCmsMediaUpload, async (req, res) => {
   }
   const file = req.file;
   if (!file) {
-    res.status(400).json({ error: "Choose an image to upload." });
+    res.status(400).json({ error: "Choose an image or video to upload." });
     return;
   }
   try {
+    if (isCmsVideoMime(file.mimetype)) {
+      const allowed = await isAllowedVideoFile(file.path, file.mimetype);
+      if (!allowed) {
+        await discardUploadedFile(file.path);
+        res.status(400).json({ error: "Use an MP4 or WebM video." });
+        return;
+      }
+      const duration = await readVideoDurationSeconds(file.path, file.mimetype);
+      if (duration == null || !Number.isFinite(duration) || duration <= 0) {
+        await discardUploadedFile(file.path);
+        res.status(400).json({
+          error: "Could not read that video. Export it as MP4 or WebM and try again.",
+        });
+        return;
+      }
+      if (duration > MAX_CMS_VIDEO_SECONDS + 0.5) {
+        await discardUploadedFile(file.path);
+        res.status(400).json({ error: "Videos must be 3 minutes or shorter." });
+        return;
+      }
+      const stored = await persistCmsMediaUpload(file);
+      res.status(201).json({ url: stored.url });
+      return;
+    }
+
+    if (!isCmsImageMime(file.mimetype) || file.size > MAX_CMS_MEDIA_BYTES) {
+      await discardUploadedFile(file.path);
+      res.status(400).json({
+        error: file.size > MAX_CMS_MEDIA_BYTES
+          ? "Image must be 5MB or smaller."
+          : "Use a JPEG, PNG, or WebP image.",
+      });
+      return;
+    }
+
     const allowed = await isAllowedImageFile(file.path, file.mimetype);
     if (!allowed) {
       await discardUploadedFile(file.path);
@@ -1029,6 +1090,6 @@ cmsAdminRouter.post("/media", parseCmsMediaUpload, async (req, res) => {
   } catch (error) {
     await discardUploadedFile(file.path);
     console.error("Failed to save CMS media:", error);
-    res.status(500).json({ error: "Unable to save image." });
+    res.status(500).json({ error: "Unable to save media." });
   }
 });

@@ -343,6 +343,24 @@ h6 {
 .animate-delay-2 { animation-delay: 0.2s; }
 .animate-delay-3 { animation-delay: 0.3s; }
 
+.hero-integrity-badge {
+  background-color: var(--brand-gold);
+  color: var(--brand-navy-dark);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.75rem;
+}
+
+.hero-card-fade {
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+.hero-card-fade-delay-1 { animation-delay: 0.12s; }
+.hero-card-fade-delay-2 { animation-delay: 0.24s; }
+.hero-card-fade-delay-3 { animation-delay: 0.36s; }
+
 /* CMS content fade-in after the loading hold */
 @keyframes cms-fade-in {
   from {
@@ -357,9 +375,24 @@ h6 {
   animation: cms-fade-in 0.22s ease-out both;
 }
 
+.stat-fade-pending {
+  opacity: 0;
+}
+
+.stat-fade-in {
+  animation: cms-fade-in 0.7s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cms-fade-in {
+  .cms-fade-in,
+  .animate-fade-in-up,
+  .hero-card-fade,
+  .stat-fade-in {
     animation: none;
+  }
+
+  .stat-fade-pending {
+    opacity: 1;
   }
 }
 

@@ -28,6 +28,7 @@ interface KpiMetricProps {
   value: ReactNode;
   hint?: string;
   href?: string;
+  onClick?: () => void;
   accent: keyof typeof accentClass;
   featured?: boolean;
 }
@@ -37,6 +38,7 @@ export function KpiMetric({
   value,
   hint,
   href,
+  onClick,
   accent,
   featured = false,
 }: KpiMetricProps) {
@@ -44,7 +46,7 @@ export function KpiMetric({
     "block overflow-hidden rounded-3xl border border-border-subtle bg-surface shadow-card",
     accentClass[accent],
     featured && "ring-1 ring-brand-navy/10",
-    href &&
+    (href || onClick) &&
       "transition-colors duration-150 hover:bg-warm-cream/70 focus-visible:bg-warm-cream/70",
   );
 
@@ -79,9 +81,28 @@ export function KpiMetric({
 
   if (href) {
     return (
-      <Link href={href} className={className}>
+      <Link
+        href={href}
+        className={className}
+        onClick={
+          onClick
+            ? (event) => {
+                event.preventDefault();
+                onClick();
+              }
+            : undefined
+        }
+      >
         {body}
       </Link>
+    );
+  }
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={cn(className, "w-full text-left")}>
+        {body}
+      </button>
     );
   }
 

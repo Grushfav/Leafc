@@ -7,6 +7,7 @@ import {
   absoluteLocalUploadUrl,
   storeUploadedFile,
 } from "../object-storage.js";
+import { MAX_CMS_VIDEO_BYTES } from "./video.js";
 
 export const CMS_MEDIA_DIR = path.join(process.cwd(), "uploads", "cms");
 export const CMS_MEDIA_PUBLIC_PREFIX = "/uploads/cms/";
@@ -16,6 +17,9 @@ const MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": ".jpg",
   "image/png": ".png",
   "image/webp": ".webp",
+  "video/mp4": ".mp4",
+  "video/webm": ".webm",
+  "video/quicktime": ".mov",
 };
 
 mkdirSync(CMS_MEDIA_DIR, { recursive: true });
@@ -33,7 +37,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: MAX_CMS_MEDIA_BYTES, files: 1 },
+  limits: { fileSize: MAX_CMS_VIDEO_BYTES, files: 1 },
   fileFilter: (_req, file, cb) => {
     if (MIME_TO_EXT[file.mimetype]) {
       cb(null, true);
@@ -54,15 +58,19 @@ export function parseCmsMediaUpload(
       return;
     }
     if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
-      res.status(400).json({ error: "Image must be 5MB or smaller." });
+      res.status(400).json({
+        error: "File is too large. Images max 5MB, videos max 80MB.",
+      });
       return;
     }
     if (err instanceof Error && err.message === "INVALID_CMS_MEDIA_TYPE") {
-      res.status(400).json({ error: "Use a JPEG, PNG, or WebP image." });
+      res.status(400).json({
+        error: "Use a JPEG, PNG, WebP image, or an MP4/WebM video.",
+      });
       return;
     }
     console.error("CMS media upload failed:", err);
-    res.status(400).json({ error: "Unable to upload that image." });
+    res.status(400).json({ error: "Unable to upload that file." });
   });
 }
 
@@ -81,4 +89,8 @@ export async function persistCmsMediaUpload(file: Express.Multer.File) {
     contentType: file.mimetype,
     localPublicUrl: cmsMediaPublicUrl(file.filename),
   });
+}
+
+export function isCmsImageMime(mime: string): boolean {
+  return mime === "image/jpeg" || mime === "image/png" || mime === "image/webp";
 }

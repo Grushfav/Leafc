@@ -8,7 +8,7 @@
  * Only browser code should read or write it (storage access is guarded).
  */
 
-const STORAGE_PREFIX = "leafc:cms:v4:";
+const STORAGE_PREFIX = "leafc:cms:v5:";
 
 const memory = new Map<string, unknown>();
 const inflight = new Map<string, Promise<unknown>>();
@@ -35,7 +35,8 @@ function clearLegacySessionCache() {
         if (
           key?.startsWith("leafc:cms:v1:") ||
           key?.startsWith("leafc:cms:v2:") ||
-          key?.startsWith("leafc:cms:v3:")
+          key?.startsWith("leafc:cms:v3:") ||
+          key?.startsWith("leafc:cms:v4:")
         ) {
           keys.push(key);
         }

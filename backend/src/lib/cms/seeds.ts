@@ -316,7 +316,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               },
               {
                 id: id("svc-train"),
-                title: "Training",
+                title: "LEAF-C Academy",
                 href: "/training",
                 image: "/services-training.png",
                 imageAlt: "Professional training session",
@@ -714,6 +714,101 @@ export function isIncompleteHomeContent(content: unknown): boolean {
   );
 }
 
+const HOME_DIVISION_DEFAULTS: {
+  href: string;
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+}[] = [
+  {
+    href: "/consultancy",
+    title: "Consultancy",
+    body: "Advisory, compliance frameworks, risk assessment, and governance support.",
+    image: "/services-consulting.png",
+    imageAlt: "Professional consultants in a partnership meeting",
+  },
+  {
+    href: "/operations",
+    title: "Operations",
+    body: "Investigations, intelligence, digital forensics, and verification.",
+    image: "/services-investigation.jpeg",
+    imageAlt: "Investigator reviewing evidence",
+  },
+  {
+    href: "/training",
+    title: "LEAF-C Academy",
+    body: "Structured programmes with case work and a LEAF-C certificate.",
+    image: "/services-training.png",
+    imageAlt: "Professional training session",
+  },
+  {
+    href: "/polygraph",
+    title: "Polygraph & Integrity",
+    body: "Certified examiners, documented protocol, and confidential reporting.",
+    image: "/polygraph-lie-detector.jpeg",
+    imageAlt: "Certified polygraph lie detector examination equipment",
+  },
+];
+
+const LEGACY_TRAINING_TITLES = new Set([
+  "training",
+  "training and capacity building",
+]);
+
+function isHomeDivisionsGrid(section: { type?: string; heading?: string; label?: string }) {
+  return (
+    section.type === "cardGrid" &&
+    (section.heading === "Our Divisions" || section.label === "Services")
+  );
+}
+
+/** Keep the four homepage division cards editable, including Polygraph. */
+export function healHomeDivisionCards(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("home"), changed: true };
+  }
+
+  let changed = false;
+  const withoutRetiredPolygraph = page.sections.filter((section) => {
+    if (section.type !== "textImage") return true;
+    const retired = (section.heading ?? "").toLowerCase().includes("polygraph");
+    if (retired) changed = true;
+    return !retired;
+  });
+  const sections = withoutRetiredPolygraph.map((section) => {
+    if (!isHomeDivisionsGrid(section) || section.type !== "cardGrid") return section;
+
+    const cards = section.cards.map((card) => {
+      if (
+        card.href === "/training" &&
+        LEGACY_TRAINING_TITLES.has(card.title.trim().toLowerCase())
+      ) {
+        changed = true;
+        return { ...card, title: "LEAF-C Academy" };
+      }
+      return card;
+    });
+
+    for (const fallback of HOME_DIVISION_DEFAULTS) {
+      if (cards.some((card) => card.href === fallback.href)) continue;
+      changed = true;
+      cards.push({
+        id: id(`svc-${fallback.href.slice(1)}`),
+        ...fallback,
+      });
+    }
+
+    return changed ? { ...section, cards } : section;
+  });
+
+  return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
+}
+
 /**
  * Rebuild home from the full seed while preserving a customized hero / first services grid.
  */
@@ -780,7 +875,7 @@ export function upgradeHomeContent(current: unknown): PageContent {
   if (gallery && galleryIndex >= 0) {
     next.sections[galleryIndex] = gallery as PageContent["sections"][number];
   }
-  return next;
+  return healHomeDivisionCards(next).content;
 }
 
 function aboutHasProcessAndDivisions(sections: unknown[]): boolean {

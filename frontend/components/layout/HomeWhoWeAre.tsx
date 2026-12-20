@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { CyclingStrip } from "@/components/ui/CyclingStrip";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export const HOME_DISCIPLINES = [
   "Investigations",
@@ -130,11 +131,18 @@ export function HomeWhoWeAre({
         </div>
 
         <div className="mt-14 border-t border-border-subtle pt-10">
-          <div className="grid gap-8 sm:grid-cols-2 sm:gap-16 lg:max-w-3xl">
+          <FadeIn className="grid gap-8 sm:grid-cols-2 sm:gap-16 lg:max-w-3xl">
             <div>
-              <p className="type-stat text-brand-navy">
-                {primaryStat?.value?.replace(/\+$/, "")}
-                <span className="text-brand-gold-ink">+</span>
+              <p
+                className="type-stat text-brand-navy"
+                aria-label={`${(primaryStat?.value ?? "0").replace(/\+$/, "")}+`}
+              >
+                <span className="tabular-nums">
+                  {(primaryStat?.value ?? "0").replace(/\+$/, "")}
+                </span>
+                <span className="text-brand-gold-ink" aria-hidden>
+                  +
+                </span>
               </p>
               <p className="type-eyebrow mt-3 text-brand-gold-ink">
                 {primaryStat?.label}
@@ -146,9 +154,16 @@ export function HomeWhoWeAre({
               ) : null}
             </div>
             <div>
-              <p className="type-stat text-brand-navy">
-                {secondaryStat?.value?.replace(/\+$/, "")}
-                <span className="text-brand-gold-ink">+</span>
+              <p
+                className="type-stat text-brand-navy"
+                aria-label={`${(secondaryStat?.value ?? "0").replace(/\+$/, "")}+`}
+              >
+                <span className="tabular-nums">
+                  {(secondaryStat?.value ?? "0").replace(/\+$/, "")}
+                </span>
+                <span className="text-brand-gold-ink" aria-hidden>
+                  +
+                </span>
               </p>
               <p className="type-eyebrow mt-3 text-brand-gold-ink">
                 {secondaryStat?.label}
@@ -159,7 +174,7 @@ export function HomeWhoWeAre({
                 </p>
               ) : null}
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
 

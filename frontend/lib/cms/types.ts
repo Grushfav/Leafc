@@ -58,6 +58,8 @@ export type PhotoCard = {
   subtitle?: string;
   image?: string;
   imageAlt?: string;
+  video?: string;
+  featured?: boolean;
 };
 
 export type Section =

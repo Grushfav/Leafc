@@ -23,6 +23,7 @@ interface WorkQueueProps {
   empty?: WorkQueueEmpty | null;
   columns?: string[];
   columnClassName?: string;
+  headerAction?: ReactNode;
   children?: ReactNode;
 }
 
@@ -38,6 +39,7 @@ export function WorkQueue({
   empty,
   columns,
   columnClassName,
+  headerAction,
   children,
 }: WorkQueueProps) {
   return (
@@ -59,13 +61,18 @@ export function WorkQueue({
           <div className="section-divider-duo mt-2" aria-hidden />
           <p className="mt-2 text-sm text-muted-foreground">{description}</p>
         </div>
-        {viewAllHref ? (
-          <Link
-            href={viewAllHref}
-            className="shrink-0 font-heading text-sm font-semibold text-brand-orange hover:underline"
-          >
-            {viewAllLabel}
-          </Link>
+        {headerAction || viewAllHref ? (
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            {headerAction}
+            {viewAllHref ? (
+              <Link
+                href={viewAllHref}
+                className="font-heading text-sm font-semibold text-brand-orange hover:underline"
+              >
+                {viewAllLabel}
+              </Link>
+            ) : null}
+          </div>
         ) : null}
       </header>
 
@@ -211,6 +218,31 @@ interface SessionQueueRowProps {
   title: string;
   meta: string;
   status: ReactNode;
+}
+
+export function NewsletterQueueRow({
+  email,
+  status,
+  signedUp,
+  confirmed,
+}: {
+  email: string;
+  status: ReactNode;
+  signedUp: string;
+  confirmed: string;
+}) {
+  return (
+    <QueueRowShell className="lg:grid-cols-[minmax(0,1.6fr)_8.5rem_7.5rem_7.5rem] lg:items-center">
+      <p className="truncate font-heading text-sm font-semibold text-heading">
+        {email}
+      </p>
+      <div className="flex flex-wrap items-center gap-2">{status}</div>
+      <p className="text-xs text-muted-foreground">{signedUp}</p>
+      <p className="hidden text-right text-xs text-muted-foreground lg:block">
+        {confirmed}
+      </p>
+    </QueueRowShell>
+  );
 }
 
 export function SessionQueueRow({ title, meta, status }: SessionQueueRowProps) {

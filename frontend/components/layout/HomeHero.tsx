@@ -228,25 +228,25 @@ export function HomeHero({
       <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
         <div className="hero-card max-w-2xl lg:max-w-xl">
           {label ? (
-            <Badge variant="accent" className="mb-5">
+            <Badge variant="accent" className="hero-integrity-badge hero-card-fade mb-5">
               {label}
             </Badge>
           ) : null}
           <h1
-            className="type-h2 lg:text-[3.5rem] lg:leading-[1.05]"
+            className="hero-card-fade hero-card-fade-delay-1 type-h2 lg:text-[3.5rem] lg:leading-[1.05]"
             style={{ color: "var(--warm-white)" }}
           >
             {heading}
           </h1>
           {paragraph ? (
             <p
-              className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
+              className="hero-card-fade hero-card-fade-delay-2 mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
               style={{ color: "rgba(255,255,255,0.88)" }}
             >
               {paragraph}
             </p>
           ) : null}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="hero-card-fade hero-card-fade-delay-3 mt-8 flex flex-wrap items-center gap-3">
             {primary ? (
               <Button href={primary.href} variant="accent" size="lg">
                 {primary.label}

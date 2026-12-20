@@ -399,7 +399,7 @@ export default function SiteContentPage() {
     try {
       const url = await uploadCmsMedia(token, file);
       onUrl(url);
-      pushToast("Image uploaded.");
+      pushToast(file.type.startsWith("video/") ? "Video uploaded." : "Image uploaded.");
     } catch (error) {
       pushToast((error as AuthError).error ?? "Upload failed.", "error");
     } finally {
@@ -1723,7 +1723,11 @@ function SectionFields({
         section.type === "hero") && (
         <div className="space-y-2">
           <p className="text-sm font-medium">
-            {section.type === "hero" ? "Photo or media" : "Photos and cards"}
+            {section.type === "hero"
+              ? "Photo or media"
+              : section.type === "photoCards"
+                ? "Photos and videos"
+                : "Photos and cards"}
           </p>
           {section.type === "textImage" || section.type === "hero" ? (
             <>

@@ -379,13 +379,23 @@ function renderSection(
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {section.cards.map((card) => {
                 const image = mediaSrc(card.image);
+                const video = mediaSrc(card.video);
                 return (
                   <article
                     key={card.id}
                     className="overflow-hidden rounded-2xl border border-border-subtle bg-surface"
                   >
                     <div className="relative aspect-[4/3] bg-warm-cream">
-                      {image ? (
+                      {video ? (
+                        <video
+                          src={video}
+                          poster={image}
+                          className="absolute inset-0 h-full w-full object-cover"
+                          controls
+                          playsInline
+                          preload="metadata"
+                        />
+                      ) : image ? (
                         <CmsImage
                           src={image}
                           alt={card.imageAlt ?? card.title}

@@ -1,10 +1,18 @@
 import { Router } from "express";
 import { and, count, eq, inArray, ne } from "drizzle-orm";
-import { cases, serviceInquiries, trainingSessions, users } from "../db/schema.js";
+import {
+  cases,
+  newsletterSubscribers,
+  serviceInquiries,
+  trainingSessions,
+  users,
+} from "../db/schema.js";
 import { db } from "../db/index.js";
+import { hasContentPermission } from "../lib/permissions.js";
 import {
   isAdminRole,
   isStaffRole,
+  loadUserPermissions,
   requireAuth,
   STAFF_ROLES,
 } from "../middleware/auth.js";
@@ -52,6 +60,19 @@ dashboardRouter.get("/summary", requireAuth, async (req, res) => {
         .from(trainingSessions)
         .where(ne(trainingSessions.status, "cancelled"));
       const openCases = await countOpenCases(req.auth!);
+      const loaded = await loadUserPermissions(req.auth!.id);
+      const canViewNewsletter = Boolean(
+        loaded?.active &&
+          hasContentPermission(loaded.permissions, "canViewNewsletter"),
+      );
+      let newsletterCount: number | undefined;
+      if (canViewNewsletter) {
+        const [newsletterTotal] = await db
+          .select({ value: count() })
+          .from(newsletterSubscribers)
+          .where(eq(newsletterSubscribers.status, "subscribed"));
+        newsletterCount = newsletterTotal.value;
+      }
 
       res.json({
         kind: "staff",
@@ -60,6 +81,9 @@ dashboardRouter.get("/summary", requireAuth, async (req, res) => {
         newInquiries: newInquiries.value,
         members: memberTotal.value,
         trainingSessions: sessionTotal.value,
+        ...(newsletterCount !== undefined
+          ? { newsletterSubscribers: newsletterCount }
+          : {}),
       });
       return;
     }

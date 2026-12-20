@@ -148,13 +148,22 @@ function normalizeSection(raw: unknown): Section | null {
         label: asOptionalString(raw.label),
         heading: asOptionalString(raw.heading),
         paragraph: asOptionalString(raw.paragraph),
-        cards: cardsRaw.filter(isObject).map((card) => ({
-          id: asString(card.id).trim() || newId(),
-          title: asString(card.title).trim() || "Photo",
-          subtitle: asOptionalString(card.subtitle),
-          image: asOptionalString(card.image),
-          imageAlt: asOptionalString(card.imageAlt),
-        })),
+        cards: (() => {
+          let featuredSeen = false;
+          return cardsRaw.filter(isObject).map((card) => {
+            const featured = card.featured === true && !featuredSeen;
+            if (featured) featuredSeen = true;
+            return {
+              id: asString(card.id).trim() || newId(),
+              title: asString(card.title).trim() || "Photo",
+              subtitle: asOptionalString(card.subtitle),
+              image: asOptionalString(card.image),
+              imageAlt: asOptionalString(card.imageAlt),
+              video: asOptionalString(card.video),
+              ...(featured ? { featured: true } : {}),
+            };
+          });
+        })(),
       };
     }
     case "experts":

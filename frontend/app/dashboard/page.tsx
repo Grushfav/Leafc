@@ -10,15 +10,16 @@ import {
 } from "@/components/dashboard/OverviewKpi";
 import {
   formatCompactDate,
-  formatSessionWhen,
   clientTypeLabel,
   inquiryStatusBadgeVariant,
   inquiryStatusLabel,
+  newsletterStatusBadgeVariant,
+  newsletterStatusLabel,
   serviceInterestLabel,
 } from "@/components/dashboard/format";
 import {
   InquiryQueueRow,
-  SessionQueueRow,
+  NewsletterQueueRow,
   WorkQueue,
 } from "@/components/dashboard/WorkQueue";
 import { DashboardShell } from "@/components/layout/DashboardShell";
@@ -30,6 +31,7 @@ import {
   fetchDashboardSummary,
   fetchInquiries,
   fetchInquiryMembers,
+  hasPermission,
   isStaffRole,
   type AuthError,
   type DashboardSummary,
@@ -37,50 +39,60 @@ import {
   type InquiryRecord,
 } from "@/lib/auth";
 import {
-  fetchTrainingSessions,
-  sessionStatusBadgeVariant,
-  sessionStatusLabel,
-  type TrainingSession,
-} from "@/lib/training";
+  fetchNewsletterSubscribers,
+  type NewsletterSubscriber,
+} from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const SNAPSHOT_LIMIT = 5;
+type QueueView = "intake" | "newsletter";
 
-interface SessionSnapshotRow {
-  session: TrainingSession;
-  isPast: boolean;
+const INTAKE_HASH = "incoming-inquiries";
+const NEWSLETTER_HASH = "newsletter-signups";
+
+function viewFromHash(hash: string): QueueView {
+  return hash === `#${NEWSLETTER_HASH}` ? "newsletter" : "intake";
 }
 
-function selectTrainingSnapshot(sessions: TrainingSession[]): SessionSnapshotRow[] {
-  const now = Date.now();
-  const upcoming = sessions
-    .filter(
-      (item) =>
-        item.status === "scheduled" &&
-        new Date(item.scheduledAt).getTime() >= now,
-    )
-    .sort(
-      (a, b) =>
-        new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
-    )
-    .slice(0, SNAPSHOT_LIMIT)
-    .map((session) => ({ session, isPast: false }));
-
-  if (upcoming.length > 0) return upcoming;
-
-  return [...sessions]
-    .sort((a, b) => {
-      const aPast = new Date(a.scheduledAt).getTime() < now;
-      const bPast = new Date(b.scheduledAt).getTime() < now;
-      if (aPast !== bPast) return aPast ? 1 : -1;
-      return (
-        new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
-      );
-    })
-    .slice(0, SNAPSHOT_LIMIT)
-    .map((session) => ({
-      session,
-      isPast: new Date(session.scheduledAt).getTime() < now,
-    }));
+function QueueViewToggle({
+  value,
+  onChange,
+}: {
+  value: QueueView;
+  onChange: (next: QueueView) => void;
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label="Overview queue"
+      className="inline-flex rounded-full border border-border-subtle bg-warm-cream p-0.5"
+    >
+      {(
+        [
+          { id: "intake", label: "Intake" },
+          { id: "newsletter", label: "Newsletter" },
+        ] as const
+      ).map((option) => {
+        const selected = value === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            className={cn(
+              "rounded-full px-3 py-1.5 font-heading text-xs font-semibold tracking-wide transition-colors",
+              selected
+                ? "bg-brand-navy text-white"
+                : "text-muted-foreground hover:text-brand-navy",
+            )}
+            onClick={() => onChange(option.id)}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function DashboardPage() {
@@ -89,10 +101,15 @@ export default function DashboardPage() {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [inquiries, setInquiries] = useState<InquiryRecord[] | null>(null);
   const [members, setMembers] = useState<InquiryMember[]>([]);
-  const [sessions, setSessions] = useState<TrainingSession[] | null>(null);
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[] | null>(
+    null,
+  );
+  const [queueView, setQueueView] = useState<QueueView>("intake");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [assigningId, setAssigningId] = useState<number | null>(null);
   const [assignError, setAssignError] = useState<string | null>(null);
+
+  const canNewsletter = Boolean(user && hasPermission(user, "canViewNewsletter"));
 
   useEffect(() => {
     if (!isReady) return;
@@ -105,17 +122,20 @@ export default function DashboardPage() {
     if (!token || !user) return;
 
     const staff = isStaffRole(user.role);
+    const newsletter = staff && hasPermission(user, "canViewNewsletter");
     const request = staff
       ? Promise.all([
           fetchDashboardSummary(token),
           fetchInquiries(token),
-          fetchTrainingSessions(token),
           fetchInquiryMembers(token),
-        ]).then(([nextSummary, nextInquiries, nextSessions, nextMembers]) => {
+          newsletter
+            ? fetchNewsletterSubscribers(token)
+            : Promise.resolve([] as NewsletterSubscriber[]),
+        ]).then(([nextSummary, nextInquiries, nextMembers, nextSubscribers]) => {
           setSummary(nextSummary);
           setInquiries(nextInquiries);
-          setSessions(nextSessions);
           setMembers(nextMembers);
+          setSubscribers(newsletter ? nextSubscribers : null);
         })
       : Promise.all([fetchDashboardSummary(token), fetchInquiries(token)]).then(
           ([nextSummary, nextInquiries]) => {
@@ -127,24 +147,31 @@ export default function DashboardPage() {
     request.catch((error: AuthError) => {
       setLoadError(error.error ?? "Unable to load workspace data.");
       setInquiries((current) => current ?? []);
-      if (staff) {
-        setSessions((current) => current ?? []);
+      if (newsletter) {
+        setSubscribers((current) => current ?? []);
       }
     });
   }, [token, user]);
 
   useEffect(() => {
-    if (inquiries === null) return;
-    if (window.location.hash !== "#incoming-inquiries") return;
-    document
-      .getElementById("incoming-inquiries")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }, [inquiries]);
+    const syncView = () => {
+      const next = viewFromHash(window.location.hash);
+      setQueueView(canNewsletter ? next : "intake");
+    };
+    syncView();
+    window.addEventListener("hashchange", syncView);
+    return () => window.removeEventListener("hashchange", syncView);
+  }, [canNewsletter]);
 
-  const trainingSnapshot = useMemo(
-    () => (sessions ? selectTrainingSnapshot(sessions) : []),
-    [sessions],
-  );
+  useEffect(() => {
+    if (inquiries === null) return;
+    const hash = window.location.hash;
+    if (hash !== `#${INTAKE_HASH}` && hash !== `#${NEWSLETTER_HASH}`) return;
+    document
+      .getElementById(INTAKE_HASH)
+      ?.scrollIntoView({ behavior: "smooth" });
+  }, [inquiries, queueView]);
+
   const inquiryRows = useMemo(
     () =>
       [...(inquiries ?? [])].sort(
@@ -153,6 +180,22 @@ export default function DashboardPage() {
       ),
     [inquiries],
   );
+
+  const newsletterRows = useMemo(
+    () =>
+      [...(subscribers ?? [])].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
+    [subscribers],
+  );
+
+  function selectQueueView(next: QueueView) {
+    setQueueView(next);
+    const hash = next === "newsletter" ? NEWSLETTER_HASH : INTAKE_HASH;
+    window.history.replaceState(null, "", `/dashboard#${hash}`);
+    window.dispatchEvent(new Event("hashchange"));
+  }
 
   async function handleAssignInquiry(
     inquiryId: number,
@@ -179,6 +222,7 @@ export default function DashboardPage() {
   }
 
   const staff = isStaffRole(user.role);
+  const showingNewsletter = staff && canNewsletter && queueView === "newsletter";
 
   const primaryAction = staff
     ? undefined
@@ -192,7 +236,7 @@ export default function DashboardPage() {
       title={staff ? "Overview" : "Your workspace"}
       description={
         staff
-          ? "Training and incoming intake."
+          ? "Incoming intake and workspace activity."
           : "Your LEAF-C requests and account details."
       }
       toolbar={<OverviewIdentity user={user} primaryAction={primaryAction} />}
@@ -201,7 +245,11 @@ export default function DashboardPage() {
         {summary ? (
           <OverviewKpiGrid
             className={
-              staff ? "xl:grid-cols-3" : "xl:max-w-3xl xl:grid-cols-2"
+              staff
+                ? canNewsletter
+                  ? "xl:grid-cols-4"
+                  : "xl:grid-cols-3"
+                : "xl:max-w-3xl xl:grid-cols-2"
             }
           >
             {staff ? (
@@ -212,7 +260,8 @@ export default function DashboardPage() {
                   label="New inquiries"
                   value={summary.newInquiries ?? 0}
                   hint="Awaiting first review"
-                  href="#incoming-inquiries"
+                  href={`#${INTAKE_HASH}`}
+                  onClick={() => selectQueueView("intake")}
                 />
                 <KpiMetric
                   accent="charcoal"
@@ -227,6 +276,16 @@ export default function DashboardPage() {
                   hint="On the calendar"
                   href="/dashboard/training"
                 />
+                {canNewsletter ? (
+                  <KpiMetric
+                    accent="orange"
+                    label="Newsletter"
+                    value={summary.newsletterSubscribers ?? 0}
+                    hint="Confirmed sign-ups"
+                    href={`#${NEWSLETTER_HASH}`}
+                    onClick={() => selectQueueView("newsletter")}
+                  />
+                ) : null}
               </>
             ) : (
               <>
@@ -236,7 +295,8 @@ export default function DashboardPage() {
                   label="Your inquiries"
                   value={summary.inquiries}
                   hint="Submitted with this account"
-                  href="#incoming-inquiries"
+                  href={`#${INTAKE_HASH}`}
+                  onClick={() => selectQueueView("intake")}
                 />
                 <KpiCallout
                   label="Next step"
@@ -256,110 +316,116 @@ export default function DashboardPage() {
           </p>
         ) : null}
 
-        {staff ? (
+        {showingNewsletter ? (
           <WorkQueue
-            eyebrow="Command center"
-            title="Training"
-            description="Upcoming scheduled sessions, then recent dates."
-            viewAllHref="/dashboard/training"
-            loading={sessions === null}
-            loadingLabel="Loading sessions…"
+            id={INTAKE_HASH}
+            eyebrow="Audience"
+            title="Newsletter sign-ups"
+            description="Confirmed subscribers can receive email. Pending addresses still need to confirm."
+            viewAllHref="/dashboard/newsletter"
+            headerAction={
+              <QueueViewToggle value={queueView} onChange={selectQueueView} />
+            }
+            loading={subscribers === null}
+            loadingLabel="Loading sign-ups…"
             empty={
-              sessions !== null && trainingSnapshot.length === 0
+              subscribers !== null && newsletterRows.length === 0
                 ? {
-                    message: "No upcoming sessions.",
-                    actionHref: "/dashboard/training",
-                    actionLabel: "View the training calendar",
+                    message: "No newsletter sign-ups yet.",
+                    actionHref: "/dashboard/newsletter",
+                    actionLabel: "Open the newsletter desk",
                   }
                 : null
             }
+            columns={["Email", "Status", "Signed up", "Confirmed"]}
+            columnClassName="grid-cols-[minmax(0,1.6fr)_8.5rem_7.5rem_7.5rem]"
           >
-            {trainingSnapshot.map(({ session, isPast }) => (
-              <SessionQueueRow
-                key={session.id}
-                title={session.title}
-                meta={[
-                  formatSessionWhen(session.scheduledAt),
-                  session.location,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+            {newsletterRows.map((item) => (
+              <NewsletterQueueRow
+                key={item.id}
+                email={item.email}
                 status={
-                  <>
-                    {isPast ? <Badge variant="muted">Past</Badge> : null}
-                    <Badge variant={sessionStatusBadgeVariant(session.status)}>
-                      {sessionStatusLabel(session.status)}
-                    </Badge>
-                  </>
+                  <Badge variant={newsletterStatusBadgeVariant(item.status)}>
+                    {newsletterStatusLabel(item.status)}
+                  </Badge>
+                }
+                signedUp={formatCompactDate(item.createdAt)}
+                confirmed={
+                  item.confirmedAt ? formatCompactDate(item.confirmedAt) : "Not yet"
                 }
               />
             ))}
           </WorkQueue>
-        ) : null}
-
-        <WorkQueue
-          id="incoming-inquiries"
-          eyebrow={staff ? "Intake" : "Requests"}
-          title={staff ? "Incoming inquiries" : "Your inquiries"}
-          description={
-            staff
-              ? "Live submissions from the public intake form. Open a row for the full request and notes."
-              : "Requests submitted with this account email. Open a row for the full request and notes."
-          }
-          loading={inquiries === null}
-          loadingLabel="Loading inquiries…"
-          empty={
-            inquiries !== null && inquiryRows.length === 0
-              ? {
-                  message: staff
-                    ? "No incoming inquiries."
-                    : "No inquiries yet.",
-                  actionHref: staff ? undefined : "/get-started",
-                  actionLabel: staff ? undefined : "Request services",
+        ) : (
+          <WorkQueue
+            id={INTAKE_HASH}
+            eyebrow={staff ? "Intake" : "Requests"}
+            title={staff ? "Incoming inquiries" : "Your inquiries"}
+            description={
+              staff
+                ? "Live submissions from the public intake form. Open a row for the full request and notes."
+                : "Requests submitted with this account email. Open a row for the full request and notes."
+            }
+            headerAction={
+              staff && canNewsletter ? (
+                <QueueViewToggle value={queueView} onChange={selectQueueView} />
+              ) : null
+            }
+            loading={inquiries === null}
+            loadingLabel="Loading inquiries…"
+            empty={
+              inquiries !== null && inquiryRows.length === 0
+                ? {
+                    message: staff
+                      ? "No incoming inquiries."
+                      : "No inquiries yet.",
+                    actionHref: staff ? undefined : "/get-started",
+                    actionLabel: staff ? undefined : "Request services",
+                  }
+                : null
+            }
+            columns={
+              staff
+                ? ["Reference", "Contact", "Service", "Status", "Submitted"]
+                : ["Reference", "Name", "Service", "Status", "Submitted"]
+            }
+            columnClassName="grid-cols-[7.25rem_minmax(0,1.1fr)_minmax(0,1fr)_auto_6.5rem]"
+          >
+            {inquiryRows.map((item) => (
+              <InquiryQueueRow
+                key={item.id}
+                reference={item.referenceNumber}
+                title={item.fullName}
+                email={item.email}
+                phone={item.phone}
+                organization={item.organization}
+                clientType={clientTypeLabel(item.clientType)}
+                service={serviceInterestLabel(item.serviceInterest)}
+                message={item.message}
+                assignedToId={item.assignedToId}
+                assignedToName={item.assignedToName}
+                status={
+                  <Badge variant={inquiryStatusBadgeVariant(item.status)}>
+                    {inquiryStatusLabel(item.status)}
+                  </Badge>
                 }
-              : null
-          }
-          columns={
-            staff
-              ? ["Reference", "Contact", "Service", "Status", "Submitted"]
-              : ["Reference", "Name", "Service", "Status", "Submitted"]
-          }
-          columnClassName="grid-cols-[7.25rem_minmax(0,1.1fr)_minmax(0,1fr)_auto_6.5rem]"
-        >
-          {inquiryRows.map((item) => (
-            <InquiryQueueRow
-              key={item.id}
-              reference={item.referenceNumber}
-              title={item.fullName}
-              email={item.email}
-              phone={item.phone}
-              organization={item.organization}
-              clientType={clientTypeLabel(item.clientType)}
-              service={serviceInterestLabel(item.serviceInterest)}
-              message={item.message}
-              assignedToId={item.assignedToId}
-              assignedToName={item.assignedToName}
-              status={
-                <Badge variant={inquiryStatusBadgeVariant(item.status)}>
-                  {inquiryStatusLabel(item.status)}
-                </Badge>
-              }
-              statusLabel={inquiryStatusLabel(item.status)}
-              date={formatCompactDate(item.createdAt)}
-              canAssign={staff}
-              members={members}
-              assigning={assigningId === item.id}
-              assignError={staff ? assignError : null}
-              onAssign={
-                staff
-                  ? (assignedToId) => {
-                      void handleAssignInquiry(item.id, assignedToId);
-                    }
-                  : undefined
-              }
-            />
-          ))}
-        </WorkQueue>
+                statusLabel={inquiryStatusLabel(item.status)}
+                date={formatCompactDate(item.createdAt)}
+                canAssign={staff}
+                members={members}
+                assigning={assigningId === item.id}
+                assignError={staff ? assignError : null}
+                onAssign={
+                  staff
+                    ? (assignedToId) => {
+                        void handleAssignInquiry(item.id, assignedToId);
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </WorkQueue>
+        )}
       </div>
     </DashboardShell>
   );
