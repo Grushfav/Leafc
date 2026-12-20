@@ -502,7 +502,7 @@ export function emptySection(type: SectionType): Section {
       return {
         id,
         type,
-        label: "Training",
+        label: "LEAF-C Academy",
         heading: "LEAF-C Academy",
         paragraph: "",
         buttonLabel: "View programmes",

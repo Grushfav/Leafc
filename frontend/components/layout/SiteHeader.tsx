@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useCmsNavState } from "@/components/cms/usePublishedCms";
-import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION } from "@/lib/nav";
+import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION, publicDivisionLabel } from "@/lib/nav";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 export function SiteHeader() {
@@ -30,12 +30,15 @@ export function SiteHeader() {
   }, [cmsNav]);
 
   const divisionLinks = useMemo(() => {
-    if (cmsNav?.divisions?.length) {
-      return cmsNav.divisions.filter((item) => item.visible);
-    }
-    return DIVISION_LINKS.map((item) => ({
-      href: item.href,
-      label: item.label,
+    const items = cmsNav?.divisions?.length
+      ? cmsNav.divisions.filter((item) => item.visible)
+      : DIVISION_LINKS.map((item) => ({
+          href: item.href,
+          label: item.label,
+        }));
+    return items.map((item) => ({
+      ...item,
+      label: publicDivisionLabel(item.href, item.label),
     }));
   }, [cmsNav]);
 

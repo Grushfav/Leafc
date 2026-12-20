@@ -55,7 +55,7 @@ const DIVISION_SEED: {
   },
   {
     type: "training",
-    name: "Training Division",
+    name: "LEAF-C Academy",
     description: "Professional development programmes",
   },
   {

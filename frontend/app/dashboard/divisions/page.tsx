@@ -110,7 +110,7 @@ export default function DashboardDivisionsPage() {
   return (
     <DashboardShell
       title="Division pages"
-      description="Edit Consultancy, Operations, Training, and Polygraph page copy."
+      description="Edit Consultancy, Operations, LEAF-C Academy, and Polygraph page copy."
       toolbarPlacement="below"
       toolbar={<SiteContentNav />}
     >
@@ -119,7 +119,7 @@ export default function DashboardDivisionsPage() {
           <div>
             <h1 className="font-heading text-2xl font-bold text-heading">Division pages</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-              Edit the words on Consultancy, Operations, Training, and Polygraph.
+              Edit the words on Consultancy, Operations, LEAF-C Academy, and Polygraph.
               Photos, the inquiry form, and Academy courses stay where they are.
             </p>
           </div>

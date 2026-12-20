@@ -1,5 +1,6 @@
 import { DivisionPracticePanel } from "@/components/layout/DivisionPracticePanel";
 import { SectionIntro } from "@/components/layout/SectionIntro";
+import { publicDivisionLabel } from "@/lib/nav";
 
 export const DEFAULT_HOME_DIVISIONS = [
   {
@@ -56,7 +57,10 @@ function resolveDivisions(cards?: DivisionCard[]) {
     const cms = byHref.get(fallback.href);
     return {
       href: fallback.href,
-      title: cms?.title?.trim() || fallback.title,
+      title: publicDivisionLabel(
+        fallback.href,
+        cms?.title?.trim() || fallback.title,
+      ),
       body: cms?.body?.trim() || fallback.body,
       image: cms?.image || fallback.image,
       imageAlt: cms?.imageAlt || fallback.imageAlt,

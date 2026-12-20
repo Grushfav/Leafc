@@ -1,3 +1,5 @@
+import { publicAcademyCopy } from "@/lib/nav";
+
 export const DIVISION_SLUGS = [
   "consultancy",
   "operations",
@@ -140,31 +142,29 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     ...emptyPolygraph,
   },
   training: {
-    heroBadge: "Training Division",
+    heroBadge: "LEAF-C Academy",
     heroTitle: "Professional Development Programmes",
     heroIntro:
-      "Accredited training in investigative methodology, forensic science, and international regulatory compliance, building professional capacity.",
+      "Professional training in investigative methodology, forensic science, and international regulatory compliance, building professional capacity.",
     highlights: [
-      "LEAF-C accredited certificates",
-      "CPE credits for select courses",
       "Industry competency frameworks",
       "Hands-on case simulations",
     ],
     introTitle: "Upcoming Programmes",
     paragraphs: [
-      "Our Training Division is dedicated to building professional capacity in investigative methods, integrity testing, and compliance protocols. We deliver structured programs that combine theoretical foundations with practical simulations, ensuring participants gain both knowledge and applied skills. Each course is designed to meet international standards, equipping professionals with the tools to conduct examinations, manage sensitive data, and uphold strict confidentiality requirements.",
-      "Beyond technical instruction, we emphasize ethical practice and organizational resilience. Our certified trainers guide participants through real-world case studies, chain-of-custody procedures, and advanced reporting techniques, preparing them to operate effectively in high-stakes environments. Whether serving corporate clients, government agencies, or financial institutions, the Training Division ensures every graduate is ready to apply scientifically validated methods with confidence and integrity.",
+      "LEAF-C Academy is dedicated to building professional capacity in investigative methods, integrity testing, and compliance protocols. We deliver structured programs that combine theoretical foundations with practical simulations, ensuring participants gain both knowledge and applied skills. Each course is designed to meet international standards, equipping professionals with the tools to conduct examinations, manage sensitive data, and uphold strict confidentiality requirements.",
+      "Beyond technical instruction, we emphasize ethical practice and organizational resilience. Our certified trainers guide participants through real-world case studies, chain-of-custody procedures, and advanced reporting techniques, preparing them to operate effectively in high-stakes environments. Whether serving corporate clients, government agencies, or financial institutions, LEAF-C Academy ensures every graduate is ready to apply scientifically validated methods with confidence and integrity.",
     ],
     steps: [{ title: "Programme", body: "Scheduled course with assessment." }],
     listTitle: "Programmes",
     items: [{ title: "Scheduled courses", body: "Listed in the catalogue below." }],
     inquiryTitle: "Enroll in a Programme",
-    inquiryDescription: "Register interest for upcoming training sessions.",
+    inquiryDescription: "Register interest for upcoming programmes.",
     asideTitle: "Certification",
     asideBody:
-      "All programmes issue LEAF-C certificates aligned with international competency frameworks. CPE credits available for select courses.",
-    linkLabel: "Request training →",
-    badges: ["Accredited", "CPE Available"],
+      "All programmes issue LEAF-C certificates aligned with international competency frameworks.",
+    linkLabel: "Enquire with LEAF-C Academy →",
+    badges: [],
     ...emptyPolygraph,
   },
   polygraph: {
@@ -261,12 +261,34 @@ export function isDivisionSlug(value: string): value is DivisionSlug {
 export const DIVISION_PAGE_LABELS: Record<DivisionSlug, string> = {
   consultancy: "Consultancy",
   operations: "Operations",
-  training: "Training",
+  training: "LEAF-C Academy",
   polygraph: "Polygraph",
 };
 
 function textOr(value: unknown, fallback: string): string {
   return typeof value === "string" && value.trim() ? value : fallback;
+}
+
+const RETIRED_TRAINING_HIGHLIGHTS = new Set([
+  "leaf-c accredited certificates",
+  "cpe credits for select courses",
+]);
+
+const RETIRED_TRAINING_BADGES = new Set(["accredited", "cpe available"]);
+
+function withoutCourseAccreditationClaims(text: string): string {
+  return text
+    .replace(/^Accredited training\b/i, "Professional training")
+    .replace(/\bAccredited programmes\b/gi, "Programmes")
+    .replace(/\s*CPE credits available for select courses\.?/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function withoutRetiredTrainingBadges(lines: string[]): string[] {
+  return lines.filter(
+    (line) => !RETIRED_TRAINING_BADGES.has(line.trim().toLowerCase()),
+  );
 }
 
 function linesOr(value: unknown, fallback: string[]): string[] {
@@ -275,6 +297,12 @@ function linesOr(value: unknown, fallback: string[]): string[] {
     .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
     .map((entry) => entry.trim());
   return lines.length > 0 ? lines : fallback;
+}
+
+function withoutRetiredTrainingHighlights(lines: string[]): string[] {
+  return lines.filter(
+    (line) => !RETIRED_TRAINING_HIGHLIGHTS.has(line.trim().toLowerCase()),
+  );
 }
 
 function entriesOr(value: unknown, fallback: DivisionEntry[]): DivisionEntry[] {
@@ -291,25 +319,38 @@ function entriesOr(value: unknown, fallback: DivisionEntry[]): DivisionEntry[] {
 export function mergeDivisionContent(
   fallback: DivisionPageContent,
   remote: unknown,
+  slug?: DivisionSlug,
 ): DivisionPageContent {
   if (!remote || typeof remote !== "object") return fallback;
   const data = remote as Partial<DivisionPageContent>;
+  const academy = slug === "training";
+  const copy = (value: string) => (academy ? publicAcademyCopy(value) : value);
   return {
-    heroBadge: textOr(data.heroBadge, fallback.heroBadge),
+    heroBadge: copy(textOr(data.heroBadge, fallback.heroBadge)),
     heroTitle: textOr(data.heroTitle, fallback.heroTitle),
-    heroIntro: textOr(data.heroIntro, fallback.heroIntro),
-    highlights: linesOr(data.highlights, fallback.highlights),
+    heroIntro: academy
+      ? withoutCourseAccreditationClaims(textOr(data.heroIntro, fallback.heroIntro))
+      : textOr(data.heroIntro, fallback.heroIntro),
+    highlights: withoutRetiredTrainingHighlights(
+      linesOr(data.highlights, fallback.highlights),
+    ),
     introTitle: textOr(data.introTitle, fallback.introTitle),
-    paragraphs: linesOr(data.paragraphs, fallback.paragraphs),
+    paragraphs: linesOr(data.paragraphs, fallback.paragraphs).map((paragraph) =>
+      academy ? withoutCourseAccreditationClaims(copy(paragraph)) : paragraph,
+    ),
     steps: entriesOr(data.steps, fallback.steps),
     listTitle: textOr(data.listTitle, fallback.listTitle),
     items: entriesOr(data.items, fallback.items),
     inquiryTitle: textOr(data.inquiryTitle, fallback.inquiryTitle),
     inquiryDescription: textOr(data.inquiryDescription, fallback.inquiryDescription),
     asideTitle: textOr(data.asideTitle, fallback.asideTitle),
-    asideBody: textOr(data.asideBody, fallback.asideBody),
-    linkLabel: textOr(data.linkLabel, fallback.linkLabel),
-    badges: linesOr(data.badges, fallback.badges),
+    asideBody: academy
+      ? withoutCourseAccreditationClaims(textOr(data.asideBody, fallback.asideBody))
+      : textOr(data.asideBody, fallback.asideBody),
+    linkLabel: copy(textOr(data.linkLabel, fallback.linkLabel)),
+    badges: academy
+      ? withoutRetiredTrainingBadges(linesOr(data.badges, fallback.badges))
+      : linesOr(data.badges, fallback.badges),
     certifiedTitle: textOr(data.certifiedTitle, fallback.certifiedTitle),
     certifiedBody: textOr(data.certifiedBody, fallback.certifiedBody),
     stats: entriesOr(data.stats, fallback.stats),

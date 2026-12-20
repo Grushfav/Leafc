@@ -183,14 +183,14 @@ function parseStoredCourseDates(value: string): {
 }
 
 const emptyPage: AcademyPageCopy = {
-  heroBadge: "Training Division",
+  heroBadge: "LEAF-C Academy",
   heroTitle: "",
   heroIntro: "",
   introTitle: "",
   paragraphs: "",
   inquiryTitle: "",
   inquiryDescription: "",
-  homeLabel: "Training & Capacity Building",
+  homeLabel: "LEAF-C Academy",
   homeHeading: "LEAF-C Academy",
   homeParagraph: "",
   homeButtonLabel: "View upcoming programmes",
@@ -449,7 +449,7 @@ export default function DashboardAcademyPage() {
   async function savePage(makeLive: boolean) {
     if (!token) return;
     if (!page.heroTitle.trim() || !page.homeHeading.trim()) {
-      setPageError("Training page title and homepage Academy heading are required.");
+      setPageError("LEAF-C Academy page title and homepage Academy heading are required.");
       return;
     }
     setPageSaving(true);
@@ -460,7 +460,7 @@ export default function DashboardAcademyPage() {
       setPage(result.page);
       setPageStatus(
         makeLive
-          ? "Training page and homepage Academy section are live."
+          ? "LEAF-C Academy page and homepage Academy section are live."
           : "Page copy saved as draft.",
       );
     } catch (error) {
@@ -477,7 +477,7 @@ export default function DashboardAcademyPage() {
   return (
     <DashboardShell
       title="Academy"
-      description="Edit Training page copy, homepage Academy section, and courses."
+      description="Edit LEAF-C Academy page copy, homepage Academy section, and courses."
       toolbarPlacement="below"
       toolbar={<SiteContentNav />}
     >
@@ -486,7 +486,7 @@ export default function DashboardAcademyPage() {
         <Card>
           <CardHeader className="flex flex-col gap-3 px-4 py-2.5 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <CardTitle className="text-base">Training page & homepage</CardTitle>
+              <CardTitle className="text-base">LEAF-C Academy page & homepage</CardTitle>
               <CardDescription>
                 Layout stays fixed. Edit the text members see on `/training` and Home.
               </CardDescription>
@@ -516,7 +516,7 @@ export default function DashboardAcademyPage() {
             id={pageEditorId}
             hidden={!pageEditorOpen}
             role="region"
-            aria-label="Training page and homepage"
+            aria-label="LEAF-C Academy page and homepage"
             className={cn("space-y-3 px-4 py-3", !pageEditorOpen && "hidden")}
           >
             {!pageLoaded ? (
@@ -524,7 +524,7 @@ export default function DashboardAcademyPage() {
             ) : (
               <>
                 <p className="text-xs font-semibold uppercase tracking-wide text-brand-navy">
-                  Training page (`/training`)
+                  LEAF-C Academy page (`/training`)
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Input

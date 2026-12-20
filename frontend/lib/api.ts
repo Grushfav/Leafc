@@ -8,7 +8,7 @@ export const CLIENT_TYPE_OPTIONS = [
 export const SERVICE_INTEREST_OPTIONS = [
   { value: "consultancy", label: "Consultancy & advisory" },
   { value: "operations", label: "Investigations & operations" },
-  { value: "training", label: "Training & certification" },
+  { value: "training", label: "LEAF-C Academy" },
   { value: "polygraph", label: "Polygraph & integrity testing" },
   { value: "multiple", label: "Multiple services" },
   { value: "unsure", label: "Not sure yet, need guidance" },

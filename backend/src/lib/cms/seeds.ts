@@ -35,7 +35,7 @@ export const DEFAULT_NAV: NavContent = {
   divisions: [
     { id: "div-consultancy", label: "Consultancy", href: "/consultancy", visible: true },
     { id: "div-operations", label: "Operations", href: "/operations", visible: true },
-    { id: "div-training", label: "Training", href: "/training", visible: true },
+    { id: "div-training", label: "LEAF-C Academy", href: "/training", visible: true },
     {
       id: "div-polygraph",
       label: "Polygraph & Integrity",
@@ -350,14 +350,14 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               {
                 id: id("gal-2"),
                 title: "Team collaboration",
-                subtitle: "Training",
+                subtitle: "LEAF-C Academy",
                 image: "/gallery/team-celebration.jpg",
                 imageAlt: "Professionals celebrating a successful collaboration",
               },
               {
                 id: id("gal-3"),
                 title: "Conference briefing",
-                subtitle: "Training",
+                subtitle: "LEAF-C Academy",
                 image: "/gallery/conference.jpg",
                 imageAlt: "Professionals discussing information in conference",
               },
@@ -387,7 +387,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
           {
             id: id("home-academy"),
             type: "academy",
-            label: "Training & Capacity Building",
+            label: "LEAF-C Academy",
             heading: "LEAF-C Academy",
             paragraph:
               "Structured programmes for professionals and institutions, investigations, integrity, and financial crime, with case work and a LEAF-C certificate.",
@@ -560,7 +560,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               },
               {
                 id: id("about-div-train"),
-                title: "Training",
+                title: "LEAF-C Academy",
                 href: "/training",
                 body: "Structured programmes with case work and a LEAF-C certificate.",
               },
@@ -639,8 +639,8 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
       });
     case "training":
       return divisionPage("training", {
-        heroBadge: "Training Division",
-        heroTitle: "Training & Capacity Building",
+        heroBadge: "LEAF-C Academy",
+        heroTitle: "LEAF-C Academy",
         heroIntro:
           "Professional programmes that strengthen investigative, compliance, and integrity capabilities.",
         introTitle: "Learning approach",
@@ -751,10 +751,32 @@ const HOME_DIVISION_DEFAULTS: {
   },
 ];
 
+const ACADEMY_PUBLIC_NAME = "LEAF-C Academy";
+
 const LEGACY_TRAINING_TITLES = new Set([
   "training",
+  "training division",
+  "training & capacity building",
   "training and capacity building",
 ]);
+
+function isLegacyAcademyName(value: string) {
+  return LEGACY_TRAINING_TITLES.has(value.trim().toLowerCase());
+}
+
+function rewriteAcademyCopy(value: string) {
+  if (isLegacyAcademyName(value)) return ACADEMY_PUBLIC_NAME;
+  return value
+    .replace(/Our Training Division is dedicated/gi, `${ACADEMY_PUBLIC_NAME} is dedicated`)
+    .replace(/the Training Division ensures/gi, `${ACADEMY_PUBLIC_NAME} ensures`)
+    .replace(/\bTraining Division\b/g, ACADEMY_PUBLIC_NAME)
+    .replace(/^Request training\s*→$/i, `Enquire with ${ACADEMY_PUBLIC_NAME} →`)
+    .replace(/^Accredited training\b/i, "Professional training")
+    .replace(/\bAccredited programmes\b/gi, "Programmes")
+    .replace(/\s*CPE credits available for select courses\.?/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
 
 function isHomeDivisionsGrid(section: { type?: string; heading?: string; label?: string }) {
   return (
@@ -806,7 +828,113 @@ export function healHomeDivisionCards(content: unknown): {
     return changed ? { ...section, cards } : section;
   });
 
+  const withAcademy = sections.map((section) => {
+    if (section.type !== "academy") return section;
+    const label = typeof section.label === "string" ? section.label : "";
+    if (!isLegacyAcademyName(label)) return section;
+    changed = true;
+    return { ...section, label: ACADEMY_PUBLIC_NAME };
+  });
+
+  return changed
+    ? { content: { ...page, sections: withAcademy }, changed }
+    : { content: page, changed };
+}
+
+export function healAboutAcademyCard(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("about"), changed: true };
+  }
+
+  let changed = false;
+  const sections = page.sections.map((section) => {
+    if (section.type !== "cardGrid") return section;
+    const cards = section.cards.map((card) => {
+      if (card.href === "/training" && isLegacyAcademyName(card.title)) {
+        changed = true;
+        return { ...card, title: ACADEMY_PUBLIC_NAME };
+      }
+      return card;
+    });
+    return changed ? { ...section, cards } : section;
+  });
+
   return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
+}
+
+export function healTrainingAcademyCopy(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("training"), changed: true };
+  }
+
+  let changed = false;
+  const sections = page.sections.map((section) => {
+    if (section.type !== "divisionLayout") return section;
+    const nextContent = { ...section.content };
+    for (const [key, value] of Object.entries(nextContent)) {
+      if (typeof value === "string") {
+        const rewritten = rewriteAcademyCopy(value);
+        if (rewritten !== value) {
+          nextContent[key] = rewritten;
+          changed = true;
+        }
+      }
+      if (Array.isArray(value)) {
+        const rewritten = value.map((entry) =>
+          typeof entry === "string" ? rewriteAcademyCopy(entry) : entry,
+        );
+        const cleaned =
+          key === "badges"
+            ? rewritten.filter(
+                (entry) =>
+                  typeof entry !== "string" ||
+                  !["accredited", "cpe available"].includes(entry.trim().toLowerCase()),
+              )
+            : rewritten;
+        if (
+          cleaned.some((entry, index) => entry !== value[index]) ||
+          cleaned.length !== value.length
+        ) {
+          nextContent[key] = cleaned;
+          changed = true;
+        }
+      }
+    }
+    return changed ? { ...section, content: nextContent } : section;
+  });
+
+  return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
+}
+
+export function healNavAcademyLabel(nav: unknown): {
+  content: NavContent;
+  changed: boolean;
+} {
+  const content = (nav ?? DEFAULT_NAV) as NavContent;
+  if (!content || !Array.isArray(content.divisions)) {
+    return { content: DEFAULT_NAV, changed: true };
+  }
+
+  let changed = false;
+  const divisions = content.divisions.map((item) => {
+    if (item.href === "/training" && isLegacyAcademyName(item.label)) {
+      changed = true;
+      return { ...item, label: ACADEMY_PUBLIC_NAME };
+    }
+    return item;
+  });
+
+  return changed
+    ? { content: { ...content, divisions }, changed }
+    : { content, changed };
 }
 
 /**

@@ -162,7 +162,7 @@ export default function TrainingPage() {
 
   return (
     <DashboardShell
-      title="Training"
+      title="LEAF-C Academy"
       description={
         isAdmin
           ? "Schedule training sessions and keep members informed of upcoming dates."

@@ -355,6 +355,28 @@ function asText(value: unknown, fallback = ""): string {
   return typeof value === "string" ? value : fallback;
 }
 
+const LEGACY_ACADEMY_NAMES = new Set([
+  "training",
+  "training division",
+  "training & capacity building",
+  "training and capacity building",
+]);
+
+function academyCopy(value: string, fallback: string) {
+  const text = value.trim() || fallback;
+  if (LEGACY_ACADEMY_NAMES.has(text.toLowerCase())) return "LEAF-C Academy";
+  return text
+    .replace(/Our Training Division is dedicated/gi, "LEAF-C Academy is dedicated")
+    .replace(/the Training Division ensures/gi, "LEAF-C Academy ensures")
+    .replace(/\bTraining Division\b/g, "LEAF-C Academy")
+    .replace(/^Request training\s*→$/i, "Enquire with LEAF-C Academy →")
+    .replace(/^Accredited training\b/i, "Professional training")
+    .replace(/\bAccredited programmes\b/gi, "Programmes")
+    .replace(/\s*CPE credits available for select courses\.?/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function extractAcademyPageCopy(
   training: PageContent,
   home: PageContent,
@@ -366,13 +388,20 @@ function extractAcademyPageCopy(
   const paragraphs = Array.isArray((content as { paragraphs?: unknown }).paragraphs)
     ? ((content as { paragraphs: unknown[] }).paragraphs)
         .filter((item): item is string => typeof item === "string")
+        .map((item) => academyCopy(item, item))
         .join("\n\n")
     : "";
 
   return {
-    heroBadge: asText((content as { heroBadge?: unknown }).heroBadge, "Training Division"),
+    heroBadge: academyCopy(
+      asText((content as { heroBadge?: unknown }).heroBadge, "LEAF-C Academy"),
+      "LEAF-C Academy",
+    ),
     heroTitle: asText((content as { heroTitle?: unknown }).heroTitle),
-    heroIntro: asText((content as { heroIntro?: unknown }).heroIntro),
+    heroIntro: academyCopy(
+      asText((content as { heroIntro?: unknown }).heroIntro),
+      "",
+    ),
     introTitle: asText((content as { introTitle?: unknown }).introTitle),
     paragraphs,
     inquiryTitle: asText((content as { inquiryTitle?: unknown }).inquiryTitle),
@@ -380,7 +409,9 @@ function extractAcademyPageCopy(
       (content as { inquiryDescription?: unknown }).inquiryDescription,
     ),
     homeLabel:
-      academy && academy.type === "academy" ? asText(academy.label, "Training") : "Training",
+      academy && academy.type === "academy"
+        ? academyCopy(asText(academy.label, "LEAF-C Academy"), "LEAF-C Academy")
+        : "LEAF-C Academy",
     homeHeading:
       academy && academy.type === "academy"
         ? asText(academy.heading, "LEAF-C Academy")
@@ -416,7 +447,7 @@ function applyAcademyPageCopy(
         ...section,
         content: {
           ...section.content,
-          heroBadge: copy.heroBadge.trim() || "Training Division",
+          heroBadge: copy.heroBadge.trim() || "LEAF-C Academy",
           heroTitle: copy.heroTitle.trim(),
           heroIntro: copy.heroIntro.trim(),
           introTitle: copy.introTitle.trim(),
@@ -436,7 +467,7 @@ function applyAcademyPageCopy(
       homeHasAcademy = true;
       return {
         ...section,
-        label: copy.homeLabel.trim() || "Training",
+        label: copy.homeLabel.trim() || "LEAF-C Academy",
         heading: copy.homeHeading.trim() || "LEAF-C Academy",
         paragraph: copy.homeParagraph.trim(),
         buttonLabel: copy.homeButtonLabel.trim() || "View upcoming programmes",
@@ -448,7 +479,7 @@ function applyAcademyPageCopy(
     nextHome.sections.push({
       id: crypto.randomUUID(),
       type: "academy",
-      label: copy.homeLabel.trim() || "Training",
+      label: copy.homeLabel.trim() || "LEAF-C Academy",
       heading: copy.homeHeading.trim() || "LEAF-C Academy",
       paragraph: copy.homeParagraph.trim(),
       buttonLabel: copy.homeButtonLabel.trim() || "View upcoming programmes",

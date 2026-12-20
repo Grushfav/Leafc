@@ -18,7 +18,7 @@ export const CMS_PAGE_LABELS: Record<CmsPageSlug, string> = {
   insights: "Insights",
   consultancy: "Consultancy",
   operations: "Operations",
-  training: "Training",
+  training: "LEAF-C Academy",
   polygraph: "Polygraph",
 };
 

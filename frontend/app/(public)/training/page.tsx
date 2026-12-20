@@ -37,13 +37,15 @@ export default function TrainingPage() {
           <p className="mt-6 max-w-2xl text-lg text-white/80">
             {content.heroIntro}
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {content.highlights.map((f) => (
-              <div key={f} className="rounded-lg border border-brand-navy/25 bg-brand-navy/10 px-3 py-2 text-center text-xs backdrop-blur-sm">
-                {f}
-              </div>
-            ))}
-          </div>
+          {content.highlights.length ? (
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {content.highlights.map((f) => (
+                <div key={f} className="rounded-lg border border-brand-navy/25 bg-brand-navy/10 px-3 py-2 text-center text-xs backdrop-blur-sm">
+                  {f}
+                </div>
+              ))}
+            </div>
+          ) : null}
           </div>
         </div>
       </section>

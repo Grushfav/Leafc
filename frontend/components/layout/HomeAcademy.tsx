@@ -45,7 +45,7 @@ export function HomeAcademy({
         aria-hidden
       />
       <div className="content-shell relative">
-        <SectionIntro eyebrow="Training" heading={heading} tone="light">
+        <SectionIntro eyebrow="LEAF-C Academy" heading={heading} tone="light">
           {paragraph ? <p>{paragraph}</p> : null}
         </SectionIntro>
         <p className="type-eyebrow mt-5 text-center text-brand-gold">

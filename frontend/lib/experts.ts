@@ -56,7 +56,7 @@ export const EXPERTS: ExpertProfile[] = [
     slug: "shanique-hutchinson",
     name: "Shanique Hutchinson",
     initials: "SH",
-    title: "Director, Training",
+    title: "Director of the Academy",
     portrait: "female",
     published: true,
     summary:

@@ -15,7 +15,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
 import type { ExpertDraft, Section } from "@/lib/cms/types";
-import { SITE_CONTACT, SITE_EXPANSION } from "@/lib/nav";
+import { publicDivisionLabel, SITE_CONTACT, SITE_EXPANSION } from "@/lib/nav";
 
 function mediaSrc(url?: string) {
   return resolveCmsAssetUrl(url);
@@ -219,7 +219,7 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
                       >
                         <span className="min-w-0">
                           <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
-                            {item.title}
+                            {publicDivisionLabel(href, item.title)}
                           </span>
                           {item.body ? (
                             <span className="type-body mt-1 block text-muted-foreground">

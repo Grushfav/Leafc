@@ -4,7 +4,7 @@ export const INSIGHT_CATEGORIES = [
   { id: "fraud-corruption", label: "Fraud and corruption alerts" },
   { id: "cybercrime", label: "Cybercrime guidance" },
   { id: "regulatory", label: "Regulatory updates" },
-  { id: "training", label: "Training announcements" },
+  { id: "training", label: "LEAF-C Academy announcements" },
   { id: "case-studies", label: "Case studies" },
   { id: "checklists", label: "Checklists and guides" },
 ] as const;

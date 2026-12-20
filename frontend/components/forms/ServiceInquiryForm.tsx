@@ -40,8 +40,8 @@ const SERVICE_OPTIONS: {
   },
   {
     value: "training",
-    label: "Training",
-    description: "Accredited programmes & certification",
+    label: "LEAF-C Academy",
+    description: "Programmes & certification",
     Icon: IconGraduationCap,
   },
   {

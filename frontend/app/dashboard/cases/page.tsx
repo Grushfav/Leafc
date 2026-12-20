@@ -37,7 +37,7 @@ import {
 const DIVISION_OPTIONS: { value: DivisionType; label: string }[] = [
   { value: "consultancy", label: "Consultancy" },
   { value: "operations", label: "Operations" },
-  { value: "training", label: "Training" },
+  { value: "training", label: "LEAF-C Academy" },
   { value: "polygraph", label: "Polygraph & Integrity" },
 ];
 

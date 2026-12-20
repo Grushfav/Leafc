@@ -65,8 +65,8 @@ export function useDivisionPageState(slug: DivisionSlug): {
 
   const content = useMemo(() => {
     const remote = extractDivisionContent(data ?? null);
-    return remote ? mergeDivisionContent(fallback, remote) : fallback;
-  }, [data, fallback]);
+    return remote ? mergeDivisionContent(fallback, remote, slug) : fallback;
+  }, [data, fallback, slug]);
 
   return { content, status };
 }

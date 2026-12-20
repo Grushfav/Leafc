@@ -29,14 +29,14 @@ const HOME_GALLERY_SLIDES = [
   {
     id: "gal-2",
     title: "Team collaboration",
-    category: "Training",
+    category: "LEAF-C Academy",
     image: "/gallery/team-celebration.jpg",
     imageAlt: "Professionals celebrating a successful collaboration",
   },
   {
     id: "gal-3",
     title: "Conference briefing",
-    category: "Training",
+    category: "LEAF-C Academy",
     image: "/gallery/conference.jpg",
     imageAlt: "Professionals discussing information in conference",
   },

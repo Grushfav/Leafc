@@ -8,7 +8,7 @@ import {
   useCmsPoliciesState,
 } from "@/components/cms/usePublishedCms";
 import { cn } from "@/lib/utils";
-import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS, inquiryLabel } from "@/lib/nav";
+import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS, inquiryLabel, publicDivisionLabel } from "@/lib/nav";
 import { policyPublicPath } from "@/lib/cms/types";
 import {
   IconFacebook,
@@ -87,10 +87,13 @@ export function SiteFooter() {
     return defaultGovernance;
   }, [cmsPolicies]);
   const divisions = useMemo(() => {
-    if (cmsNav?.divisions?.length) {
-      return cmsNav.divisions.filter((item) => item.visible);
-    }
-    return DIVISION_LINKS;
+    const items = cmsNav?.divisions?.length
+      ? cmsNav.divisions.filter((item) => item.visible)
+      : DIVISION_LINKS;
+    return items.map((item) => ({
+      ...item,
+      label: publicDivisionLabel(item.href, item.label),
+    }));
   }, [cmsNav]);
 
   return (

@@ -33,12 +33,52 @@ export const SITE_CONTACT = {
   email: "support@leafc.co",
 } as const;
 
+export const ACADEMY_PUBLIC_NAME = "LEAF-C Academy";
+
+const LEGACY_ACADEMY_NAMES = new Set([
+  "training",
+  "training division",
+  "training & capacity building",
+  "training and capacity building",
+]);
+
+export function isLegacyAcademyName(label: string) {
+  return LEGACY_ACADEMY_NAMES.has(label.trim().toLowerCase());
+}
+
 export const DIVISION_LINKS = [
   { href: "/consultancy", label: "Consultancy" },
   { href: "/operations", label: "Operations" },
-  { href: "/training", label: "Training" },
+  { href: "/training", label: ACADEMY_PUBLIC_NAME },
   { href: "/polygraph", label: "Polygraph & Integrity" },
 ] as const;
+
+export function publicDivisionLabel(href: string, label: string) {
+  if (href === "/training" && isLegacyAcademyName(label)) {
+    return ACADEMY_PUBLIC_NAME;
+  }
+  return label;
+}
+
+/** Rewrite legacy Training Division names in public academy copy. */
+export function publicAcademyCopy(text: string) {
+  if (!text) return text;
+  if (isLegacyAcademyName(text)) return ACADEMY_PUBLIC_NAME;
+  return text
+    .replace(
+      /Our Training Division is dedicated/gi,
+      `${ACADEMY_PUBLIC_NAME} is dedicated`,
+    )
+    .replace(
+      /the Training Division ensures/gi,
+      `${ACADEMY_PUBLIC_NAME} ensures`,
+    )
+    .replace(/\bTraining Division\b/g, ACADEMY_PUBLIC_NAME)
+    .replace(
+      /^Request training\s*→$/i,
+      `Enquire with ${ACADEMY_PUBLIC_NAME} →`,
+    );
+}
 
 export const PRIMARY_NAV_LINKS = [
   { href: "/about", label: "About" },

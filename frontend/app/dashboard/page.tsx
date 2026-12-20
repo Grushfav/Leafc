@@ -271,7 +271,7 @@ export default function DashboardPage() {
                 />
                 <KpiMetric
                   accent="navy"
-                  label="Training sessions"
+                  label="Academy sessions"
                   value={summary.trainingSessions ?? 0}
                   hint="On the calendar"
                   href="/dashboard/training"

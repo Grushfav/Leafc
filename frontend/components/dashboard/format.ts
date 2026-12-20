@@ -21,7 +21,7 @@ export function formatSessionWhen(value: string) {
 const SERVICE_SHORT_LABELS: Record<string, string> = {
   consultancy: "Consultancy",
   operations: "Operations",
-  training: "Training",
+  training: "LEAF-C Academy",
   polygraph: "Polygraph",
   multiple: "Multiple",
   unsure: "Unsure",

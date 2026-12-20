@@ -6,6 +6,7 @@ import { CmsImage } from "@/components/cms/CmsImage";
 import { Button } from "@/components/ui/Button";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
 import { orderGallerySlides } from "@/lib/cms/gallery-order";
+import { isLegacyAcademyName } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export type GallerySlide = {
@@ -19,13 +20,17 @@ export type GallerySlide = {
   featured?: boolean;
 };
 
+function academyCategory(label: string) {
+  return isLegacyAcademyName(label) ? "LEAF-C Academy" : label;
+}
+
 function slideCategory(slide: GallerySlide): string {
-  if (slide.category?.trim()) return slide.category.trim();
-  if (slide.subtitle?.trim()) return slide.subtitle.trim();
+  if (slide.category?.trim()) return academyCategory(slide.category.trim());
+  if (slide.subtitle?.trim()) return academyCategory(slide.subtitle.trim());
 
   const title = (slide.title ?? "").toLowerCase();
   if (title.includes("training") || title.includes("team") || title.includes("conference")) {
-    return "Training";
+    return "LEAF-C Academy";
   }
   if (title.includes("polygraph") || title.includes("compliance") || title.includes("integrity")) {
     return "Compliance";

@@ -47,8 +47,8 @@ const services = [
   },
   {
     href: "/training",
-    title: "Training",
-    body: "Accredited programmes, examiner training, and professional certification.",
+    title: "LEAF-C Academy",
+    body: "Programmes, examiner training, and professional certification.",
     Icon: IconGraduationCap,
   },
   {
@@ -80,7 +80,7 @@ export default function GetStartedPage() {
             Begin your engagement with LEAF-C
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/80">
-            Whether you need advisory support, investigative operations, accredited
+            Whether you need advisory support, investigative operations, professional
             training, or integrity screening, submit an inquiry and our team will
             guide you through the next steps.
           </p>

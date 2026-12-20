@@ -54,7 +54,7 @@ const divisionCopy = [
   },
   {
     href: "/training",
-    title: "Training",
+    title: "LEAF-C Academy",
     body: "Structured programmes with case work and a LEAF-C certificate.",
   },
   {

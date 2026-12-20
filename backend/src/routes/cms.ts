@@ -24,7 +24,10 @@ import {
   DEFAULT_FOOTER,
   DEFAULT_NAV,
   DEFAULT_NOTICE,
+  healAboutAcademyCard,
   healHomeDivisionCards,
+  healNavAcademyLabel,
+  healTrainingAcademyCopy,
   isCmsPageSlug,
   isIncompleteAboutContent,
   isIncompleteHomeContent,
@@ -207,6 +210,20 @@ export async function ensurePageDraft(slug: string, userId?: number) {
         changed = true;
       }
     }
+    if (slug === "about") {
+      const healed = healAboutAcademyCard(draft);
+      if (healed.changed) {
+        draft = healed.content;
+        changed = true;
+      }
+    }
+    if (slug === "training") {
+      const healed = healTrainingAcademyCopy(draft);
+      if (healed.changed) {
+        draft = healed.content;
+        changed = true;
+      }
+    }
     if (changed) {
       // Upgrade draft only — never push upgrades into publishedContent on a read path.
       const [updated] = await db
@@ -269,7 +286,24 @@ async function ensureGlobalDraft(
     .from(cmsGlobals)
     .where(eq(cmsGlobals.key, key))
     .limit(1);
-  if (existing) return existing;
+  if (existing) {
+    if (key === "nav") {
+      const healed = healNavAcademyLabel(existing.draftContent);
+      if (healed.changed) {
+        const [updated] = await db
+          .update(cmsGlobals)
+          .set({
+            draftContent: healed.content,
+            updatedById: userId,
+            updatedAt: new Date(),
+          })
+          .where(eq(cmsGlobals.key, key))
+          .returning();
+        return updated;
+      }
+    }
+    return existing;
+  }
   const draft =
     key === "nav"
       ? DEFAULT_NAV
@@ -335,7 +369,11 @@ cmsPublicRouter.get("/pages/:slug", async (req, res) => {
     const content =
       slug === "home"
         ? healHomeDivisionCards(row.publishedContent).content
-        : row.publishedContent;
+        : slug === "about"
+          ? healAboutAcademyCard(row.publishedContent).content
+          : slug === "training"
+            ? healTrainingAcademyCopy(row.publishedContent).content
+            : row.publishedContent;
     res.json({
       page: {
         slug: row.slug,
@@ -372,7 +410,11 @@ cmsPublicRouter.get("/nav", async (_req, res) => {
       .from(cmsGlobals)
       .where(eq(cmsGlobals.key, "nav"))
       .limit(1);
-    res.json({ nav: row?.publishedContent ?? null });
+    res.json({
+      nav: row?.publishedContent
+        ? healNavAcademyLabel(row.publishedContent).content
+        : null,
+    });
   } catch (error) {
     console.error("Failed to load nav:", error);
     res.status(500).json({ error: "Unable to load navigation." });
