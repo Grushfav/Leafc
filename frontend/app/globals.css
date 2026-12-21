@@ -45,19 +45,26 @@
 
   /* Typography scale — public site design system */
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem; /* 16px floor for body */
-  --text-lg: 1.125rem; /* 18px */
-  --text-lead: 1.25rem; /* 20px lead */
+  --text-sm: 0.875rem; /* 14px nav, buttons, footer */
+  --text-base: 1rem; /* 16px body */
+  --text-lg: 1.0625rem; /* 17px body on larger screens */
+  --text-lead: 1.0625rem; /* 17px lead */
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
-  --text-h3-card: 1.25rem; /* ~20px dense cards */
-  --text-h3: 2rem; /* 32px mobile floor for display H3 */
-  --text-h3-lg: 2.375rem; /* ~38px desktop display H3 */
-  --text-h2: 2.5rem; /* 40px mobile */
-  --text-h2-lg: 3.75rem; /* 60px desktop section H2 */
+  --text-h1: 2.75rem; /* 44px */
+  --text-h1-lg: 3.25rem; /* 52px */
+  --text-h2: 1.875rem; /* 30px */
+  --text-h2-lg: 2.25rem; /* 36px */
+  --text-h3: 1.375rem; /* 22px */
+  --text-h3-lg: 1.5rem; /* 24px */
+  --text-h3-card: 1.375rem; /* 22px */
+  --text-nav: 0.875rem; /* 14px */
+  --text-nav-lg: 1rem; /* 16px */
+  --text-button: 0.875rem; /* 14px */
+  --text-button-lg: 1rem; /* 16px */
+  --text-footer: 0.875rem; /* 14px */
   --text-stat: 3.25rem; /* 52px mobile */
   --text-stat-lg: 4rem; /* 64px desktop */
   --tracking-eyebrow: 0.18em;
@@ -144,8 +151,16 @@
   --color-warm-white: var(--warm-white);
   --color-warm-cream: var(--warm-cream);
   --color-warm-sand: var(--warm-sand);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-cormorant);
+  --font-sans: var(--font-open-sans);
+  --font-heading: var(--font-montserrat);
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
   --shadow-glow: var(--shadow-glow);
   --shadow-card: var(--shadow-card);
 }
@@ -158,14 +173,51 @@ body {
   line-height: 1.7;
 }
 
+@media (min-width: 640px) {
+  body {
+    font-size: var(--text-lg);
+  }
+}
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
+}
+
+@layer base {
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: var(--text-h1-lg);
+    }
+
+    h2 {
+      font-size: var(--text-h2-lg);
+    }
+
+    h3 {
+      font-size: var(--text-h3-lg);
+    }
+  }
 }
 
 /* Layout shells */
@@ -210,12 +262,26 @@ h6 {
   text-transform: uppercase;
 }
 
+.type-h1 {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-h1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  .type-h1 {
+    font-size: var(--text-h1-lg);
+  }
+}
+
 .type-h2 {
-  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-h2);
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 @media (min-width: 640px) {
@@ -225,11 +291,11 @@ h6 {
 }
 
 .type-h3 {
-  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-h3);
   font-weight: 600;
   letter-spacing: -0.015em;
-  line-height: 1.1;
+  line-height: 1.25;
 }
 
 @media (min-width: 640px) {
@@ -239,15 +305,21 @@ h6 {
 }
 
 .type-h3-card {
-  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-h3-card);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
 
+@media (min-width: 640px) {
+  .type-h3-card {
+    font-size: var(--text-h3-lg);
+  }
+}
+
 .type-stat {
-  font-family: var(--font-heading), ui-serif, Georgia, serif;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--text-stat);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -262,7 +334,7 @@ h6 {
 
 .type-lead {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--text-lead);
+  font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.65;
 }
@@ -272,6 +344,34 @@ h6 {
   font-size: var(--text-base);
   font-weight: 400;
   line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .type-lead,
+  .type-body {
+    font-size: var(--text-lg);
+  }
+}
+
+.type-nav {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-nav);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .type-nav {
+    font-size: var(--text-nav-lg);
+  }
+}
+
+.type-button {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+.type-footer {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-footer);
 }
 
 /* Dark hero banners — explicit light text; do not use text-heading here */

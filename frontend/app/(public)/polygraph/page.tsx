@@ -47,10 +47,10 @@ export default function PolygraphPage() {
             <Badge variant="accent" className="mb-4">
             {content.heroBadge}
           </Badge>
-          <h1 className="hero-heading type-h2">
+          <h1 className="hero-heading type-h1">
             {content.heroTitle}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
+          <p className="type-body mt-6 max-w-2xl text-white/80">
             {content.heroIntro}
           </p>
           <div className="mt-8 inline-flex items-center gap-3 rounded-xl border border-brand-navy/30 bg-brand-navy/10 px-5 py-3">
@@ -73,7 +73,7 @@ export default function PolygraphPage() {
 
       <section className="border-b border-border-subtle bg-warm-cream py-12">
         <div className="content-shell">
-          <h2 className="type-h3-card text-heading">
+          <h2 className="type-h2 text-heading">
             {content.introTitle}
           </h2>
           <div className="mt-5 grid max-w-5xl gap-5 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
@@ -119,7 +119,7 @@ export default function PolygraphPage() {
       <div className="content-shell py-12">
         <div className="flex items-center gap-3">
           <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="type-h3 text-brand-navy">
+          <h2 className="type-h2 text-brand-navy">
             {content.listTitle}
           </h2>
         </div>
@@ -136,7 +136,7 @@ export default function PolygraphPage() {
                   <Icon className="h-3.5 w-3.5" />
                 </span>
                 <div>
-                  <h3 className="font-heading text-sm font-semibold text-heading">
+                  <h3 className="type-h3-card text-heading">
                     {type.title}
                   </h3>
                   <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
@@ -177,7 +177,7 @@ export default function PolygraphPage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <h2 className="font-heading text-xl font-bold text-brand-navy">
+            <h2 className="type-h2 text-brand-navy">
               {content.witnessTitle}
             </h2>
             <div className="section-divider-duo mt-3" aria-hidden />
@@ -193,7 +193,7 @@ export default function PolygraphPage() {
         </div>
 
         <div className="mt-12">
-          <h2 className="font-heading text-xl font-bold text-brand-navy">
+          <h2 className="type-h2 text-brand-navy">
             {content.suitableTitle}
           </h2>
           <div className="section-divider-duo mt-3" aria-hidden />
@@ -209,7 +209,7 @@ export default function PolygraphPage() {
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <h3 className="mt-3 font-heading text-sm font-semibold text-heading">
+                  <h3 className="type-h3-card mt-3 text-heading">
                     {item.title}
                   </h3>
                   <p className="mt-1 text-xs leading-snug text-muted-foreground">
@@ -232,7 +232,7 @@ export default function PolygraphPage() {
                 <IconAlert className="h-3.5 w-3.5" />
               </span>
               <div>
-                <h3 className="font-heading text-sm font-semibold text-heading">
+                <h3 className="type-h3-card text-heading">
                   {content.cautionTitle}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -256,7 +256,7 @@ export default function PolygraphPage() {
 
         <Card variant="callout" className="mt-8">
           <CardBody>
-            <h3 className="font-heading font-semibold text-heading">
+            <h3 className="type-h3 text-heading">
               {content.protocolTitle}
             </h3>
             <div className="section-divider-duo mt-2" aria-hidden />

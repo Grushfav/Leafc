@@ -35,23 +35,29 @@ Design tokens and component guidelines for the LEAF-C web application.
 
 ## Typography
 
-| Role | Font | Weights | Usage |
-|------|------|---------|-------|
-| Headings | Montserrat | 500–800 | h1–h6, buttons, nav labels, badges |
-| Body | Inter | 400 (default) | Paragraphs, form labels, table data |
+| Role | Font | Size | Usage |
+|------|------|------|-------|
+| Main headings (H1) | Montserrat | 44–52px | Page titles |
+| Section headings (H2) | Montserrat | 30–36px | Section titles |
+| Subheadings (H3) | Montserrat | 22–24px | Cards and nested titles |
+| Body text | Open Sans | 16–17px | Paragraphs, form labels, table data |
+| Navigation menu | Montserrat | 14–16px | Header links |
+| Buttons | Montserrat | 14–16px | CTAs and actions |
+| Footer | Open Sans | 14px | Footer copy and links |
+
+Mobile uses the lower end of each range; larger screens use the upper end.
 
 ### Scale
 
 | Token | Size | Typical use |
 |-------|------|-------------|
 | `--text-xs` | 0.75rem | Badges, captions |
-| `--text-sm` | 0.875rem | Form inputs, table cells |
+| `--text-sm` | 0.875rem | Nav, buttons, footer |
 | `--text-base` | 1rem | Body copy |
-| `--text-lg` | 1.125rem | Lead paragraphs |
-| `--text-xl` | 1.25rem | Card titles |
-| `--text-2xl` | 1.5rem | Section headings |
-| `--text-3xl` | 1.875rem | Page sub-headings |
-| `--text-4xl` | 2.25rem | Hero headings |
+| `--text-lg` | 1.0625rem | Body copy on larger screens |
+| `--text-h1` / `--text-h1-lg` | 2.75rem / 3.25rem | Main headings |
+| `--text-h2` / `--text-h2-lg` | 1.875rem / 2.25rem | Section headings |
+| `--text-h3` / `--text-h3-lg` | 1.375rem / 1.5rem | Subheadings |
 
 ## Spacing
 

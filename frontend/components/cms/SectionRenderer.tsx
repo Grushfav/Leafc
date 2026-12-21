@@ -59,12 +59,12 @@ function SectionIntro({
         <Badge className="mb-3">{label}</Badge>
       ) : null}
       {heading ? (
-        <h2 className="font-heading text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+        <h2 className="type-h2 text-brand-navy">
           {heading}
         </h2>
       ) : null}
       {paragraph ? (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="type-body mt-4 text-muted-foreground">
           {paragraph}
         </p>
       ) : null}
@@ -156,11 +156,11 @@ function renderSection(
                   {section.label}
                 </p>
               ) : null}
-              <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
+              <h1 className="type-h1 mt-4">
                 {section.heading}
               </h1>
               {section.paragraph ? (
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+                <p className="type-body mt-5 max-w-xl text-white/80">
                   {section.paragraph}
                 </p>
               ) : null}
@@ -293,7 +293,7 @@ function renderSection(
                         aria-hidden
                       />
                       <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                        <h3 className="font-heading text-lg font-bold leading-snug tracking-tight text-white sm:text-xl">
+                        <h3 className="type-h3-card text-white">
                           {card.title}
                         </h3>
                       </div>
@@ -406,7 +406,7 @@ function renderSection(
                       ) : null}
                     </div>
                     <div className="p-4">
-                      <h3 className="font-heading font-semibold text-brand-navy">
+                      <h3 className="type-h3-card text-brand-navy">
                         {card.title}
                       </h3>
                       {card.subtitle ? (
@@ -428,7 +428,7 @@ function renderSection(
       return (
         <section key={section.id} className="bg-brand-navy py-16 text-white">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="font-heading text-3xl font-bold tracking-tight">
+            <h2 className="type-h2">
               {section.heading}
             </h2>
             {section.paragraph ? (
@@ -493,12 +493,12 @@ function renderSection(
                 </p>
               ) : null}
               {section.heading ? (
-                <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+                <h2 className="type-h2 mt-3">
                   {section.heading}
                 </h2>
               ) : null}
               {section.paragraph ? (
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+                <p className="type-body mt-5 max-w-xl text-white/80">
                   {section.paragraph}
                 </p>
               ) : null}

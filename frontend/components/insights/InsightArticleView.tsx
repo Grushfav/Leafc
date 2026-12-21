@@ -29,7 +29,7 @@ export function InsightArticleView({
             <Badge variant="outline-navy" className="mt-5">
               {categoryLabel}
             </Badge>
-            <h1 className="type-h2 mt-4 text-brand-navy">
+            <h1 className="type-h1 mt-4 text-brand-navy">
               {article.title}
             </h1>
             <p className="type-lead mt-4 text-brand-navy/80">
@@ -44,7 +44,7 @@ export function InsightArticleView({
         <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {article.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="type-h3-card text-brand-navy">
+              <h2 className="type-h2 text-brand-navy">
                 {section.heading}
               </h2>
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -64,7 +64,7 @@ export function InsightArticleView({
 
           {article.takeaways.length > 0 ? (
             <section className="rounded-2xl border border-brand-orange/20 bg-warm-cream/80 p-6">
-              <h2 className="font-heading text-lg font-bold text-brand-navy">
+              <h2 className="type-h2 text-brand-navy">
                 Key takeaways
               </h2>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
@@ -110,7 +110,7 @@ export function InsightArticleView({
       {related.length > 0 ? (
         <section className="border-t border-border-subtle bg-warm-cream py-14">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading text-xl font-bold text-brand-navy">
+            <h2 className="type-h2 text-brand-navy">
               More in {categoryLabel}
             </h2>
             <ul className="mt-6 space-y-4">

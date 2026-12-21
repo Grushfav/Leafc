@@ -76,10 +76,10 @@ export default function GetStartedPage() {
             <Badge variant="accent" className="mb-4">
             Get Started
           </Badge>
-          <h1 className="hero-heading max-w-3xl text-4xl font-bold sm:text-5xl">
+          <h1 className="hero-heading type-h1 max-w-3xl">
             Begin your engagement with LEAF-C
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
+          <p className="type-body mt-6 max-w-2xl text-white/80">
             Whether you need advisory support, investigative operations, professional
             training, or integrity screening, submit an inquiry and our team will
             guide you through the next steps.
@@ -92,7 +92,7 @@ export default function GetStartedPage() {
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="lg:col-span-7">
             <div className="section-divider-duo" aria-hidden />
-            <h2 className="mt-4 font-heading text-2xl font-bold text-brand-navy">
+            <h2 className="type-h2 mt-4 text-brand-navy">
               What happens next
             </h2>
             <ol className="mt-8 space-y-6">
@@ -102,7 +102,7 @@ export default function GetStartedPage() {
                     {index + 1}
                   </span>
                   <div>
-                    <h3 className="font-heading font-semibold text-heading">
+                    <h3 className="type-h3 text-heading">
                       {step.title}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -114,7 +114,7 @@ export default function GetStartedPage() {
             </ol>
 
             <div className="mt-10">
-              <h3 className="font-heading text-lg font-semibold text-heading">
+              <h3 className="type-h3 text-heading">
                 Getting a consultation
               </h3>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -133,7 +133,7 @@ export default function GetStartedPage() {
             </div>
 
             <div className="mt-8">
-              <h3 className="font-heading text-lg font-semibold text-heading">
+              <h3 className="type-h3 text-heading">
                 Rates and proposals
               </h3>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -203,7 +203,7 @@ export default function GetStartedPage() {
         </div>
 
         <div className="content-shell mt-16">
-          <h2 className="font-heading text-xl font-bold text-brand-navy">
+          <h2 className="type-h2 text-brand-navy">
             Services we can discuss
           </h2>
           <div className="section-divider-duo mt-3" aria-hidden />
@@ -223,7 +223,7 @@ export default function GetStartedPage() {
                     >
                       <service.Icon className="h-3.5 w-3.5" />
                     </span>
-                    <h3 className="mt-3 font-heading text-sm font-semibold text-heading">
+                    <h3 className="type-h3 mt-3 text-heading">
                       {service.title}
                     </h3>
                     <p className="mt-1 text-xs leading-snug text-muted-foreground">

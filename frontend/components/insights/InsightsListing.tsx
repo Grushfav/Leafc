@@ -117,7 +117,7 @@ export function InsightsListing() {
                     <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold">
                       {getCategoryLabel(featured.category)} · {featured.readMinutes} min read
                     </p>
-                    <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+                    <h3 className="type-h3 mt-3 text-white">
                       {featured.title}
                     </h3>
                     <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
@@ -142,7 +142,7 @@ export function InsightsListing() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <Badge variant="outline-navy">{category.label}</Badge>
-                  <h2 className="mt-3 font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
+                  <h2 className="type-h2 mt-3 text-brand-navy">
                     {category.label}
                   </h2>
                   <div className="section-divider-duo mt-3" aria-hidden />
@@ -162,7 +162,7 @@ export function InsightsListing() {
                     <p className="font-heading text-[11px] font-semibold uppercase tracking-wide text-brand-orange">
                       {article.date} · {article.readMinutes} min read
                     </p>
-                    <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-brand-navy">
+                    <h3 className="type-h3-card mt-3 text-brand-navy">
                       <Link
                         href={hrefFor(article.slug)}
                         className="hover:underline decoration-brand-orange/50 underline-offset-4"
@@ -195,7 +195,7 @@ export function InsightsListing() {
               <p className="font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold">
                 Confidential consultation
               </p>
-              <h2 className="mt-3 font-heading text-2xl font-bold sm:text-3xl">
+              <h2 className="type-h2 mt-3">
                 Need advice on a live matter?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-white/70">

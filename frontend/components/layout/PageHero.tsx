@@ -42,7 +42,7 @@ export function PageHero({
               {badge}
             </Badge>
           ) : null}
-          <h1 className="hero-heading type-h2">{title}</h1>
+          <h1 className="hero-heading type-h1">{title}</h1>
           <p className="type-lead measure mt-5 text-white/80">{description}</p>
           {actions ? (
             <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>

@@ -27,7 +27,7 @@ export default function VerifyEmailPage() {
       <section className="bg-warm-cream py-16 sm:py-20">
         <div className="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="font-heading text-lg font-semibold text-heading">
+            <h2 className="type-h2 text-heading">
               Email confirmation
             </h2>
             <div className="mt-6">

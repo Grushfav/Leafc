@@ -11,7 +11,7 @@ export default function NewsletterConfirmPage() {
     <section className="bg-warm-cream py-16 sm:py-20">
       <div className="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8">
-          <h1 className="font-heading text-2xl font-bold text-heading">
+          <h1 className="type-h1 text-heading">
             Confirm your subscription
           </h1>
           <div className="mt-6">

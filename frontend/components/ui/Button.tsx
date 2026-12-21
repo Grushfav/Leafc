@@ -14,10 +14,10 @@ const variants = {
 } as const;
 
 const sizes = {
-  sm: "h-8 px-3 text-sm",
+  sm: "h-8 px-3 text-[0.875rem]",
   /** 44px — header and other compact public targets. */
-  touch: "h-11 px-4 text-sm",
-  md: "h-10 px-5 text-sm",
+  touch: "h-11 px-4 text-[0.875rem]",
+  md: "h-10 px-5 text-[0.875rem]",
   lg: "h-12 px-7 text-base",
 } as const;
 
@@ -36,7 +36,7 @@ function buttonClassName(
   className?: string,
 ) {
   return cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-sans text-sm font-semibold tracking-wide",
+    "type-button inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold tracking-wide",
     "transition-all duration-200 ease-out",
     "disabled:pointer-events-none disabled:opacity-50",
     "active:scale-[0.98]",

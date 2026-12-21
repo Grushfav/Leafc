@@ -90,7 +90,7 @@ function ExpertDetailDialog({
           />
           <h2
             id={titleId}
-            className="mt-4 font-heading text-xl font-bold text-brand-navy sm:text-2xl"
+            className="type-h3 mt-4 text-brand-navy"
           >
             {expert.name}
           </h2>

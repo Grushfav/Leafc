@@ -233,14 +233,14 @@ export function HomeHero({
             </Badge>
           ) : null}
           <h1
-            className="hero-card-fade hero-card-fade-delay-1 type-h2 lg:text-[3.5rem] lg:leading-[1.05]"
+            className="hero-card-fade hero-card-fade-delay-1 type-h1"
             style={{ color: "var(--warm-white)" }}
           >
             {heading}
           </h1>
           {paragraph ? (
             <p
-              className="hero-card-fade hero-card-fade-delay-2 mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
+              className="hero-card-fade hero-card-fade-delay-2 type-body mt-5 max-w-xl"
               style={{ color: "rgba(255,255,255,0.88)" }}
             >
               {paragraph}

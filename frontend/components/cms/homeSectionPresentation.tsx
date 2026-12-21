@@ -157,7 +157,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
             <div className="mx-auto mt-12 grid max-w-6xl overflow-hidden rounded-2xl bg-brand-navy lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
               <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
                 {section.paragraph ? (
-                  <p className="text-base leading-relaxed text-white/85 sm:text-lg">
+                  <p className="type-body text-white/85">
                     {section.paragraph}
                   </p>
                 ) : null}
@@ -260,13 +260,13 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
             <div>
               {section.heading ? (
-                <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight sm:text-[2.5rem] sm:leading-[3rem]">
+                <h2 className="type-h2">
                   {section.heading}
                 </h2>
               ) : null}
               <div className="section-divider-duo mt-4" aria-hidden />
               {section.paragraph ? (
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+                <p className="type-body mt-5 max-w-xl text-white/80">
                   {section.paragraph}
                 </p>
               ) : null}
@@ -289,13 +289,13 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
             <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
                 {section.heading ? (
-                  <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
+                  <h2 className="type-h2 text-brand-navy">
                     {section.heading}
                   </h2>
                 ) : null}
                 <div className="section-divider-duo mt-4" aria-hidden />
                 {section.paragraph ? (
-                  <p className="mt-6 text-lg leading-relaxed text-charcoal/80">
+                  <p className="type-body mt-6 text-charcoal/80">
                     {section.paragraph}
                   </p>
                 ) : null}
@@ -321,7 +321,7 @@ export function renderHomeSection(section: Section, experts: ExpertDraft[]) {
                 </address>
               </div>
               <div className="rounded-3xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8">
-                <h3 className="font-heading text-lg font-semibold text-heading">
+                <h3 className="type-h3 text-heading">
                   Service inquiry
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">

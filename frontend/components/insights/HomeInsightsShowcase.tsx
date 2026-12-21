@@ -53,13 +53,13 @@ export function HomeInsightsShowcase({
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             {heading ? (
-              <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
+              <h2 className="type-h2 text-brand-navy">
                 {heading}
               </h2>
             ) : null}
             <div className="section-divider-duo mt-4" aria-hidden />
             {paragraph ? (
-              <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+              <p className="type-body mt-6 text-muted-foreground">
                 {paragraph}
               </p>
             ) : null}
@@ -119,7 +119,7 @@ export function HomeInsightsShowcase({
                   <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold">
                     {getCategoryLabel(featured.category)} · {featured.readMinutes} min read
                   </p>
-                  <h3 className="mt-3 font-heading text-2xl font-bold leading-snug text-white sm:text-3xl">
+                  <h3 className="type-h3 mt-3 text-white">
                     {featured.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75">
@@ -137,7 +137,7 @@ export function HomeInsightsShowcase({
 
         <div className="mt-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-heading text-3xl font-bold leading-9 tracking-tight text-brand-navy sm:text-[2.5rem] sm:leading-[3rem]">
+            <h2 className="type-h2 text-brand-navy">
               More from Insights
             </h2>
             <Link
@@ -179,7 +179,7 @@ export function HomeInsightsShowcase({
         <div className="mt-12 overflow-hidden rounded-3xl bg-charcoal px-6 py-8 text-white sm:px-10 sm:py-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <h3 className="font-heading text-2xl font-bold sm:text-3xl">
+              <h3 className="type-h3">
                 Need advice on a live matter?
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/70">

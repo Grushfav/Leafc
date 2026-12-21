@@ -11,7 +11,7 @@ function PolicyByQuery() {
   if (!slug) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="font-heading text-2xl font-bold text-brand-navy">Policy not found</h1>
+        <h1 className="type-h1 text-brand-navy">Policy not found</h1>
       </div>
     );
   }

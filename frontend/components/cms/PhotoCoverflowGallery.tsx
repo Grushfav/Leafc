@@ -145,7 +145,7 @@ function GalleryLightbox({
               {current.category}
               {current.videoSrc ? " · Video" : ""}
             </p>
-            <h2 id={titleId} className="mt-1 font-heading text-xl font-semibold sm:text-2xl">
+            <h2 id={titleId} className="type-h3 mt-1">
               {current.title || "Gallery"}
             </h2>
           </div>
@@ -332,7 +332,7 @@ export function PhotoCoverflowGallery({
                   {current.videoSrc ? " · Video" : ""}
                 </p>
                 {current.title ? (
-                  <h3 className="type-h3-card mt-1 text-white sm:text-2xl">
+                  <h3 className="type-h3-card mt-1 text-white">
                     {current.title}
                   </h3>
                 ) : null}

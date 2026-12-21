@@ -27,10 +27,10 @@ export default function OperationsPage() {
         <div className="content-shell relative section-pad">
           <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
             <Badge variant="accent" className="mb-4">{content.heroBadge}</Badge>
-          <h1 className="hero-heading type-h2">
+          <h1 className="hero-heading type-h1">
             {content.heroTitle}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80">
+          <p className="type-body mt-6 max-w-2xl text-white/80">
             {content.heroIntro}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -56,7 +56,7 @@ export default function OperationsPage() {
       <div className="content-shell py-12">
         <div className="flex items-center gap-3">
           <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="type-h3 text-brand-navy">
+          <h2 className="type-h2 text-brand-navy">
             {content.introTitle}
           </h2>
         </div>

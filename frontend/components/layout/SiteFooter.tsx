@@ -99,7 +99,7 @@ export function SiteFooter() {
   return (
     <footer
       className={cn(
-        "mt-auto bg-charcoal text-white transition-opacity duration-200",
+        "type-footer mt-auto bg-charcoal text-white transition-opacity duration-200",
         holding ? "opacity-0" : "opacity-100",
       )}
       aria-busy={holding}
@@ -111,8 +111,8 @@ export function SiteFooter() {
           <div className="grid gap-10 md:grid-cols-4">
             <div>
               <p className="font-heading text-xl font-semibold tracking-tight">LEAF-C</p>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{blurb}</p>
-              <address className="mt-5 not-italic text-sm text-white/75">
+              <p className="mt-4 max-w-xs leading-relaxed text-white/75">{blurb}</p>
+              <address className="mt-5 not-italic text-white/75">
                 <p>{location}</p>
                 <p className="mt-1">
                   <a
@@ -160,7 +160,7 @@ export function SiteFooter() {
                   <li key={`${link.href}-${link.label}`}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
+                      className="text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
                     >
                       {link.label}
                     </Link>
@@ -178,7 +178,7 @@ export function SiteFooter() {
                   <li key={`${link.href}-${link.label}`}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
+                      className="text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
                     >
                       {inquiryLabel(link.label)}
                     </Link>
@@ -196,7 +196,7 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
+                      className="text-white/75 transition-colors duration-150 hover:text-white hover:underline decoration-brand-navy/60 underline-offset-2"
                     >
                       {link.label}
                     </Link>
@@ -207,10 +207,10 @@ export function SiteFooter() {
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-            <p className="text-xs text-white/60">
+            <p className="text-white/60">
               © {new Date().getFullYear()} LEAF-C. All rights reserved.
             </p>
-            <p className="text-xs text-white/60">
+            <p className="text-white/60">
               Global operations · ISO-aligned processes · Encrypted document handling
             </p>
           </div>

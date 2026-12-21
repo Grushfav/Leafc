@@ -254,7 +254,7 @@ export default function AboutPage() {
 
         <section className="mt-16 border-t border-border-subtle pt-12">
           <p className="type-eyebrow text-brand-gold-ink">Contact</p>
-          <h2 className="type-h3 mt-4 text-brand-navy">
+          <h2 className="type-h2 mt-4 text-brand-navy">
             Public office
           </h2>
           <p className="mt-2 font-sans text-lg font-semibold text-heading">

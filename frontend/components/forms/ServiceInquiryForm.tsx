@@ -324,7 +324,7 @@ export function ServiceInquiryForm({
           >
             ✓
           </span>
-          <h3 className="mt-4 font-heading text-xl font-bold text-heading">
+          <h3 className="type-h3 mt-4 text-heading">
             Inquiry received
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -364,7 +364,7 @@ export function ServiceInquiryForm({
 
       {step === 1 && (
         <div className="animate-fade-in-up">
-          <h3 className="font-heading text-base font-semibold text-heading">
+          <h3 className="type-h3 text-heading">
             Which service do you need?
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">

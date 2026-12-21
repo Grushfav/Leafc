@@ -39,10 +39,10 @@ export default function ConsultancyPage() {
             <Badge variant="accent" className="mb-4 animate-fade-in-up">
             {content.heroBadge}
           </Badge>
-          <h1 className="hero-heading type-h2 animate-fade-in-up animate-delay-1">
+          <h1 className="hero-heading type-h1 animate-fade-in-up animate-delay-1">
             {content.heroTitle}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/80 animate-fade-in-up animate-delay-2">
+          <p className="type-body mt-6 max-w-2xl text-white/80 animate-fade-in-up animate-delay-2">
             {content.heroIntro}
           </p>
           </div>
@@ -52,7 +52,7 @@ export default function ConsultancyPage() {
       {/* Process timeline */}
       <section className="border-b border-border-subtle bg-warm-cream py-12">
         <div className="content-shell">
-          <h2 className="type-h3-card text-heading">{content.introTitle}</h2>
+          <h2 className="type-h2 text-heading">{content.introTitle}</h2>
           <div className="mt-5 grid max-w-5xl gap-5 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -75,7 +75,7 @@ export default function ConsultancyPage() {
       <div className="content-shell py-12">
         <div className="flex items-center gap-3">
           <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="type-h3 text-brand-navy">
+          <h2 className="type-h2 text-brand-navy">
             {content.listTitle}
           </h2>
         </div>

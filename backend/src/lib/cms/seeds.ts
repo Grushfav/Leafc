@@ -127,7 +127,8 @@ export const DEFAULT_EXPERTS: ExpertDraft[] = [
     initials: "SH",
     title: "Director of the Academy",
     portrait: "female",
-    photoUrl: "/uploads/cms/5cd96d0a-aff0-4c1c-9105-62a917cbf6ed.jpg",
+    photoUrl:
+      "https://pub-ea4caef3f2904ae58ac4776b304b7ae2.r2.dev/cms/5cd96d0a-aff0-4c1c-9105-62a917cbf6ed.jpg",
     published: true,
     sortOrder: 1,
     summary:
@@ -157,7 +158,8 @@ export const DEFAULT_EXPERTS: ExpertDraft[] = [
     initials: "JB",
     title: "Director of Intelligence and Investigations",
     portrait: "male",
-    photoUrl: "/uploads/cms/18a785bd-79ed-4c2c-9225-428098d853f1.jpg",
+    photoUrl:
+      "https://pub-ea4caef3f2904ae58ac4776b304b7ae2.r2.dev/cms/18a785bd-79ed-4c2c-9225-428098d853f1.jpg",
     published: true,
     sortOrder: 2,
     summary:

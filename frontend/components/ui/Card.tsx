@@ -54,7 +54,7 @@ export function CardTitle({
 }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-heading text-lg font-semibold text-heading", className)}
+      className={cn("type-h3-card text-heading", className)}
       {...props}
     />
   );

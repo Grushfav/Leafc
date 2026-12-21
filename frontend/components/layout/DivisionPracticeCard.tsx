@@ -28,7 +28,7 @@ export function DivisionPracticeCard({
         ) : null}
       </div>
       <div className="flex flex-1 flex-col px-5 py-5 sm:px-6">
-        <h3 className="font-heading text-xl font-semibold leading-7 tracking-tight text-brand-navy sm:text-[1.35rem] sm:leading-8">
+        <h3 className="type-h3-card text-brand-navy">
           {title}
         </h3>
         {items?.length ? (

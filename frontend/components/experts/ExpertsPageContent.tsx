@@ -70,7 +70,7 @@ export function ExpertsPageContent() {
       {published.length > 0 ? (
         <section className="bg-warm-cream section-pad">
           <div className="content-shell">
-            <h2 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
+            <h2 className="type-h2 text-brand-navy">
               Leadership
             </h2>
             <div className="section-divider-duo mt-4" aria-hidden />

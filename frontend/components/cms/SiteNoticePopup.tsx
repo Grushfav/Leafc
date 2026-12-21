@@ -65,7 +65,7 @@ export function SiteNoticePopup() {
         </p>
         <h2
           id="site-notice-title"
-          className="mt-2 font-heading text-xl font-bold text-brand-navy"
+          className="type-h3 mt-2 text-brand-navy"
         >
           {notice.title}
         </h2>

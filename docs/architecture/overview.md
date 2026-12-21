@@ -251,7 +251,7 @@ graph TB
 |-------|-----------|---------|
 | Frontend framework | Next.js (App Router, static export) | 16.x |
 | Styling | Tailwind CSS | v4 |
-| UI fonts | Montserrat + Inter | Google Fonts |
+| UI fonts | Montserrat + Open Sans | Google Fonts |
 | Backend runtime | Express → Cloudflare Workers | 5.x |
 | ORM | Drizzle ORM | 0.45.x |
 | Database | Neon PostgreSQL | sa-east-1 |

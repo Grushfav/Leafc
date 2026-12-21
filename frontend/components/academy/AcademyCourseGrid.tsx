@@ -164,7 +164,7 @@ function CourseDetailDialog({
           </div>
           <h2
             id={titleId}
-            className="mt-2 font-heading text-xl font-semibold leading-snug text-brand-navy sm:text-2xl"
+            className="type-h3 mt-2 text-brand-navy"
           >
             {course.title}
           </h2>
@@ -268,7 +268,7 @@ function CourseCard({
             {course.level}
           </span>
         </div>
-        <h3 className="mt-1.5 font-heading text-base font-semibold leading-snug text-brand-navy">
+        <h3 className="type-h3-card mt-1.5 text-brand-navy">
           {course.title}
         </h3>
         {description ? (

@@ -95,7 +95,7 @@ export function SiteHeader() {
               key={`${link.href}-${link.label}`}
               href={link.href}
               className={cn(
-                "rounded-lg px-3 py-2 font-sans text-sm font-medium transition-all duration-150",
+                "type-nav rounded-lg px-3 py-2 transition-all duration-150",
                 pathname === link.href || pathname.startsWith(`${link.href}/`)
                   ? "bg-accent text-accent-foreground shadow-sm"
                   : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
@@ -113,7 +113,7 @@ export function SiteHeader() {
               aria-expanded={divisionsOpen}
               aria-haspopup="true"
               className={cn(
-                "flex items-center gap-1 rounded-lg px-3 py-2 font-sans text-sm font-medium transition-all duration-150",
+                "type-nav flex items-center gap-1 rounded-lg px-3 py-2 transition-all duration-150",
                 isDivisionActive
                   ? "bg-charcoal text-white shadow-sm"
                   : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
@@ -136,7 +136,7 @@ export function SiteHeader() {
                     href={item.href}
                     role="menuitem"
                     className={cn(
-                      "block px-4 py-2.5 text-sm transition-colors duration-150",
+                      "type-nav block px-4 py-2.5 transition-colors duration-150",
                       pathname.startsWith(item.href)
                         ? "bg-warm-cream font-medium text-heading border-l-2 border-brand-orange"
                         : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
@@ -192,7 +192,7 @@ export function SiteHeader() {
               key={`m-${link.href}-${link.label}`}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 font-sans text-sm font-medium text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
+              className="type-nav block rounded-lg px-3 py-2.5 text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
             >
               {link.label}
             </Link>
@@ -205,7 +205,7 @@ export function SiteHeader() {
               key={`md-${item.href}-${item.label}`}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
+              className="type-nav block rounded-lg px-3 py-2.5 text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
             >
               {item.label}
             </Link>
