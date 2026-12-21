@@ -17,9 +17,9 @@ export const CMS_PAGE_LABELS: Record<CmsPageSlug, string> = {
   experts: "Experts",
   insights: "Insights",
   consultancy: "Consultancy",
-  operations: "Operations",
+  operations: "Investigations and Intelligence",
   training: "LEAF-C Academy",
-  polygraph: "Polygraph",
+  polygraph: "Vetting and Polygraph",
 };
 
 export const SECTION_TYPES = [

@@ -45,13 +45,13 @@ const DIVISION_SEED: {
 }[] = [
   {
     type: "consultancy",
-    name: "Consultancy Division",
+    name: "Consultancy",
     description: "Strategic advisory and compliance",
   },
   {
     type: "operations",
-    name: "Operations Division",
-    description: "Investigations and field operations",
+    name: "Investigations and Intelligence",
+    description: "Investigations, intelligence, and field work",
   },
   {
     type: "training",
@@ -60,8 +60,8 @@ const DIVISION_SEED: {
   },
   {
     type: "polygraph",
-    name: "Polygraph Unit",
-    description: "Integrity testing and examinations",
+    name: "Vetting and Polygraph",
+    description: "Vetting, integrity testing, and examinations",
   },
 ];
 
@@ -155,7 +155,18 @@ async function ensureDivision(type: DivisionType) {
     .from(divisions)
     .where(eq(divisions.type, type))
     .limit(1);
-  if (existing) return existing;
+  if (existing) {
+    const seed = DIVISION_SEED.find((item) => item.type === type);
+    if (seed && existing.name !== seed.name) {
+      const [updated] = await db
+        .update(divisions)
+        .set({ name: seed.name, description: seed.description })
+        .where(eq(divisions.id, existing.id))
+        .returning();
+      return updated ?? existing;
+    }
+    return existing;
+  }
 
   const seed = DIVISION_SEED.find((item) => item.type === type)!;
   const [created] = await db.insert(divisions).values(seed).returning();

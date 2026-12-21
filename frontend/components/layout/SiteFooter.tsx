@@ -8,7 +8,7 @@ import {
   useCmsPoliciesState,
 } from "@/components/cms/usePublishedCms";
 import { cn } from "@/lib/utils";
-import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS, inquiryLabel, publicDivisionLabel } from "@/lib/nav";
+import { ACADEMY_PUBLIC_NAME, DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, SITE_CONTACT, SITE_EXPANSION, SOCIAL_LINKS, inquiryLabel, isPublicDivisionHref, publicDivisionLabel } from "@/lib/nav";
 import { policyPublicPath } from "@/lib/cms/types";
 import {
   IconFacebook,
@@ -28,7 +28,8 @@ const defaultCompany = [
   { href: "/about", label: "About us" },
   { href: "/insights", label: "Insights" },
   { href: "/experts", label: "Our Experts" },
-  { href: "/training", label: "Programmes" },
+  { href: "/consultancy", label: "Consultancy" },
+  { href: "/training", label: ACADEMY_PUBLIC_NAME },
   { href: INQUIRY_HREF, label: INQUIRY_LABEL },
   { href: "/login", label: "Staff sign in" },
 ];
@@ -72,10 +73,21 @@ export function SiteFooter() {
       href: socialDefaults.get(item.label.toLowerCase()) ?? item.href,
     }));
   const company = useMemo(() => {
-    if (cmsFooter?.companyLinks?.length) {
-      return cmsFooter.companyLinks.filter((item) => item.visible);
-    }
-    return defaultCompany;
+    const items = cmsFooter?.companyLinks?.length
+      ? cmsFooter.companyLinks.filter((item) => item.visible)
+      : defaultCompany;
+    const withConsultancy = items.some((item) => item.href === "/consultancy")
+      ? items
+      : [
+          ...items.slice(0, 3),
+          { href: "/consultancy", label: "Consultancy" },
+          ...items.slice(3),
+        ];
+    return withConsultancy.map((item) =>
+      item.href === "/training"
+        ? { ...item, label: ACADEMY_PUBLIC_NAME }
+        : item,
+    );
   }, [cmsFooter]);
   const governance = useMemo(() => {
     if (cmsPolicies?.length) {
@@ -88,7 +100,7 @@ export function SiteFooter() {
   }, [cmsPolicies]);
   const divisions = useMemo(() => {
     const items = cmsNav?.divisions?.length
-      ? cmsNav.divisions.filter((item) => item.visible)
+      ? cmsNav.divisions.filter((item) => item.visible && isPublicDivisionHref(item.href))
       : DIVISION_LINKS;
     return items.map((item) => ({
       ...item,

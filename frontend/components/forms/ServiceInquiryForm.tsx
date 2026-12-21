@@ -46,13 +46,13 @@ const SERVICE_OPTIONS: {
   },
   {
     value: "polygraph",
-    label: "Polygraph testing",
+    label: "Vetting and Polygraph",
     description: "Integrity & pre-employment screening",
     Icon: IconPulse,
   },
   {
     value: "operations",
-    label: "Investigations",
+    label: "Investigations and Intelligence",
     description: "Field ops, intelligence & case work",
     Icon: IconSearch,
   },
@@ -368,7 +368,7 @@ export function ServiceInquiryForm({
             Which service do you need?
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Choose the division that best matches your request.
+            Choose the service that best matches your request.
           </p>
           <div
             className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"

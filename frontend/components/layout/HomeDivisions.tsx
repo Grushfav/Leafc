@@ -1,32 +1,31 @@
 import { DivisionPracticePanel } from "@/components/layout/DivisionPracticePanel";
 import { SectionIntro } from "@/components/layout/SectionIntro";
-import { publicDivisionLabel } from "@/lib/nav";
+import {
+  ACADEMY_PUBLIC_NAME,
+  INVESTIGATIONS_PUBLIC_NAME,
+  VETTING_PUBLIC_NAME,
+  isPublicDivisionHref,
+  publicDivisionLabel,
+} from "@/lib/nav";
 
 export const DEFAULT_HOME_DIVISIONS = [
   {
-    href: "/consultancy",
-    title: "Consultancy",
-    body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-    image: "/services-consulting.png",
-    imageAlt: "Professional consultants in a partnership meeting",
-  },
-  {
     href: "/operations",
-    title: "Operations",
+    title: INVESTIGATIONS_PUBLIC_NAME,
     body: "Investigations, intelligence, digital forensics, and verification.",
     image: "/services-investigation.jpeg",
     imageAlt: "Investigator reviewing evidence and intelligence in an operations center",
   },
   {
     href: "/training",
-    title: "LEAF-C Academy",
+    title: ACADEMY_PUBLIC_NAME,
     body: "Structured programmes with case work and a LEAF-C certificate.",
     image: "/services-training.png",
     imageAlt: "Professional training session with instructors and participants",
   },
   {
     href: "/polygraph",
-    title: "Polygraph & Integrity",
+    title: VETTING_PUBLIC_NAME,
     body: "Certified examiners, documented protocol, and confidential reporting.",
     image: "/polygraph-lie-detector.jpeg",
     imageAlt: "Certified polygraph lie detector examination equipment",
@@ -34,7 +33,7 @@ export const DEFAULT_HOME_DIVISIONS = [
 ] as const;
 
 export const DEFAULT_DIVISIONS_INTRO =
-  "Four practices. Engagements are led by the unit that fits the matter.";
+  "Three practices. Engagements are led by the unit that fits the matter.";
 
 type DivisionCard = {
   href?: string;
@@ -71,10 +70,16 @@ function resolveDivisions(cards?: DivisionCard[]) {
     DEFAULT_HOME_DIVISIONS.map((item) => item.href),
   );
   const extras = cards
-    .filter((card) => card.href && !known.has(card.href) && card.title)
+    .filter(
+      (card) =>
+        card.href &&
+        isPublicDivisionHref(card.href) &&
+        !known.has(card.href) &&
+        card.title,
+    )
     .map((card) => ({
       href: card.href as string,
-      title: card.title as string,
+      title: publicDivisionLabel(card.href as string, card.title as string),
       body: card.body?.trim() || "",
       image: card.image,
       imageAlt: card.imageAlt,
@@ -100,7 +105,7 @@ export function HomeDivisions({
         <SectionIntro eyebrow="Practices" heading={heading}>
           {paragraph ? <p>{paragraph}</p> : null}
         </SectionIntro>
-        <div className="section-intro-gap grid gap-[var(--gap-cards)] md:grid-cols-2">
+        <div className="section-intro-gap grid gap-[var(--gap-cards)] md:grid-cols-2 lg:grid-cols-3">
           {divisions.map((division) => (
             <DivisionPracticePanel
               key={division.href}

@@ -36,7 +36,7 @@ export function PageHero({
         sizes="100vw"
       />
       <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
-        <div className="max-w-2xl animate-fade-in-up rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7 lg:max-w-xl">
+        <div className="hero-card max-w-2xl animate-fade-in-up lg:max-w-xl">
           {badge ? (
             <Badge variant="accent" className="mb-5">
               {badge}

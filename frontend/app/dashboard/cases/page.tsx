@@ -36,9 +36,9 @@ import {
 
 const DIVISION_OPTIONS: { value: DivisionType; label: string }[] = [
   { value: "consultancy", label: "Consultancy" },
-  { value: "operations", label: "Operations" },
+  { value: "operations", label: "Investigations and Intelligence" },
   { value: "training", label: "LEAF-C Academy" },
-  { value: "polygraph", label: "Polygraph & Integrity" },
+  { value: "polygraph", label: "Vetting and Polygraph" },
 ];
 
 const PRIORITY_OPTIONS: { value: CasePriority; label: string }[] = [

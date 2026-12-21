@@ -61,7 +61,7 @@ export default function DashboardDivisionsPage() {
       .then((pages) => {
         if (cancelled) return;
         const saved = pages.find((page) => page.slug === slug);
-        setForm(mergeDivisionContent(DIVISION_PAGES[slug], saved?.content));
+        setForm(mergeDivisionContent(DIVISION_PAGES[slug], saved?.content, slug));
         setSavedAt(saved?.updatedAt ?? null);
         setLoadError(null);
       })
@@ -90,7 +90,7 @@ export default function DashboardDivisionsPage() {
     setStatus(null);
     try {
       const saved = await saveDivisionPage(token, slug, form);
-      setForm(mergeDivisionContent(DIVISION_PAGES[slug], saved));
+      setForm(mergeDivisionContent(DIVISION_PAGES[slug], saved, slug));
       setSavedAt(new Date().toISOString());
       setStatus("Saved. The public page will show this copy.");
     } catch (error) {
@@ -110,7 +110,7 @@ export default function DashboardDivisionsPage() {
   return (
     <DashboardShell
       title="Division pages"
-      description="Edit Consultancy, Operations, LEAF-C Academy, and Polygraph page copy."
+      description="Edit Consultancy, Investigations and Intelligence, LEAF-C Academy, and Vetting and Polygraph page copy."
       toolbarPlacement="below"
       toolbar={<SiteContentNav />}
     >
@@ -119,7 +119,7 @@ export default function DashboardDivisionsPage() {
           <div>
             <h1 className="font-heading text-2xl font-bold text-heading">Division pages</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-              Edit the words on Consultancy, Operations, LEAF-C Academy, and Polygraph.
+              Edit the words on Consultancy, Investigations and Intelligence, LEAF-C Academy, and Vetting and Polygraph.
               Photos, the inquiry form, and Academy courses stay where they are.
             </p>
           </div>

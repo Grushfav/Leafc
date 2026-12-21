@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useCmsNavState } from "@/components/cms/usePublishedCms";
-import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION, publicDivisionLabel } from "@/lib/nav";
+import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION, isPublicDivisionHref, publicDivisionLabel } from "@/lib/nav";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 export function SiteHeader() {
@@ -21,7 +21,13 @@ export function SiteHeader() {
 
   const primaryLinks = useMemo(() => {
     if (cmsNav?.primary?.length) {
-      return cmsNav.primary.filter((item) => item.visible);
+      return cmsNav.primary
+        .filter((item) => item.visible)
+        .map((item) =>
+          item.href === "/training"
+            ? { ...item, label: publicDivisionLabel(item.href, item.label) }
+            : item,
+        );
     }
     return PRIMARY_NAV_LINKS.map((item) => ({
       href: item.href,
@@ -31,7 +37,7 @@ export function SiteHeader() {
 
   const divisionLinks = useMemo(() => {
     const items = cmsNav?.divisions?.length
-      ? cmsNav.divisions.filter((item) => item.visible)
+      ? cmsNav.divisions.filter((item) => item.visible && isPublicDivisionHref(item.href))
       : DIVISION_LINKS.map((item) => ({
           href: item.href,
           label: item.label,

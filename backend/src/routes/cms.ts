@@ -25,6 +25,7 @@ import {
   DEFAULT_NAV,
   DEFAULT_NOTICE,
   healAboutAcademyCard,
+  healConsultancyCopy,
   healHomeDivisionCards,
   healNavAcademyLabel,
   healTrainingAcademyCopy,
@@ -224,6 +225,13 @@ export async function ensurePageDraft(slug: string, userId?: number) {
         changed = true;
       }
     }
+    if (slug === "consultancy") {
+      const healed = healConsultancyCopy(draft);
+      if (healed.changed) {
+        draft = healed.content;
+        changed = true;
+      }
+    }
     if (changed) {
       // Upgrade draft only — never push upgrades into publishedContent on a read path.
       const [updated] = await db
@@ -373,7 +381,9 @@ cmsPublicRouter.get("/pages/:slug", async (req, res) => {
           ? healAboutAcademyCard(row.publishedContent).content
           : slug === "training"
             ? healTrainingAcademyCopy(row.publishedContent).content
-            : row.publishedContent;
+            : slug === "consultancy"
+              ? healConsultancyCopy(row.publishedContent).content
+              : row.publishedContent;
     res.json({
       page: {
         slug: row.slug,

@@ -120,7 +120,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: "2026-09-19",
     readMinutes: 7,
     relatedHref: "/polygraph",
-    relatedLabel: "Polygraph & Integrity",
+    relatedLabel: "Vetting and Polygraph",
     sections: [
       {
         heading: "Treat the polygraph as a specialist tool, not a shortcut",
@@ -186,7 +186,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: "2026-09-19",
     readMinutes: 8,
     relatedHref: "/operations",
-    relatedLabel: "Investigations",
+    relatedLabel: "Investigations and Intelligence",
     sections: [
       {
         heading: "The first hour decides what you can prove later",
@@ -318,7 +318,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: "2026-09-19",
     readMinutes: 7,
     relatedHref: "/operations",
-    relatedLabel: "Investigations",
+    relatedLabel: "Investigations and Intelligence",
     sections: [
       {
         heading: "A police certificate is a starting point, not a file",

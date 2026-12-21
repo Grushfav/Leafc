@@ -17,9 +17,9 @@ const CLIENT_LABELS: Record<string, string> = {
 
 const SERVICE_LABELS: Record<string, string> = {
   consultancy: "Consultancy",
-  operations: "Operations / investigations",
+  operations: "Investigations and Intelligence",
   training: "LEAF-C Academy",
-  polygraph: "Polygraph testing",
+  polygraph: "Vetting and Polygraph",
   multiple: "Multiple services",
   unsure: "Unsure",
 };

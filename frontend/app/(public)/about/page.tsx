@@ -43,13 +43,8 @@ const howWeWork = [
 
 const divisionCopy = [
   {
-    href: "/consultancy",
-    title: "Consultancy",
-    body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-  },
-  {
     href: "/operations",
-    title: "Operations",
+    title: "Investigations and Intelligence",
     body: "Investigations, intelligence, digital forensics, and verification.",
   },
   {
@@ -59,7 +54,7 @@ const divisionCopy = [
   },
   {
     href: "/polygraph",
-    title: "Polygraph & Integrity",
+    title: "Vetting and Polygraph",
     body: "Certified examiners, documented protocol, and confidential reporting.",
   },
 ] as const;
@@ -181,7 +176,7 @@ export default function AboutPage() {
           <p className="type-eyebrow text-brand-gold-ink">Practice areas</p>
           <h2 className="type-h2 mt-4 text-brand-navy">Our divisions</h2>
           <p className="type-body measure mt-4 text-muted-foreground">
-            Four specialist units. Engagements are led by the division that fits
+            Three specialist units. Engagements are led by the division that fits
             the issue; more than one can be agreed before work begins.
           </p>
           <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">

@@ -43,14 +43,14 @@ export default function PolygraphPage() {
           sizes="100vw"
         />
         <div className="content-shell relative section-pad">
-          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+          <div className="hero-card max-w-2xl">
             <Badge variant="accent" className="mb-4">
             {content.heroBadge}
           </Badge>
           <h1 className="hero-heading type-h1">
             {content.heroTitle}
           </h1>
-          <p className="type-body mt-6 max-w-2xl text-white/80">
+          <p className="type-body mt-6 max-w-2xl text-brand-gold">
             {content.heroIntro}
           </p>
           <div className="mt-8 inline-flex items-center gap-3 rounded-xl border border-brand-navy/30 bg-brand-navy/10 px-5 py-3">

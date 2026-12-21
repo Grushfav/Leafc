@@ -20,9 +20,9 @@ export function formatSessionWhen(value: string) {
 
 const SERVICE_SHORT_LABELS: Record<string, string> = {
   consultancy: "Consultancy",
-  operations: "Operations",
+  operations: "Investigations and Intelligence",
   training: "LEAF-C Academy",
-  polygraph: "Polygraph",
+  polygraph: "Vetting and Polygraph",
   multiple: "Multiple",
   unsure: "Unsure",
 };

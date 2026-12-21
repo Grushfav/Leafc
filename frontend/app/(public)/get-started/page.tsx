@@ -20,7 +20,7 @@ import { SITE_CONTACT } from "@/lib/nav";
 const steps = [
   {
     title: "Submit inquiry",
-    body: "Tell us about your needs, client type, and preferred service division.",
+    body: "Tell us about your needs, client type, and preferred service.",
   },
   {
     title: "Initial review",
@@ -41,7 +41,7 @@ const services = [
   },
   {
     href: "/operations",
-    title: "Investigations",
+    title: "Investigations and Intelligence",
     body: "Internal and insurance investigations, intelligence, and digital forensics.",
     Icon: IconSearch,
   },
@@ -53,7 +53,7 @@ const services = [
   },
   {
     href: "/polygraph",
-    title: "Polygraph",
+    title: "Vetting and Polygraph",
     body: "Integrity screening, specific-issue examinations, and periodic assessment.",
     Icon: IconPulse,
   },
@@ -72,7 +72,7 @@ export default function GetStartedPage() {
           sizes="100vw"
         />
         <div className="content-shell relative section-pad">
-          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+          <div className="hero-card max-w-2xl">
             <Badge variant="accent" className="mb-4">
             Get Started
           </Badge>
@@ -121,7 +121,7 @@ export default function GetStartedPage() {
                 <p>
                   The first conversation is a confidential scoping discussion.
                   We use it to understand the issue, who needs to be involved,
-                  and which division should lead. You do not need an account.
+                  and which service should lead. You do not need an account.
                 </p>
                 <p>
                   We define the scope of each engagement, assign appropriate
@@ -208,7 +208,7 @@ export default function GetStartedPage() {
           </h2>
           <div className="section-divider-duo mt-3" aria-hidden />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Choose a division on the form, or select “Not sure yet” if you want
+            Choose a service on the form, or select “Not sure yet” if you want
             guidance. We work with private individuals, companies, government
             agencies, and institutions.
           </p>

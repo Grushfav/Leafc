@@ -1,4 +1,8 @@
-import { publicAcademyCopy } from "@/lib/nav";
+import {
+  INVESTIGATIONS_PUBLIC_NAME,
+  VETTING_PUBLIC_NAME,
+  publicAcademyCopy,
+} from "@/lib/nav";
 
 export const DIVISION_SLUGS = [
   "consultancy",
@@ -73,15 +77,15 @@ const emptyPolygraph = {
 
 export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
   consultancy: {
-    heroBadge: "Consultancy Division",
+    heroBadge: "Consultancy",
     heroTitle: "Strategic Advisory & Compliance",
     heroIntro:
       "Expert guidance on governance, regulatory compliance, and organisational integrity for public and private sector institutions.",
     highlights: [],
     introTitle: "Our Advisory Process",
     paragraphs: [
-      "Our Consultancy Division provides organizations with evidence-based frameworks to strengthen governance, compliance, and risk management. We design anti-fraud systems, conduct comprehensive audits, and deliver policy advisory services that align with international best practices. By combining technical expertise with sector-specific insight, we help clients anticipate vulnerabilities, implement robust safeguards, and maintain operational integrity across complex environments.",
-      "Beyond compliance, we position consultancy as a strategic advantage. Our specialists support corporations, financial institutions, and government agencies in building resilient structures that withstand regulatory scrutiny and market pressures. From due diligence assessments to whistleblower system design, every solution is tailored to reinforce transparency, accountability, and long-term trust. The Consultancy Division ensures that clients are not only protected against risk but also empowered to thrive in competitive and regulated landscapes.",
+      "Our consultancy practice provides organizations with evidence-based frameworks to strengthen governance, compliance, and risk management. We design anti-fraud systems, conduct comprehensive audits, and deliver policy advisory services that align with international best practices. By combining technical expertise with sector-specific insight, we help clients anticipate vulnerabilities, implement robust safeguards, and maintain operational integrity across complex environments.",
+      "Beyond compliance, we position consultancy as a strategic advantage. Our specialists support corporations, financial institutions, and government agencies in building resilient structures that withstand regulatory scrutiny and market pressures. From due diligence assessments to whistleblower system design, every solution is tailored to reinforce transparency, accountability, and long-term trust. Consultancy ensures that clients are not only protected against risk but also empowered to thrive in competitive and regulated landscapes.",
     ],
     steps: [
       { title: "Discovery", body: "Initial scoping and stakeholder interviews" },
@@ -107,15 +111,15 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     ...emptyPolygraph,
   },
   operations: {
-    heroBadge: "Operations Division",
-    heroTitle: "Investigations & Field Operations",
+    heroBadge: "Investigations and Intelligence",
+    heroTitle: "Investigations and Intelligence",
     heroIntro:
       "End-to-end investigative services with secure case management, chain-of-custody tracking, and real-time collaboration.",
     highlights: [],
     introTitle: "Operational Capabilities",
     paragraphs: [
-      "Our Operations Division delivers specialized investigative and compliance services designed to protect organizations from internal and external threats. We conduct insurance and corporate investigations, deploy intelligence and surveillance capabilities, and apply advanced digital forensics to uncover critical evidence. Each assignment is executed with precision, leveraging technology-driven methodologies to ensure accuracy, reliability, and confidentiality.",
-      "Beyond investigations, the division provides verification services such as background checks and integrity assessments, enabling clients to make informed decisions with confidence. Our operational teams are trained to respond swiftly in high-risk environments, maintaining strict chain-of-custody protocols and evidentiary standards. Whether supporting corporations, financial institutions, or government agencies, the Operations Division ensures that every engagement strengthens organizational resilience and safeguards reputational trust.",
+      "Investigations and Intelligence delivers specialized investigative and compliance services designed to protect organizations from internal and external threats. We conduct insurance and corporate investigations, deploy intelligence and surveillance capabilities, and apply advanced digital forensics to uncover critical evidence. Each assignment is executed with precision, leveraging technology-driven methodologies to ensure accuracy, reliability, and confidentiality.",
+      "Beyond investigations, the division provides verification services such as background checks and integrity assessments, enabling clients to make informed decisions with confidence. Our teams are trained to respond swiftly in high-risk environments, maintaining strict chain-of-custody protocols and evidentiary standards. Whether supporting corporations, financial institutions, or government agencies, Investigations and Intelligence ensures that every engagement strengthens organizational resilience and safeguards reputational trust.",
     ],
     steps: [
       { title: "Intake", body: "Case registration and priority assignment" },
@@ -168,8 +172,8 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     ...emptyPolygraph,
   },
   polygraph: {
-    heroBadge: "Specialised Unit",
-    heroTitle: "Polygraph & Integrity Testing Unit",
+    heroBadge: "Vetting and Polygraph",
+    heroTitle: "Vetting and Polygraph",
     heroIntro:
       "Certified polygraph examiners delivering scientifically validated integrity assessments under strict confidentiality and chain-of-custody protocols.",
     highlights: [],
@@ -260,13 +264,49 @@ export function isDivisionSlug(value: string): value is DivisionSlug {
 
 export const DIVISION_PAGE_LABELS: Record<DivisionSlug, string> = {
   consultancy: "Consultancy",
-  operations: "Operations",
+  operations: "Investigations and Intelligence",
   training: "LEAF-C Academy",
-  polygraph: "Polygraph",
+  polygraph: "Vetting and Polygraph",
 };
 
 function textOr(value: unknown, fallback: string): string {
   return typeof value === "string" && value.trim() ? value : fallback;
+}
+
+const LEGACY_CONSULTANCY_TITLES = new Set([
+  "investigations & intelligence",
+  "investigations and intelligence",
+  "operations",
+  "operations division",
+  "investigations & field operations",
+  "investigations & operations",
+]);
+
+function rewriteDivisionCopy(text: string, slug?: DivisionSlug): string {
+  if (!text) return text;
+  if (slug === "consultancy") {
+    if (LEGACY_CONSULTANCY_TITLES.has(text.trim().toLowerCase())) {
+      return "Strategic Advisory & Compliance";
+    }
+    return text
+      .replace(/\bOur Consultancy Division\b/g, "Our consultancy practice")
+      .replace(/\bConsultancy Division\b/g, "Consultancy");
+  }
+  if (slug === "operations") {
+    return text
+      .replace(/\bOperations Division\b/g, INVESTIGATIONS_PUBLIC_NAME)
+      .replace(/\bInvestigations & Field Operations\b/g, INVESTIGATIONS_PUBLIC_NAME)
+      .replace(/\bInvestigations & Operations\b/g, INVESTIGATIONS_PUBLIC_NAME)
+      .replace(/^Operations$/g, INVESTIGATIONS_PUBLIC_NAME);
+  }
+  if (slug === "polygraph") {
+    return text
+      .replace(/\bPolygraph & Integrity Testing Unit\b/g, VETTING_PUBLIC_NAME)
+      .replace(/\bPolygraph & Integrity Services\b/g, VETTING_PUBLIC_NAME)
+      .replace(/\bPolygraph & Integrity\b/g, VETTING_PUBLIC_NAME)
+      .replace(/^Polygraph$/g, VETTING_PUBLIC_NAME);
+  }
+  return text;
 }
 
 const RETIRED_TRAINING_HIGHLIGHTS = new Set([
@@ -324,19 +364,22 @@ export function mergeDivisionContent(
   if (!remote || typeof remote !== "object") return fallback;
   const data = remote as Partial<DivisionPageContent>;
   const academy = slug === "training";
-  const copy = (value: string) => (academy ? publicAcademyCopy(value) : value);
+  const copy = (value: string) =>
+    rewriteDivisionCopy(academy ? publicAcademyCopy(value) : value, slug);
   return {
     heroBadge: copy(textOr(data.heroBadge, fallback.heroBadge)),
-    heroTitle: textOr(data.heroTitle, fallback.heroTitle),
+    heroTitle: copy(textOr(data.heroTitle, fallback.heroTitle)),
     heroIntro: academy
-      ? withoutCourseAccreditationClaims(textOr(data.heroIntro, fallback.heroIntro))
-      : textOr(data.heroIntro, fallback.heroIntro),
+      ? withoutCourseAccreditationClaims(copy(textOr(data.heroIntro, fallback.heroIntro)))
+      : copy(textOr(data.heroIntro, fallback.heroIntro)),
     highlights: withoutRetiredTrainingHighlights(
       linesOr(data.highlights, fallback.highlights),
     ),
     introTitle: textOr(data.introTitle, fallback.introTitle),
     paragraphs: linesOr(data.paragraphs, fallback.paragraphs).map((paragraph) =>
-      academy ? withoutCourseAccreditationClaims(copy(paragraph)) : paragraph,
+      academy
+        ? withoutCourseAccreditationClaims(copy(paragraph))
+        : copy(paragraph),
     ),
     steps: entriesOr(data.steps, fallback.steps),
     listTitle: textOr(data.listTitle, fallback.listTitle),

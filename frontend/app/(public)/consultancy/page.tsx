@@ -35,7 +35,7 @@ export default function ConsultancyPage() {
           sizes="100vw"
         />
         <div className="content-shell relative section-pad">
-          <div className="max-w-2xl rounded-2xl bg-charcoal/55 p-5 shadow-lg backdrop-blur-sm sm:p-7">
+          <div className="hero-card max-w-2xl">
             <Badge variant="accent" className="mb-4 animate-fade-in-up">
             {content.heroBadge}
           </Badge>

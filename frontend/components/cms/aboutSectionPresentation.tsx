@@ -15,7 +15,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { resolveCmsAssetUrl } from "@/lib/cms/api";
 import type { ExpertDraft, Section } from "@/lib/cms/types";
-import { publicDivisionLabel, SITE_CONTACT, SITE_EXPANSION } from "@/lib/nav";
+import { isPublicDivisionHref, publicDivisionLabel, SITE_CONTACT, SITE_EXPANSION } from "@/lib/nav";
 
 function mediaSrc(url?: string) {
   return resolveCmsAssetUrl(url);
@@ -205,11 +205,13 @@ export function renderAboutSection(section: Section, experts: ExpertDraft[]) {
               </h2>
               {section.paragraph ? (
                 <p className="type-body measure mt-4 text-muted-foreground">
-                  {section.paragraph}
+                  {section.paragraph.replace(/\bFour specialist units\b/g, "Three specialist units")}
                 </p>
               ) : null}
               <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
-                {section.cards.map((item) => {
+                {section.cards
+                  .filter((item) => isPublicDivisionHref(item.href || ""))
+                  .map((item) => {
                   const href = item.href || "#";
                   return (
                     <li key={item.id}>

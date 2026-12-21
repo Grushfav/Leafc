@@ -30,15 +30,14 @@ export const DEFAULT_NAV: NavContent = {
     { id: "nav-about", label: "About", href: "/about", visible: true },
     { id: "nav-insights", label: "Insights", href: "/insights", visible: true },
     { id: "nav-experts", label: "Experts", href: "/experts", visible: true },
-    { id: "nav-programmes", label: "Programmes", href: "/training", visible: true },
+    { id: "nav-programmes", label: "LEAF-C Academy", href: "/training", visible: true },
   ],
   divisions: [
-    { id: "div-consultancy", label: "Consultancy", href: "/consultancy", visible: true },
-    { id: "div-operations", label: "Operations", href: "/operations", visible: true },
+    { id: "div-operations", label: "Investigations and Intelligence", href: "/operations", visible: true },
     { id: "div-training", label: "LEAF-C Academy", href: "/training", visible: true },
     {
       id: "div-polygraph",
-      label: "Polygraph & Integrity",
+      label: "Vetting and Polygraph",
       href: "/polygraph",
       visible: true,
     },
@@ -74,7 +73,8 @@ export const DEFAULT_FOOTER: FooterContent = {
     { id: "co-about", label: "About us", href: "/about", visible: true },
     { id: "co-insights", label: "Insights", href: "/insights", visible: true },
     { id: "co-experts", label: "Our Experts", href: "/experts", visible: true },
-    { id: "co-programmes", label: "Programmes", href: "/training", visible: true },
+    { id: "co-consultancy", label: "Consultancy", href: "/consultancy", visible: true },
+    { id: "co-programmes", label: "LEAF-C Academy", href: "/training", visible: true },
     { id: "co-start", label: "Start an inquiry", href: "/get-started", visible: true },
     { id: "co-login", label: "Staff sign in", href: "/login", visible: true },
   ],
@@ -298,19 +298,11 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Services",
             heading: "Our Divisions",
             paragraph:
-              "Four practices. Engagements are led by the unit that fits the matter.",
+              "Three practices. Engagements are led by the unit that fits the matter.",
             cards: [
               {
-                id: id("svc-consult"),
-                title: "Consultancy",
-                href: "/consultancy",
-                image: "/services-consulting.png",
-                imageAlt: "Professional consultants in a partnership meeting",
-                body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-              },
-              {
                 id: id("svc-ops"),
-                title: "Operations",
+                title: "Investigations and Intelligence",
                 href: "/operations",
                 image: "/services-investigation.jpeg",
                 imageAlt: "Investigator reviewing evidence",
@@ -326,7 +318,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               },
               {
                 id: id("svc-polygraph"),
-                title: "Polygraph & Integrity",
+                title: "Vetting and Polygraph",
                 href: "/polygraph",
                 image: "/polygraph-lie-detector.jpeg",
                 imageAlt: "Certified polygraph lie detector examination equipment",
@@ -546,17 +538,11 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             label: "Practice areas",
             heading: "Our divisions",
             paragraph:
-              "Four specialist units. Engagements are led by the division that fits the issue; more than one can be agreed before work begins.",
+              "Three specialist units. Engagements are led by the division that fits the issue; more than one can be agreed before work begins.",
             cards: [
               {
-                id: id("about-div-consult"),
-                title: "Consultancy",
-                href: "/consultancy",
-                body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-              },
-              {
                 id: id("about-div-ops"),
-                title: "Operations",
+                title: "Investigations and Intelligence",
                 href: "/operations",
                 body: "Investigations, intelligence, digital forensics, and verification.",
               },
@@ -568,7 +554,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
               },
               {
                 id: id("about-div-poly"),
-                title: "Polygraph & Integrity",
+                title: "Vetting and Polygraph",
                 href: "/polygraph",
                 body: "Certified examiners, documented protocol, and confidential reporting.",
               },
@@ -621,7 +607,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
       };
     case "consultancy":
       return divisionPage("consultancy", {
-        heroBadge: "Consultancy Division",
+        heroBadge: "Consultancy",
         heroTitle: "Strategic Advisory & Compliance",
         heroIntro:
           "Expert guidance on governance, regulatory compliance, and organisational integrity for public and private sector institutions.",
@@ -631,8 +617,8 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
       });
     case "operations":
       return divisionPage("operations", {
-        heroBadge: "Operations Division",
-        heroTitle: "Investigations & Operations",
+        heroBadge: "Investigations and Intelligence",
+        heroTitle: "Investigations and Intelligence",
         heroIntro:
           "Discreet, evidence-led investigative support for complex financial crime and integrity matters.",
         introTitle: "How we work",
@@ -651,8 +637,8 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
       });
     case "polygraph":
       return divisionPage("polygraph", {
-        heroBadge: "Polygraph & Integrity",
-        heroTitle: "Polygraph & Integrity Services",
+        heroBadge: "Vetting and Polygraph",
+        heroTitle: "Vetting and Polygraph",
         heroIntro:
           "Examiner-led polygraph and integrity support grounded in professional standards.",
         introTitle: "Our approach",
@@ -724,15 +710,8 @@ const HOME_DIVISION_DEFAULTS: {
   imageAlt: string;
 }[] = [
   {
-    href: "/consultancy",
-    title: "Consultancy",
-    body: "Advisory, compliance frameworks, risk assessment, and governance support.",
-    image: "/services-consulting.png",
-    imageAlt: "Professional consultants in a partnership meeting",
-  },
-  {
     href: "/operations",
-    title: "Operations",
+    title: "Investigations and Intelligence",
     body: "Investigations, intelligence, digital forensics, and verification.",
     image: "/services-investigation.jpeg",
     imageAlt: "Investigator reviewing evidence",
@@ -746,12 +725,23 @@ const HOME_DIVISION_DEFAULTS: {
   },
   {
     href: "/polygraph",
-    title: "Polygraph & Integrity",
+    title: "Vetting and Polygraph",
     body: "Certified examiners, documented protocol, and confidential reporting.",
     image: "/polygraph-lie-detector.jpeg",
     imageAlt: "Certified polygraph lie detector examination equipment",
   },
 ];
+
+const DIVISION_PUBLIC_NAMES: Record<string, string> = {
+  "/operations": "Investigations and Intelligence",
+  "/training": "LEAF-C Academy",
+  "/polygraph": "Vetting and Polygraph",
+};
+
+function publicDivisionTitle(href: string | undefined, title: string) {
+  if (!href) return title;
+  return DIVISION_PUBLIC_NAMES[href] ?? title;
+}
 
 const ACADEMY_PUBLIC_NAME = "LEAF-C Academy";
 
@@ -760,6 +750,8 @@ const LEGACY_TRAINING_TITLES = new Set([
   "training division",
   "training & capacity building",
   "training and capacity building",
+  "programmes",
+  "leafy academy",
 ]);
 
 function isLegacyAcademyName(value: string) {
@@ -787,7 +779,7 @@ function isHomeDivisionsGrid(section: { type?: string; heading?: string; label?:
   );
 }
 
-/** Keep the four homepage division cards editable, including Polygraph. */
+/** Keep the three homepage division cards editable and current. */
 export function healHomeDivisionCards(content: unknown): {
   content: PageContent;
   changed: boolean;
@@ -807,27 +799,47 @@ export function healHomeDivisionCards(content: unknown): {
   const sections = withoutRetiredPolygraph.map((section) => {
     if (!isHomeDivisionsGrid(section) || section.type !== "cardGrid") return section;
 
-    const cards = section.cards.map((card) => {
-      if (
-        card.href === "/training" &&
-        LEGACY_TRAINING_TITLES.has(card.title.trim().toLowerCase())
-      ) {
-        changed = true;
-        return { ...card, title: "LEAF-C Academy" };
-      }
-      return card;
-    });
+    let sectionChanged = false;
+    const cards = section.cards
+      .filter((card) => {
+        if (card.href === "/consultancy") {
+          sectionChanged = true;
+          return false;
+        }
+        return true;
+      })
+      .map((card) => {
+        const title = publicDivisionTitle(card.href, card.title);
+        if (title !== card.title) {
+          sectionChanged = true;
+          return { ...card, title };
+        }
+        return card;
+      });
 
     for (const fallback of HOME_DIVISION_DEFAULTS) {
       if (cards.some((card) => card.href === fallback.href)) continue;
-      changed = true;
+      sectionChanged = true;
       cards.push({
         id: id(`svc-${fallback.href.slice(1)}`),
         ...fallback,
       });
     }
 
-    return changed ? { ...section, cards } : section;
+    const paragraph =
+      typeof section.paragraph === "string"
+        ? section.paragraph
+            .replace(/\bFour practices\b/g, "Three practices")
+            .replace(
+              /Specialist divisions across advisory, investigations, and training\.?/gi,
+              "Specialist divisions across investigations, training, and vetting.",
+            )
+        : section.paragraph;
+    if (paragraph !== section.paragraph) sectionChanged = true;
+
+    if (!sectionChanged) return section;
+    changed = true;
+    return { ...section, cards, paragraph };
   });
 
   const withAcademy = sections.map((section) => {
@@ -855,14 +867,92 @@ export function healAboutAcademyCard(content: unknown): {
   let changed = false;
   const sections = page.sections.map((section) => {
     if (section.type !== "cardGrid") return section;
-    const cards = section.cards.map((card) => {
-      if (card.href === "/training" && isLegacyAcademyName(card.title)) {
-        changed = true;
-        return { ...card, title: ACADEMY_PUBLIC_NAME };
+    const heading = String(section.heading ?? "").toLowerCase();
+    const label = String(section.label ?? "").toLowerCase();
+    const isDivisions = heading.includes("division") || label.includes("practice");
+    let sectionChanged = false;
+    const cards = section.cards
+      .filter((card) => {
+        if (isDivisions && card.href === "/consultancy") {
+          sectionChanged = true;
+          return false;
+        }
+        return true;
+      })
+      .map((card) => {
+        const title = publicDivisionTitle(card.href, card.title);
+        if (title !== card.title) {
+          sectionChanged = true;
+          return { ...card, title };
+        }
+        return card;
+      });
+    const paragraph =
+      typeof section.paragraph === "string"
+        ? section.paragraph.replace(/\bFour specialist units\b/g, "Three specialist units")
+        : section.paragraph;
+    if (paragraph !== section.paragraph) sectionChanged = true;
+    if (!sectionChanged) return section;
+    changed = true;
+    return { ...section, cards, paragraph };
+  });
+
+  return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
+}
+
+const LEGACY_CONSULTANCY_TITLES = new Set([
+  "investigations & intelligence",
+  "investigations and intelligence",
+  "operations",
+  "operations division",
+  "investigations & field operations",
+  "investigations & operations",
+]);
+
+function rewriteConsultancyCopy(value: string) {
+  if (LEGACY_CONSULTANCY_TITLES.has(value.trim().toLowerCase())) {
+    return "Strategic Advisory & Compliance";
+  }
+  return value
+    .replace(/\bOur Consultancy Division\b/g, "Our consultancy practice")
+    .replace(/\bConsultancy Division\b/g, "Consultancy");
+}
+
+export function healConsultancyCopy(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("consultancy"), changed: true };
+  }
+
+  let changed = false;
+  const sections = page.sections.map((section) => {
+    if (section.type !== "divisionLayout") return section;
+    const nextContent = { ...section.content };
+    let sectionChanged = false;
+    for (const [key, value] of Object.entries(nextContent)) {
+      if (typeof value === "string") {
+        const rewritten = rewriteConsultancyCopy(value);
+        if (rewritten !== value) {
+          nextContent[key] = rewritten;
+          sectionChanged = true;
+        }
       }
-      return card;
-    });
-    return changed ? { ...section, cards } : section;
+      if (Array.isArray(value)) {
+        const rewritten = value.map((entry) =>
+          typeof entry === "string" ? rewriteConsultancyCopy(entry) : entry,
+        );
+        if (rewritten.some((entry, index) => entry !== value[index])) {
+          nextContent[key] = rewritten;
+          sectionChanged = true;
+        }
+      }
+    }
+    if (!sectionChanged) return section;
+    changed = true;
+    return { ...section, content: nextContent };
   });
 
   return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
@@ -926,16 +1016,34 @@ export function healNavAcademyLabel(nav: unknown): {
   }
 
   let changed = false;
-  const divisions = content.divisions.map((item) => {
-    if (item.href === "/training" && isLegacyAcademyName(item.label)) {
-      changed = true;
-      return { ...item, label: ACADEMY_PUBLIC_NAME };
-    }
-    return item;
-  });
+  const primary = Array.isArray(content.primary)
+    ? content.primary.map((item) => {
+        if (item.href === "/training" && isLegacyAcademyName(item.label)) {
+          changed = true;
+          return { ...item, label: ACADEMY_PUBLIC_NAME };
+        }
+        return item;
+      })
+    : content.primary;
+  const divisions = content.divisions
+    .filter((item) => {
+      if (item.href === "/consultancy") {
+        changed = true;
+        return false;
+      }
+      return true;
+    })
+    .map((item) => {
+      const label = publicDivisionTitle(item.href, item.label);
+      if (label !== item.label) {
+        changed = true;
+        return { ...item, label };
+      }
+      return item;
+    });
 
   return changed
-    ? { content: { ...content, divisions }, changed }
+    ? { content: { ...content, primary, divisions }, changed }
     : { content, changed };
 }
 

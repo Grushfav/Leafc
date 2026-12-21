@@ -34,12 +34,16 @@ export const SITE_CONTACT = {
 } as const;
 
 export const ACADEMY_PUBLIC_NAME = "LEAF-C Academy";
+export const INVESTIGATIONS_PUBLIC_NAME = "Investigations and Intelligence";
+export const VETTING_PUBLIC_NAME = "Vetting and Polygraph";
 
 const LEGACY_ACADEMY_NAMES = new Set([
   "training",
   "training division",
   "training & capacity building",
   "training and capacity building",
+  "programmes",
+  "leafy academy",
 ]);
 
 export function isLegacyAcademyName(label: string) {
@@ -47,17 +51,23 @@ export function isLegacyAcademyName(label: string) {
 }
 
 export const DIVISION_LINKS = [
-  { href: "/consultancy", label: "Consultancy" },
-  { href: "/operations", label: "Operations" },
+  { href: "/operations", label: INVESTIGATIONS_PUBLIC_NAME },
   { href: "/training", label: ACADEMY_PUBLIC_NAME },
-  { href: "/polygraph", label: "Polygraph & Integrity" },
+  { href: "/polygraph", label: VETTING_PUBLIC_NAME },
 ] as const;
 
+const DIVISION_PUBLIC_NAMES: Record<string, string> = {
+  "/operations": INVESTIGATIONS_PUBLIC_NAME,
+  "/training": ACADEMY_PUBLIC_NAME,
+  "/polygraph": VETTING_PUBLIC_NAME,
+};
+
+export function isPublicDivisionHref(href: string) {
+  return href in DIVISION_PUBLIC_NAMES;
+}
+
 export function publicDivisionLabel(href: string, label: string) {
-  if (href === "/training" && isLegacyAcademyName(label)) {
-    return ACADEMY_PUBLIC_NAME;
-  }
-  return label;
+  return DIVISION_PUBLIC_NAMES[href] ?? label;
 }
 
 /** Rewrite legacy Training Division names in public academy copy. */
@@ -84,7 +94,7 @@ export const PRIMARY_NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
   { href: "/experts", label: "Experts" },
-  { href: "/training", label: "Programmes" },
+  { href: "/training", label: ACADEMY_PUBLIC_NAME },
 ] as const;
 
 export const SOCIAL_LINKS = [
