@@ -59,7 +59,7 @@ export function InsightsListing() {
                 </p>
                 <div className="mt-8 grid grid-cols-3 gap-3 border-y border-border-subtle py-5">
                   <div>
-                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                    <p className="type-stat text-brand-navy">
                       {articles.length}
                     </p>
                     <p className="type-eyebrow mt-2 text-brand-orange">
@@ -67,7 +67,7 @@ export function InsightsListing() {
                     </p>
                   </div>
                   <div>
-                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                    <p className="type-stat text-brand-navy">
                       {populatedCategories.length}
                     </p>
                     <p className="type-eyebrow mt-2 text-brand-orange">
@@ -75,7 +75,7 @@ export function InsightsListing() {
                     </p>
                   </div>
                   <div>
-                    <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                    <p className="type-stat text-brand-navy">
                       {featured.readMinutes}
                     </p>
                     <p className="type-eyebrow mt-2 text-brand-orange">

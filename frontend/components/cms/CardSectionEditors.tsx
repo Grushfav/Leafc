@@ -13,6 +13,7 @@ import {
 } from "@/lib/cms/gallery-order";
 import {
   captureVideoPoster,
+  cropGalleryImageFile,
   GALLERY_MEDIA_ACCEPT,
   GALLERY_VIDEO_MAX_BYTES,
   GALLERY_VIDEO_MAX_SECONDS,
@@ -283,9 +284,14 @@ function PhotoCardMediaField({
 
     setBusy(true);
     try {
-      await onUpload(file, (url) => {
+      const cropped = await cropGalleryImageFile(file);
+      await onUpload(cropped, (url) => {
         onChange({ ...card, image: url, video: undefined });
       });
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : "Unable to add that image.",
+      );
     } finally {
       setBusy(false);
     }
@@ -295,7 +301,8 @@ function PhotoCardMediaField({
     <div className="space-y-2">
       <p className="text-sm font-medium">Photo or video</p>
       <p className="text-xs text-muted-foreground">
-        Videos must be 3 minutes or shorter. MP4 or WebM, up to 80MB.
+        Photos are cropped to 16:9 for the homepage carousel. Videos must be 3
+        minutes or shorter. MP4 or WebM, up to 80MB.
       </p>
       <input
         ref={inputRef}
@@ -309,7 +316,7 @@ function PhotoCardMediaField({
       />
       {hasMedia ? (
         <div className="flex flex-wrap items-start gap-3">
-          <div className="relative h-28 w-44 overflow-hidden rounded-lg border border-border-subtle bg-charcoal">
+          <div className="relative aspect-video w-44 overflow-hidden rounded-lg border border-border-subtle bg-charcoal">
             {videoSrc ? (
               <video
                 src={videoSrc}

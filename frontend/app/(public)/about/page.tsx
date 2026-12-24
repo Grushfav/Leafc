@@ -26,6 +26,21 @@ export const metadata: Metadata = {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leafc.co";
 
+const aboutIntro =
+  "LEAF-C is a Jamaica-based firm specialising in vetting, investigations and professional training. We help businesses, insurers and public institutions assess integrity risks, investigate suspected fraud and misconduct, and build the skills to respond.";
+
+const aboutVision =
+  "Become a trusted Caribbean financial-crime and integrity firm, with solutions and training that organisations can use across markets.";
+
+const aboutAim =
+  "Build a Jamaica-based firm that helps institutions prevent financial crime, investigate concerns fairly and develop the skills to respond with confidence.";
+
+const aboutObjectives = [
+  "Help organisations identify fraud and integrity risks before they cause harm.",
+  "Establish facts through fair, independent investigations and explain what the evidence does and does not support.",
+  "Build practical skills in fraud prevention, financial crime and procurement integrity through LEAF-C Academy.",
+] as const;
+
 const howWeWork = [
   {
     title: "Confidential intake",
@@ -110,24 +125,78 @@ export default function AboutPage() {
         }
       />
 
-      <section className="bg-brand-navy text-white section-pad">
-        <div className="content-shell">
-          <p className="type-eyebrow text-brand-gold">Mission</p>
-          <h2 className="type-h2 mt-4 max-w-4xl">
+      <section className="bg-brand-navy text-white about-section">
+        <div className="content-shell grid gap-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-12">
+          <div>
+            <p className="type-eyebrow text-brand-gold">Mission</p>
+            <span className="about-rule mt-3" aria-hidden />
+          </div>
+          <p className="max-w-3xl font-heading text-xl font-medium leading-snug text-white/90 sm:text-[1.375rem] sm:leading-snug">
             Our mission is to give governments, enterprises, and justice
             partners clear, defensible findings and capability, through
             disciplined investigation, compliance advice, professional
             training, and integrity testing, so they can decide and act with
             confidence.
-          </h2>
+          </p>
         </div>
       </section>
 
-      <section className="border-b border-border-subtle bg-warm-cream section-pad">
+      <section className="bg-warm-cream about-section">
+        <div className="content-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <p className="type-eyebrow text-brand-gold-ink">About LEAF-C</p>
+            <span className="about-rule mt-3" aria-hidden />
+            <h2 className="type-h2 mt-4 text-brand-navy">
+              Integrity by Design. Ethics by Nature.
+            </h2>
+          </div>
+          <p className="type-body text-muted-foreground lg:pt-8">
+            {aboutIntro}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-border-subtle bg-surface about-section">
+        <div className="content-shell grid gap-8 lg:grid-cols-2 lg:gap-0">
+          <div className="lg:pr-12">
+            <p className="type-eyebrow text-brand-gold-ink">Our Vision</p>
+            <span className="about-rule mt-3" aria-hidden />
+            <p className="mt-4 type-body text-muted-foreground">{aboutVision}</p>
+          </div>
+          <div className="border-t border-border-subtle pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+            <p className="type-eyebrow text-brand-gold-ink">Our Aim</p>
+            <span className="about-rule mt-3" aria-hidden />
+            <p className="mt-4 type-body text-muted-foreground">{aboutAim}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-warm-cream about-section">
         <div className="content-shell">
-          <p className="type-eyebrow text-brand-gold-ink">About</p>
-          <h2 className="type-h2 mt-4 text-brand-navy">Who we are</h2>
-          <div className="measure mt-6 space-y-4 type-body text-muted-foreground">
+          <p className="type-eyebrow text-brand-gold-ink">Objectives</p>
+          <span className="about-rule mt-3" aria-hidden />
+          <h2 className="type-h2 mt-4 text-brand-navy">Our Objectives</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+            {aboutObjectives.map((item, index) => (
+              <li key={item} className="border-t-2 border-brand-gold pt-4">
+                <p className="font-heading text-sm font-semibold text-brand-gold-ink">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="type-body mt-3 text-brand-navy">{item}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-background about-section">
+        <div className="content-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <p className="type-eyebrow text-brand-gold-ink">About</p>
+            <span className="about-rule mt-3" aria-hidden />
+            <h2 className="type-h2 mt-4 text-brand-navy">Who we are</h2>
+          </div>
+          <div className="space-y-4 type-body text-muted-foreground lg:pt-8">
             <p>
               LEAF-C was established in Kingston, Jamaica to put specialist
               investigative and integrity capability within reach of private
@@ -143,18 +212,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-background section-pad">
+      <section className="border-t border-border-subtle bg-background about-section">
         <div className="content-shell">
           <p className="type-eyebrow text-brand-gold-ink">Process</p>
+          <span className="about-rule mt-3" aria-hidden />
           <h2 className="type-h2 mt-4 text-brand-navy">How we work</h2>
-          <p className="type-lead measure mt-6 text-muted-foreground">
+          <p className="type-lead mt-4 text-muted-foreground">
             Every engagement follows the same sequence. Scope and depth vary with
             the matter; the structure does not.
           </p>
-          <ol className="mt-10 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+          <ol className="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
             {howWeWork.map((item, index) => (
-              <li key={item.title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_1fr] sm:gap-8">
-                <p className="type-stat text-[2rem] text-brand-gold-ink sm:text-[2.5rem]">
+              <li key={item.title} className="grid gap-3 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-8">
+                <p className="font-heading text-lg font-semibold text-brand-gold-ink">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <div>
@@ -171,34 +241,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-background section-pad">
+      <section className="border-t border-border-subtle bg-warm-cream about-section">
         <div className="content-shell">
           <p className="type-eyebrow text-brand-gold-ink">Practice areas</p>
+          <span className="about-rule mt-3" aria-hidden />
           <h2 className="type-h2 mt-4 text-brand-navy">Our divisions</h2>
-          <p className="type-body measure mt-4 text-muted-foreground">
+          <p className="type-body mt-4 text-muted-foreground">
             Three specialist units. Engagements are led by the division that fits
             the issue; more than one can be agreed before work begins.
           </p>
-          <ul className="mt-8 max-w-3xl divide-y divide-border-subtle border-y border-border-subtle">
+          <ul className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
             {divisionCopy.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group flex items-baseline justify-between gap-6 py-5 transition-colors"
-                >
-                  <span className="min-w-0">
-                    <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
-                      {item.title}
-                    </span>
-                    <span className="type-body mt-1 block text-muted-foreground">
-                      {item.body}
-                    </span>
+              <li key={item.href} className="border-t-2 border-brand-gold pt-4">
+                <Link href={item.href} className="group block transition-colors">
+                  <span className="type-h3-card block text-brand-navy group-hover:text-brand-gold-ink">
+                    {item.title}
                   </span>
-                  <span
-                    aria-hidden
-                    className="shrink-0 text-brand-gold-ink transition-transform group-hover:translate-x-1"
-                  >
-                    →
+                  <span className="type-body mt-2 block text-muted-foreground">
+                    {item.body}
+                  </span>
+                  <span className="mt-4 inline-block text-sm font-medium text-brand-gold-ink">
+                    View division
                   </span>
                 </Link>
               </li>
@@ -207,16 +270,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="content-shell section-pad">
+      <div className="content-shell about-section">
         {experts.length > 0 ? (
           <>
             <p className="type-eyebrow text-brand-gold-ink">People</p>
+            <span className="about-rule mt-3" aria-hidden />
             <h2 className="type-h2 mt-4 text-brand-navy">Leadership</h2>
-            <div className="section-intro-gap grid gap-[var(--gap-cards)] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {experts.map((expert) => (
                 <article
                   key={expert.slug}
-                  className="flex h-full flex-col items-center px-2 py-4 text-center"
+                  className="flex h-full flex-col items-center px-2 py-2 text-center"
                 >
                   <ExpertPhotoPlaceholder
                     name={expert.name}
@@ -239,7 +303,7 @@ export default function AboutPage() {
                 </article>
               ))}
             </div>
-            <div className="mt-8">
+            <div className="mt-6">
               <Button href="/experts" variant="outline" size="sm">
                 View experts
               </Button>
@@ -247,8 +311,9 @@ export default function AboutPage() {
           </>
         ) : null}
 
-        <section className="mt-16 border-t border-border-subtle pt-12">
+        <section className="mt-10 border-t border-border-subtle pt-8">
           <p className="type-eyebrow text-brand-gold-ink">Contact</p>
+          <span className="about-rule mt-3" aria-hidden />
           <h2 className="type-h2 mt-4 text-brand-navy">
             Public office
           </h2>

@@ -499,6 +499,54 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
             ],
           },
           {
+            id: id("about-intro"),
+            type: "richText",
+            label: "About LEAF-C",
+            heading: "Integrity by Design. Ethics by Nature.",
+            paragraphs: [
+              "LEAF-C is a Jamaica-based firm specialising in vetting, investigations and professional training. We help businesses, insurers and public institutions assess integrity risks, investigate suspected fraud and misconduct, and build the skills to respond.",
+            ],
+          },
+          {
+            id: id("about-vision"),
+            type: "richText",
+            heading: "Our Vision",
+            paragraphs: [
+              "Become a trusted Caribbean financial-crime and integrity firm, with solutions and training that organisations can use across markets.",
+            ],
+          },
+          {
+            id: id("about-aim"),
+            type: "richText",
+            heading: "Our Aim",
+            paragraphs: [
+              "Build a Jamaica-based firm that helps institutions prevent financial crime, investigate concerns fairly and develop the skills to respond with confidence.",
+            ],
+          },
+          {
+            id: id("about-objectives"),
+            type: "cardGrid",
+            label: "Objectives",
+            heading: "Our Objectives",
+            cards: [
+              {
+                id: id("about-objective-risks"),
+                title:
+                  "Help organisations identify fraud and integrity risks before they cause harm.",
+              },
+              {
+                id: id("about-objective-facts"),
+                title:
+                  "Establish facts through fair, independent investigations and explain what the evidence does and does not support.",
+              },
+              {
+                id: id("about-objective-skills"),
+                title:
+                  "Build practical skills in fraud prevention, financial crime and procurement integrity through LEAF-C Academy.",
+              },
+            ],
+          },
+          {
             id: id("about-body"),
             type: "richText",
             heading: "Who we are",
@@ -624,6 +672,7 @@ export function seedPageContent(slug: CmsPageSlug): PageContent {
         introTitle: "How we work",
         inquiryTitle: "Request an investigation",
         inquiryDescription: "Submit a confidential inquiry for operational support.",
+        ...OPERATIONS_HELP_DEFAULTS,
       });
     case "training":
       return divisionPage("training", {
@@ -1006,6 +1055,100 @@ export function healTrainingAcademyCopy(content: unknown): {
   return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
 }
 
+const LEGACY_OPERATIONS_CAPABILITY_TITLES = new Set([
+  "Field investigations & surveillance",
+  "Digital forensics & evidence recovery",
+  "Intelligence analysis & reporting",
+  "Witness interview coordination",
+  "Cross-jurisdictional liaison",
+  "Covert operations support",
+]);
+
+const OPERATIONS_HELP_DEFAULTS: Record<string, unknown> = {
+  listTitle: "How can we help?",
+  items: [
+    {
+      title: "Insurance investigations",
+      body:
+        "Review disputed or suspicious claims and document facts relevant to the insurer’s review.",
+    },
+    {
+      title: "Corporate and financial investigations",
+      body:
+        "Assess allegations of fraud, misconduct, or financial irregularity within an agreed scope.",
+    },
+    {
+      title: "Procurement and fraud risk",
+      body:
+        "Examine concerns involving supplier selection, conflicts of interest, or payments; identify control gaps where the scope includes recommendations.",
+    },
+    {
+      title: "Intelligence and digital evidence support",
+      body:
+        "Assess information relevant to an inquiry and agree what specialist support is appropriate before work begins.",
+    },
+  ],
+  witnessTitle: "What you receive?",
+  witnessParagraphs: [
+    "Depending on scope, you receive a written report or briefing that sets out the evidence reviewed, the findings, the limits of the work, and any agreed recommendations. We do not promise a particular finding or outcome.",
+  ],
+};
+
+function operationsContentNeedsHelp(content: Record<string, unknown>): boolean {
+  const listTitle = typeof content.listTitle === "string" ? content.listTitle : "";
+  const staleListTitle =
+    !listTitle.trim() || listTitle === "Operational Capabilities";
+  const witnessTitle =
+    typeof content.witnessTitle === "string" ? content.witnessTitle : "";
+  const witnessParagraphs = Array.isArray(content.witnessParagraphs)
+    ? content.witnessParagraphs
+    : [];
+  const missingDeliverables =
+    !witnessTitle.trim() || witnessParagraphs.length === 0;
+  const items = Array.isArray(content.items) ? content.items : [];
+  const legacyItems =
+    items.some(
+      (entry) =>
+        entry &&
+        typeof entry === "object" &&
+        typeof (entry as { title?: string }).title === "string" &&
+        LEGACY_OPERATIONS_CAPABILITY_TITLES.has((entry as { title: string }).title),
+    ) ||
+    (items.length > 0 &&
+      items.every(
+        (entry) =>
+          entry &&
+          typeof entry === "object" &&
+          typeof (entry as { body?: string }).body === "string" &&
+          !(entry as { body: string }).body.trim(),
+      ));
+  return staleListTitle || missingDeliverables || legacyItems;
+}
+
+export function healOperationsHelpSections(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("operations"), changed: true };
+  }
+
+  let changed = false;
+  const sections = page.sections.map((section) => {
+    if (section.type !== "divisionLayout") return section;
+    const sectionContent = section.content as Record<string, unknown>;
+    if (!operationsContentNeedsHelp(sectionContent)) return section;
+    changed = true;
+    return {
+      ...section,
+      content: { ...sectionContent, ...OPERATIONS_HELP_DEFAULTS },
+    };
+  });
+
+  return changed ? { content: { ...page, sections }, changed } : { content: page, changed };
+}
+
 export function healNavAcademyLabel(nav: unknown): {
   content: NavContent;
   changed: boolean;
@@ -1136,12 +1279,120 @@ function aboutHasProcessAndDivisions(sections: unknown[]): boolean {
   return hasHowWeWork && hasDivisions;
 }
 
-/** True when a stored About draft is missing How we work / Our divisions grids. */
+function aboutSectionHeading(section: unknown): string {
+  if (!section || typeof section !== "object") return "";
+  return String((section as { heading?: string }).heading ?? "")
+    .trim()
+    .toLowerCase();
+}
+
+function aboutSectionLabel(section: unknown): string {
+  if (!section || typeof section !== "object") return "";
+  return String((section as { label?: string }).label ?? "")
+    .trim()
+    .toLowerCase();
+}
+
+function aboutSectionType(section: unknown): string {
+  if (!section || typeof section !== "object") return "";
+  return String((section as { type?: string }).type ?? "");
+}
+
+function isAboutIntroSection(section: unknown): boolean {
+  if (aboutSectionType(section) !== "richText") return false;
+  const heading = aboutSectionHeading(section);
+  const label = aboutSectionLabel(section);
+  return heading.includes("integrity by design") || label === "about leaf-c";
+}
+
+function isAboutVisionSection(section: unknown): boolean {
+  return (
+    aboutSectionType(section) === "richText" &&
+    aboutSectionHeading(section).includes("vision")
+  );
+}
+
+function isAboutAimSection(section: unknown): boolean {
+  if (aboutSectionType(section) !== "richText") return false;
+  const heading = aboutSectionHeading(section);
+  return heading === "our aim" || heading === "aim" || heading.includes("our aim");
+}
+
+function isAboutObjectivesSection(section: unknown): boolean {
+  return (
+    aboutSectionType(section) === "cardGrid" &&
+    aboutSectionHeading(section).includes("objective")
+  );
+}
+
+function aboutHasIdentitySections(sections: unknown[]): boolean {
+  return (
+    sections.some(isAboutIntroSection) &&
+    sections.some(isAboutVisionSection) &&
+    sections.some(isAboutAimSection) &&
+    sections.some(isAboutObjectivesSection)
+  );
+}
+
+function aboutIdentitySeedSections(): PageContent["sections"] {
+  return seedPageContent("about").sections.filter(
+    (section) =>
+      isAboutIntroSection(section) ||
+      isAboutVisionSection(section) ||
+      isAboutAimSection(section) ||
+      isAboutObjectivesSection(section),
+  );
+}
+
+/** Insert About LEAF-C, Vision, Aim, and Objectives when a stored page is missing them. */
+export function ensureAboutIdentitySections(content: unknown): {
+  content: PageContent;
+  changed: boolean;
+} {
+  const page = content as PageContent;
+  if (!page || !Array.isArray(page.sections)) {
+    return { content: seedPageContent("about"), changed: true };
+  }
+  if (aboutHasIdentitySections(page.sections)) {
+    return { content: page, changed: false };
+  }
+
+  const seedIdentity = aboutIdentitySeedSections();
+  const nextSections = [...page.sections];
+  const missionIndex = nextSections.findIndex(
+    (section) => aboutSectionHeading(section) === "mission",
+  );
+  const heroIndex = nextSections.findIndex((section) => section.type === "hero");
+  let insertAt =
+    missionIndex >= 0 ? missionIndex + 1 : heroIndex >= 0 ? heroIndex + 1 : 0;
+
+  for (const seedSection of seedIdentity) {
+    const alreadyPresent = nextSections.some((section) => {
+      if (isAboutIntroSection(seedSection)) return isAboutIntroSection(section);
+      if (isAboutVisionSection(seedSection)) return isAboutVisionSection(section);
+      if (isAboutAimSection(seedSection)) return isAboutAimSection(section);
+      if (isAboutObjectivesSection(seedSection)) {
+        return isAboutObjectivesSection(section);
+      }
+      return false;
+    });
+    if (alreadyPresent) continue;
+    nextSections.splice(insertAt, 0, seedSection);
+    insertAt += 1;
+  }
+
+  return {
+    content: { ...page, sections: nextSections },
+    changed: true,
+  };
+}
+
+/** True when a stored About draft is missing process, divisions, or identity copy. */
 export function isIncompleteAboutContent(content: unknown): boolean {
   if (!content || typeof content !== "object") return true;
   const sections = (content as { sections?: unknown }).sections;
   if (!Array.isArray(sections) || sections.length < 5) return true;
-  return !aboutHasProcessAndDivisions(sections);
+  return !aboutHasProcessAndDivisions(sections) || !aboutHasIdentitySections(sections);
 }
 
 /**
@@ -1210,6 +1461,7 @@ export function upgradeAboutContent(current: unknown): PageContent {
       const seedHeading = String(section.heading ?? "").toLowerCase();
       if (heading.includes("how we work")) return seedHeading.includes("how we work");
       if (heading.includes("division")) return seedHeading.includes("division");
+      if (heading.includes("objective")) return seedHeading.includes("objective");
       return false;
     });
     if (targetIndex >= 0) {

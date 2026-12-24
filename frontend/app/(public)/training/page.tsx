@@ -12,6 +12,10 @@ import {
 import { CollapsibleInquiry } from "@/components/forms/CollapsibleInquiry";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import { AcademyCourseGrid } from "@/components/academy/AcademyCourseGrid";
+import {
+  HERO_IMAGE_WASH_CLASS,
+  HeroImageWash,
+} from "@/components/layout/HeroImageWash";
 
 export default function TrainingPage() {
   const { content, status } = useDivisionPageState("training");
@@ -25,9 +29,10 @@ export default function TrainingPage() {
           alt=""
           fill
           priority
-          className="object-cover object-center"
+          className={HERO_IMAGE_WASH_CLASS}
           sizes="100vw"
         />
+        <HeroImageWash />
         <div className="content-shell relative section-pad">
           <div className="hero-card max-w-2xl">
             <Badge variant="accent" className="mb-4">{content.heroBadge}</Badge>

@@ -1,31 +1,90 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { CmsHold } from "@/components/cms/CmsHold";
 import { useDivisionPageState } from "@/components/divisions/useDivisionPage";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import {
-  Card,
-  CardBody,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
+import { CollapsibleInquiry } from "@/components/forms/CollapsibleInquiry";
 import { ServiceInquiryForm } from "@/components/forms/ServiceInquiryForm";
 import {
-  IconAlert,
-  IconClipboard,
-  IconFile,
-  IconPulse,
-  IconScale,
-  IconSearch,
-  IconUser,
-} from "@/components/icons/MonoIcons";
+  HERO_IMAGE_WASH_CLASS,
+  HeroImageWash,
+} from "@/components/layout/HeroImageWash";
 
-const sessionIcons = [IconUser, IconScale, IconPulse, IconSearch];
-const suitableIcons = [IconUser, IconSearch, IconClipboard];
+const ASSOCIATION_HREF: Record<string, string> = {
+  UKPA: "https://polygraphassociation.co.uk/",
+  "UK Polygraph Association": "https://polygraphassociation.co.uk/",
+  APA: "https://www.polygraph.org/",
+  "American Polygraph Association": "https://www.polygraph.org/",
+  CPA: "https://canadapolygraph.ca/",
+  "Canadian Polygraph Association": "https://canadapolygraph.ca/",
+};
+
+const ASSOCIATION_PATTERN =
+  /UK Polygraph Association|American Polygraph Association|Canadian Polygraph Association|\bUKPA\b|\bAPA\b|\bCPA\b/g;
+
+function AssociationCopy({
+  text,
+  className,
+  onDark = false,
+}: {
+  text: string;
+  className?: string;
+  onDark?: boolean;
+}) {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  const pattern = new RegExp(ASSOCIATION_PATTERN.source, "g");
+  const linkClassName = onDark
+    ? "font-medium text-brand-gold underline decoration-brand-gold/80 underline-offset-4 hover:text-white"
+    : "font-medium text-brand-navy underline decoration-brand-gold/70 underline-offset-2 hover:text-brand-gold-ink";
+  while ((match = pattern.exec(text))) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[0];
+    const href = ASSOCIATION_HREF[label];
+    nodes.push(
+      href ? (
+        <a
+          key={`${label}-${match.index}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClassName}
+        >
+          {label}
+        </a>
+      ) : (
+        label
+      ),
+    );
+    lastIndex = match.index + label.length;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return <span className={className}>{nodes}</span>;
+}
+
+function SectionLabel({
+  children,
+  gold = false,
+}: {
+  children: string;
+  gold?: boolean;
+}) {
+  return (
+    <div>
+      <p className={gold ? "type-eyebrow text-brand-gold" : "type-eyebrow text-brand-gold-ink"}>
+        {children}
+      </p>
+      <span className="about-rule mt-3" aria-hidden />
+    </div>
+  );
+}
 
 export default function PolygraphPage() {
   const { content, status } = useDivisionPageState("polygraph");
@@ -39,310 +98,218 @@ export default function PolygraphPage() {
           alt=""
           fill
           priority
-          className="object-cover object-center"
+          className={HERO_IMAGE_WASH_CLASS}
           sizes="100vw"
         />
-        <div className="content-shell relative section-pad">
+        <HeroImageWash />
+        <div className="content-shell relative pt-[5.1rem] pb-[4.25rem] sm:pt-[6.8rem] sm:pb-[5.1rem]">
           <div className="hero-card max-w-2xl">
-            <Badge variant="accent" className="mb-4">
-            {content.heroBadge}
-          </Badge>
-          <h1 className="hero-heading type-h1">
-            {content.heroTitle}
-          </h1>
-          <p className="type-body mt-6 max-w-2xl text-brand-gold">
-            {content.heroIntro}
-          </p>
-          <div className="mt-8 inline-flex items-center gap-3 rounded-xl border border-brand-navy/30 bg-brand-navy/10 px-5 py-3">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-brand-navy text-white"
-              aria-hidden
-            >
-              <IconScale className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-sm font-semibold">{content.certifiedTitle}</p>
-              <p className="text-xs text-white/60">
-                {content.certifiedBody}
-              </p>
-            </div>
-          </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border-subtle bg-warm-cream py-12">
-        <div className="content-shell">
-          <h2 className="type-h2 text-heading">
-            {content.introTitle}
-          </h2>
-          <div className="mt-5 grid max-w-5xl gap-5 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
-            {content.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4 sm:max-w-xl">
-            {content.stats.map((stat) => (
-              <div key={stat.title}>
-                <p className="font-heading text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
-                  {stat.title}
-                </p>
-                <p className="mt-1 font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-orange">
-                  {stat.body}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            {content.steps.map((step, index) => (
-              <div
-                key={step.title}
-                className="relative min-w-0 rounded-xl border border-border-subtle bg-surface p-2.5 sm:p-4"
-              >
-                <span className="font-heading text-lg font-bold text-brand-orange/30 sm:text-2xl">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-1 font-heading text-xs font-semibold text-heading sm:text-sm">
-                  {step.title}
-                </h3>
-                <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground sm:text-xs">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="content-shell py-12">
-        <div className="flex items-center gap-3">
-          <div className="section-divider-duo shrink-0" aria-hidden />
-          <h2 className="type-h2 text-brand-navy">
-            {content.listTitle}
-          </h2>
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {content.items.map((type, index) => {
-            const Icon = sessionIcons[index % sessionIcons.length];
-            return (
-            <Card key={type.title}>
-              <CardBody className="flex items-start gap-3 px-4 py-3">
-                <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-navy/20 bg-brand-navy/10 text-brand-navy"
-                  aria-hidden
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                </span>
-                <div>
-                  <h3 className="type-h3-card text-heading">
-                    {type.title}
-                  </h3>
-                  <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
-                    {type.body}
-                  </p>
-                </div>
-              </CardBody>
-            </Card>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <div className="relative min-h-[220px] overflow-hidden rounded-2xl bg-charcoal sm:min-h-[320px]">
-              <Image
-                src="/polygraph-lie-detector.jpeg"
-                alt="Certified polygraph lie detector examination equipment"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 58vw"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal via-charcoal/80 to-transparent px-5 pb-5 pt-16">
-                <div className="flex flex-wrap gap-2">
-                  {content.photoTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-3 text-[11px] text-white/65">
-                  {content.photoCaption}
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <h2 className="type-h2 text-brand-navy">
-              {content.witnessTitle}
-            </h2>
-            <div className="section-divider-duo mt-3" aria-hidden />
-            {content.witnessParagraphs.map((paragraph, index) => (
-              <p
-                key={paragraph}
-                className={index === 0 ? "mt-4 text-sm leading-relaxed text-muted-foreground" : "mt-3 text-sm leading-relaxed text-muted-foreground"}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12">
-          <h2 className="type-h2 text-brand-navy">
-            {content.suitableTitle}
-          </h2>
-          <div className="section-divider-duo mt-3" aria-hidden />
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            {content.suitable.map((item, index) => {
-              const Icon = suitableIcons[index % suitableIcons.length];
-              return (
-              <Card key={item.title}>
-                <CardBody className="px-4 py-3">
-                  <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-navy/20 bg-brand-navy/10 text-brand-navy"
-                    aria-hidden
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </span>
-                  <h3 className="type-h3-card mt-3 text-heading">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                    {item.body}
-                  </p>
-                </CardBody>
-              </Card>
-              );
-            })}
-          </div>
-        </div>
-
-        <Card className="mt-8">
-          <CardBody className="px-4 py-4 sm:px-5">
-            <div className="flex items-start gap-3">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-navy/20 bg-brand-navy/10 text-brand-navy"
-                aria-hidden
-              >
-                <IconAlert className="h-3.5 w-3.5" />
+            <p className="type-eyebrow text-brand-gold">{content.heroBadge}</p>
+            <span className="about-rule mt-3" aria-hidden />
+            <h1 className="hero-heading type-h1 mt-4">{content.heroTitle}</h1>
+            <p className="type-body mt-6 max-w-2xl text-white/90">
+              {content.heroIntro}
+            </p>
+            <p className="mt-6 text-sm text-white/75">
+              <span className="font-heading font-semibold text-brand-gold">
+                {content.certifiedTitle}
               </span>
-              <div>
-                <h3 className="type-h3-card text-heading">
-                  {content.cautionTitle}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  {content.cautionIntro}
-                </p>
-                <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-                  {content.cautionItems.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span
-                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-orange"
-                        aria-hidden
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <span aria-hidden> · </span>
+              {content.certifiedBody}
+            </p>
+            <div className="mt-8">
+              <Button href="#request-examination" variant="accent" size="md">
+                {content.inquiryTitle}
+              </Button>
             </div>
-          </CardBody>
-        </Card>
+          </div>
+        </div>
+      </section>
 
-        <Card variant="callout" className="mt-8">
-          <CardBody>
-            <h3 className="type-h3 text-heading">
-              {content.protocolTitle}
-            </h3>
-            <div className="section-divider-duo mt-2" aria-hidden />
-            <ul className="mt-4 space-y-3">
-              {content.protocols.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-sm text-muted-foreground"
-                >
-                  <span
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-orange text-[10px] font-bold text-white"
-                    aria-hidden
-                  >
-                    ✓
-                  </span>
+      <section className="bg-warm-cream about-section">
+        <div className="content-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <SectionLabel>The practice</SectionLabel>
+            <h2 className="type-h2 mt-4 text-brand-navy">{content.introTitle}</h2>
+          </div>
+          <div className="space-y-4 type-body text-muted-foreground lg:pt-8">
+            {content.paragraphs.map((paragraph) => (
+              <p key={paragraph}>
+                <AssociationCopy text={paragraph} />
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-background about-section">
+        <div className="content-shell">
+          <SectionLabel>Process</SectionLabel>
+          <h2 className="type-h2 mt-4 text-brand-navy">How an examination proceeds</h2>
+          <ol className="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
+            {content.steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="grid gap-3 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-8"
+              >
+                <p className="font-heading text-lg font-semibold text-brand-gold-ink">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <div>
+                  <h3 className="type-h3-card text-brand-navy">{step.title}</h3>
+                  <p className="type-body mt-2 text-muted-foreground">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle bg-warm-cream about-section">
+        <div className="content-shell">
+          <SectionLabel>Services</SectionLabel>
+          <h2 className="type-h2 mt-4 text-brand-navy">{content.listTitle}</h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 md:gap-8">
+            {content.items.map((item) => (
+              <li key={item.title} className="border-t-2 border-brand-gold pt-4">
+                <h3 className="type-h3-card text-brand-navy">{item.title}</h3>
+                <p className="type-body mt-2 text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-background about-section">
+        <div className="content-shell grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative aspect-[16/10] overflow-hidden bg-charcoal">
+            <Image
+              src="/polygraph-lie-detector.jpeg"
+              alt="Certified polygraph lie detector examination equipment"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          <div>
+            <SectionLabel>Reporting</SectionLabel>
+            <h2 className="type-h2 mt-4 text-brand-navy">{content.witnessTitle}</h2>
+            <div className="mt-4 space-y-4 type-body text-muted-foreground">
+              {content.witnessParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">
+              {content.photoCaption}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle bg-warm-cream about-section">
+        <div className="content-shell">
+          <SectionLabel>Use</SectionLabel>
+          <h2 className="type-h2 mt-4 text-brand-navy">{content.suitableTitle}</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
+            {content.suitable.map((item, index) => (
+              <li key={item.title} className="border-t-2 border-brand-gold pt-4">
+                <p className="font-heading text-sm font-semibold text-brand-gold-ink">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="type-h3-card mt-3 text-brand-navy">{item.title}</h3>
+                <p className="type-body mt-2 text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle bg-background about-section">
+        <div className="content-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <SectionLabel>Limits</SectionLabel>
+            <h2 className="type-h2 mt-4 text-brand-navy">{content.cautionTitle}</h2>
+          </div>
+          <div className="lg:pt-8">
+            <p className="type-body text-muted-foreground">{content.cautionIntro}</p>
+            <ul className="mt-6 space-y-3 type-body text-muted-foreground">
+              {content.cautionItems.map((item) => (
+                <li key={item} className="border-l-2 border-brand-gold pl-4">
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Examiner credentials: {content.credentials}.
-            </p>
-          </CardBody>
-        </Card>
+          </div>
+        </div>
+      </section>
 
-        <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-border-subtle bg-surface px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-navy/20 bg-brand-navy/10 text-brand-navy"
-              aria-hidden
-            >
-              <IconFile className="h-3.5 w-3.5" />
-            </span>
-            <div>
-              <p className="font-heading text-sm font-semibold text-heading">
-                {content.guideTitle}
-              </p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {content.guideBody}
-              </p>
-            </div>
+      <section className="bg-brand-navy text-white about-section">
+        <div className="content-shell grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div>
+            <SectionLabel gold>{content.protocolTitle}</SectionLabel>
+            <p className="mt-6 text-sm text-white/70">
+              Examiner credentials:{" "}
+              <AssociationCopy text={content.credentials} onDark />
+              .
+            </p>
+          </div>
+          <ol className="divide-y divide-white/15 border-y border-white/15">
+            {content.protocols.map((item, index) => (
+              <li
+                key={item}
+                className="grid gap-3 py-5 sm:grid-cols-[4.5rem_1fr] sm:gap-8"
+              >
+                <p className="font-heading text-lg font-semibold text-brand-gold">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="type-body text-white/85">{item}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle bg-background about-section">
+        <div className="content-shell flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <SectionLabel>Guidance</SectionLabel>
+            <h2 className="type-h2 mt-4 text-brand-navy">{content.guideTitle}</h2>
+            <p className="type-body mt-3 text-muted-foreground">{content.guideBody}</p>
           </div>
           <Button
             href="/insights/when-an-organization-should-consider-a-polygraph-examination"
             variant="outline"
-            size="sm"
+            size="md"
             className="shrink-0"
           >
             {content.guideLabel}
           </Button>
         </div>
+      </section>
 
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-12">
-          <Card variant="featured" className="lg:col-span-8">
-            <CardHeader>
-              <CardTitle>{content.inquiryTitle}</CardTitle>
-              <CardDescription>
-                {content.inquiryDescription}
-              </CardDescription>
-            </CardHeader>
-            <CardBody>
-              <ServiceInquiryForm initialServiceInterest="polygraph" />
-            </CardBody>
-          </Card>
-
-          <div className="space-y-6 lg:col-span-4">
-            <Card variant="dark">
-              <CardBody>
-                <p className="font-heading text-xs font-semibold uppercase tracking-wider text-brand-orange">
-                  {content.asideTitle}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
-                  {content.asideBody}
-                </p>
-              </CardBody>
-            </Card>
-
-            <Link
+      <section id="request-examination" className="border-t border-border-subtle bg-warm-cream about-section">
+        <div className="content-shell grid items-start gap-10 lg:grid-cols-12">
+          <CollapsibleInquiry
+            title={content.inquiryTitle}
+            description={content.inquiryDescription}
+            className="lg:col-span-8"
+          >
+            <ServiceInquiryForm initialServiceInterest="polygraph" />
+          </CollapsibleInquiry>
+          <div className="lg:col-span-4 lg:pt-2">
+            <SectionLabel>{content.asideTitle}</SectionLabel>
+            <p className="type-body mt-4 text-muted-foreground">{content.asideBody}</p>
+            <Button
               href="/get-started"
-              className="block text-center text-sm font-medium text-brand-orange hover:underline"
+              variant="outline"
+              size="sm"
+              className="mt-6"
             >
               {content.linkLabel}
-            </Link>
+            </Button>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

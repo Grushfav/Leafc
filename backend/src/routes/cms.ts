@@ -24,10 +24,12 @@ import {
   DEFAULT_FOOTER,
   DEFAULT_NAV,
   DEFAULT_NOTICE,
+  ensureAboutIdentitySections,
   healAboutAcademyCard,
   healConsultancyCopy,
   healHomeDivisionCards,
   healNavAcademyLabel,
+  healOperationsHelpSections,
   healTrainingAcademyCopy,
   isCmsPageSlug,
   isIncompleteAboutContent,
@@ -217,6 +219,11 @@ export async function ensurePageDraft(slug: string, userId?: number) {
         draft = healed.content;
         changed = true;
       }
+      const withIdentity = ensureAboutIdentitySections(draft);
+      if (withIdentity.changed) {
+        draft = withIdentity.content;
+        changed = true;
+      }
     }
     if (slug === "training") {
       const healed = healTrainingAcademyCopy(draft);
@@ -227,6 +234,13 @@ export async function ensurePageDraft(slug: string, userId?: number) {
     }
     if (slug === "consultancy") {
       const healed = healConsultancyCopy(draft);
+      if (healed.changed) {
+        draft = healed.content;
+        changed = true;
+      }
+    }
+    if (slug === "operations") {
+      const healed = healOperationsHelpSections(draft);
       if (healed.changed) {
         draft = healed.content;
         changed = true;
@@ -378,12 +392,16 @@ cmsPublicRouter.get("/pages/:slug", async (req, res) => {
       slug === "home"
         ? healHomeDivisionCards(row.publishedContent).content
         : slug === "about"
-          ? healAboutAcademyCard(row.publishedContent).content
+          ? ensureAboutIdentitySections(
+              healAboutAcademyCard(row.publishedContent).content,
+            ).content
           : slug === "training"
             ? healTrainingAcademyCopy(row.publishedContent).content
             : slug === "consultancy"
               ? healConsultancyCopy(row.publishedContent).content
-              : row.publishedContent;
+              : slug === "operations"
+                ? healOperationsHelpSections(row.publishedContent).content
+                : row.publishedContent;
     res.json({
       page: {
         slug: row.slug,

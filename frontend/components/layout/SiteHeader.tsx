@@ -3,18 +3,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { useCmsNavState } from "@/components/cms/usePublishedCms";
 import { DIVISION_LINKS, INQUIRY_HREF, INQUIRY_LABEL, PRIMARY_NAV_LINKS, SITE_EXPANSION, isPublicDivisionHref, publicDivisionLabel } from "@/lib/nav";
 import { useAuth } from "@/components/auth/AuthProvider";
 
+function isActivePath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function navItemClass(active: boolean) {
+  return cn(
+    "type-nav relative rounded-md px-3 py-2 transition-colors duration-200",
+    "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-gold after:transition-transform after:duration-200",
+    active
+      ? "bg-brand-gold/20 font-semibold text-brand-navy after:scale-x-100"
+      : "text-brand-navy/70 after:scale-x-0 hover:bg-warm-cream hover:text-brand-navy hover:after:scale-x-100",
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { user, isReady, logout } = useAuth();
   const [divisionsOpen, setDivisionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const divisionsRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  const divisionsHovered = useRef(false);
   const { nav: cmsNav, status: navStatus } = useCmsNavState();
   // Keep layout but hide the built-in links until published nav arrives (or the API is slow).
   const navHolding = navStatus === "loading";
@@ -48,14 +66,75 @@ export function SiteHeader() {
     }));
   }, [cmsNav]);
 
-  const isDivisionActive = divisionLinks.some(
-    (d) => d.href !== "/training" && pathname.startsWith(d.href),
+  const isDivisionActive = divisionLinks.some((item) =>
+    isActivePath(pathname, item.href),
   );
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setDivisionsOpen(false);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setDivisionsOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!divisionsOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!divisionsRef.current?.contains(event.target as Node)) {
+        setDivisionsOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDivisionsOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [divisionsOpen]);
+
+  const openDivisions = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    divisionsHovered.current = true;
+    setDivisionsOpen(true);
+  };
+
+  const scheduleCloseDivisions = () => {
+    divisionsHovered.current = false;
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setDivisionsOpen(false), 140);
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border-subtle bg-surface">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-surface/95 backdrop-blur-md transition-[box-shadow,border-color,background-color] duration-200",
+        scrolled
+          ? "border-border-subtle shadow-md"
+          : "border-transparent shadow-none",
+      )}
+    >
       <div className="h-0.5 bg-gradient-to-r from-brand-navy via-brand-orange to-brand-gold" aria-hidden />
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label={`LEAF-C, ${SITE_EXPANSION}`}
@@ -87,76 +166,92 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        {/* Desktop nav */}
         <nav
           className={cn(
-            "hidden items-center gap-1 transition-opacity duration-200 md:flex",
+            "hidden items-center gap-1 transition-opacity duration-200 xl:flex",
             navHolding ? "opacity-0" : "opacity-100",
           )}
           aria-label="Main"
           aria-busy={navHolding}
         >
-          {primaryLinks.map((link) => (
-            <Link
-              key={`${link.href}-${link.label}`}
-              href={link.href}
-              className={cn(
-                "type-nav rounded-lg px-3 py-2 transition-all duration-150",
-                pathname === link.href || pathname.startsWith(`${link.href}/`)
-                  ? "bg-accent text-accent-foreground shadow-sm"
-                  : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {primaryLinks.map((link) => {
+            const active = isActivePath(pathname, link.href);
+            return (
+              <Link
+                key={`${link.href}-${link.label}`}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={navItemClass(active)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
-          <div className="relative">
+          <div
+            ref={divisionsRef}
+            className="relative"
+            onMouseEnter={openDivisions}
+            onMouseLeave={scheduleCloseDivisions}
+          >
             <button
               type="button"
-              onClick={() => setDivisionsOpen((o) => !o)}
-              onBlur={() => setTimeout(() => setDivisionsOpen(false), 150)}
+              onClick={() => {
+                if (divisionsHovered.current) {
+                  setDivisionsOpen(true);
+                  return;
+                }
+                setDivisionsOpen((open) => !open);
+              }}
               aria-expanded={divisionsOpen}
               aria-haspopup="true"
               className={cn(
-                "type-nav flex items-center gap-1 rounded-lg px-3 py-2 transition-all duration-150",
-                isDivisionActive
-                  ? "bg-charcoal text-white shadow-sm"
-                  : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
+                navItemClass(isDivisionActive || divisionsOpen),
+                "flex items-center gap-1",
               )}
             >
               Divisions
-              <span className="text-xs" aria-hidden>
-                {divisionsOpen ? "▴" : "▾"}
+              <span
+                className={cn(
+                  "text-xs transition-transform duration-200",
+                  divisionsOpen && "rotate-180",
+                )}
+                aria-hidden
+              >
+                ▾
               </span>
             </button>
             {divisionsOpen && (
               <div
-                className="absolute right-0 mt-1 w-56 overflow-hidden rounded-xl border border-border-subtle bg-surface py-1 shadow-lg"
+                className="absolute right-0 mt-1 w-max min-w-64 overflow-hidden rounded-xl border border-border-subtle bg-surface py-1 shadow-lg"
                 role="menu"
               >
                 <div className="h-0.5 bg-gradient-to-r from-brand-navy to-brand-orange" aria-hidden />
-                {divisionLinks.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    role="menuitem"
-                    className={cn(
-                      "type-nav block px-4 py-2.5 transition-colors duration-150",
-                      pathname.startsWith(item.href)
-                        ? "bg-warm-cream font-medium text-heading border-l-2 border-brand-orange"
-                        : "text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {divisionLinks.map((item) => {
+                  const active = isActivePath(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "type-nav block whitespace-nowrap border-l-2 px-4 py-2.5 transition-colors duration-150",
+                        active
+                          ? "border-brand-gold bg-brand-gold/15 font-semibold text-brand-navy"
+                          : "border-transparent text-brand-navy/70 hover:border-brand-gold hover:bg-warm-cream hover:text-brand-navy",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <Button href={INQUIRY_HREF} variant="accent" size="touch">
             {INQUIRY_LABEL}
           </Button>
@@ -172,11 +267,11 @@ export function SiteHeader() {
           ) : null}
         </div>
 
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center xl:hidden">
           <button
             type="button"
-            className="rounded-lg p-2 text-heading"
-            onClick={() => setMobileOpen((o) => !o)}
+            className="rounded-lg p-2 text-heading transition-colors hover:bg-warm-cream"
+            onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
           >
@@ -187,35 +282,43 @@ export function SiteHeader() {
 
       {mobileOpen && (
         <nav
-          className="border-t border-border-subtle bg-surface px-4 py-4 md:hidden"
+          className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-border-subtle bg-surface px-4 py-4 xl:hidden"
           aria-label="Mobile"
         >
           <Button href={INQUIRY_HREF} variant="accent" size="touch" className="mb-3 w-full">
             {INQUIRY_LABEL}
           </Button>
-          {primaryLinks.map((link) => (
-            <Link
-              key={`m-${link.href}-${link.label}`}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="type-nav block rounded-lg px-3 py-2.5 text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {primaryLinks.map((link) => {
+            const active = isActivePath(pathname, link.href);
+            return (
+              <Link
+                key={`m-${link.href}-${link.label}`}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+                className={cn(navItemClass(active), "block")}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <p className="type-eyebrow mt-3 px-3 text-brand-orange">
             Divisions
           </p>
-          {divisionLinks.map((item) => (
-            <Link
-              key={`md-${item.href}-${item.label}`}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="type-nav block rounded-lg px-3 py-2.5 text-brand-navy/70 hover:bg-warm-cream hover:text-brand-navy"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {divisionLinks.map((item) => {
+            const active = isActivePath(pathname, item.href);
+            return (
+              <Link
+                key={`md-${item.href}-${item.label}`}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+                className={cn(navItemClass(active), "block")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           {isReady && user ? (
             <>
               <Button

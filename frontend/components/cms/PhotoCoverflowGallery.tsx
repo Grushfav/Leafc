@@ -200,7 +200,7 @@ function GalleryLightbox({
               aria-label={slide.title || `Item ${itemIndex + 1}`}
               onClick={() => onIndex(itemIndex)}
               className={cn(
-                "relative h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 sm:h-16 sm:w-24",
+                "relative aspect-video w-20 shrink-0 overflow-hidden rounded-md border-2 sm:w-24",
                 itemIndex === index
                   ? "border-brand-gold"
                   : "border-transparent opacity-70 hover:opacity-100",
@@ -291,7 +291,7 @@ export function PhotoCoverflowGallery({
         </div>
 
         <div className="relative mx-auto mt-10 max-w-6xl">
-          <div className="relative flex h-[280px] items-center justify-center sm:h-[360px] lg:h-[440px]">
+          <div className="relative flex items-center justify-center">
             {count > 1 ? (
               <button
                 type="button"
@@ -314,7 +314,7 @@ export function PhotoCoverflowGallery({
               type="button"
               onClick={() => openGallery(active)}
               aria-label={`Open gallery${current.title ? `: ${current.title}` : ""}`}
-              className="relative z-20 h-full w-full max-w-3xl overflow-hidden rounded-xl border-2 border-brand-gold shadow-xl sm:w-[64%]"
+              className="relative z-20 aspect-video w-full max-w-3xl overflow-hidden rounded-xl border-2 border-brand-gold shadow-xl sm:w-[64%]"
             >
               <GalleryMedia
                 slide={current}
@@ -413,7 +413,7 @@ export function PhotoCoverflowGallery({
                 aria-label={slide.title || `Item ${index + 1}`}
                 onClick={() => setActive(index)}
                 className={cn(
-                  "relative h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 transition sm:h-16 sm:w-24",
+                  "relative aspect-video w-20 shrink-0 overflow-hidden rounded-md border-2 transition sm:w-24",
                   index === active
                     ? "border-brand-gold"
                     : "border-transparent opacity-70 hover:opacity-100",

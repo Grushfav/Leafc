@@ -215,21 +215,45 @@ export default function DashboardDivisionsPage() {
         {showList && (
           <Card>
             <CardHeader>
-              <CardTitle>{slug === "operations" ? "Capabilities" : "Service list"}</CardTitle>
+              <CardTitle>{slug === "operations" ? "How can we help?" : "Service list"}</CardTitle>
             </CardHeader>
             <CardBody className="space-y-4">
-              {slug !== "operations" && (
-                <Input label="List title" value={form.listTitle} error={errors.listTitle} onChange={(event) => setField("listTitle", event.target.value)} />
-              )}
+              <Input
+                label="List title"
+                value={form.listTitle}
+                error={errors.listTitle}
+                onChange={(event) => setField("listTitle", event.target.value)}
+              />
               <EntryEditor
                 label="Items"
                 entries={form.items}
                 titleLabel="Title"
                 bodyLabel="Description"
-                bodyOptional={slug !== "polygraph"}
+                bodyOptional={slug !== "polygraph" && slug !== "operations"}
                 onChange={(items) => setField("items", items)}
               />
               {errors.items && <p className="text-sm text-error">{errors.items}</p>}
+            </CardBody>
+          </Card>
+        )}
+
+        {slug === "operations" && (
+          <Card>
+            <CardHeader>
+              <CardTitle>What you receive</CardTitle>
+            </CardHeader>
+            <CardBody className="space-y-4">
+              <Input
+                label="Section title"
+                value={form.witnessTitle}
+                onChange={(event) => setField("witnessTitle", event.target.value)}
+              />
+              <LineEditor
+                label="Paragraphs"
+                values={form.witnessParagraphs}
+                multiline
+                onChange={(witnessParagraphs) => setField("witnessParagraphs", witnessParagraphs)}
+              />
             </CardBody>
           </Card>
         )}

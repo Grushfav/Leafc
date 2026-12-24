@@ -143,7 +143,7 @@ export default function HomePage() {
 
               <div className="grid grid-cols-3 gap-3 border-y border-border-subtle py-5">
                 <div>
-                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                  <p className="type-stat text-brand-navy">
                     {INSIGHTS.length}
                   </p>
                   <p className="type-eyebrow mt-2 text-brand-gold-ink">
@@ -151,7 +151,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                  <p className="type-stat text-brand-navy">
                     {categoriesWithArticles().length}
                   </p>
                   <p className="type-eyebrow mt-2 text-brand-gold-ink">
@@ -159,7 +159,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div>
-                  <p className="type-stat text-[2.5rem] text-brand-navy sm:text-5xl">
+                  <p className="type-stat text-brand-navy">
                     {INSIGHTS[0]?.readMinutes ?? 8}
                   </p>
                   <p className="type-eyebrow mt-2 text-brand-gold-ink">

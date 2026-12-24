@@ -19,6 +19,7 @@ import {
 } from "@/components/layout/HomeAcademy";
 import { TrustStrip } from "@/components/layout/TrustStrip";
 import {
+  renderAboutPage,
   renderAboutSection,
   usesAboutPresentation,
 } from "@/components/cms/aboutSectionPresentation";
@@ -526,6 +527,10 @@ export function SectionRenderer({
   /** When `home`, section backgrounds and text alignment use fixed design chrome. */
   slug?: CmsPageSlug;
 }) {
+  if (slug === "about") {
+    return renderAboutPage(content.sections, experts);
+  }
+
   return (
     <div>
       {content.sections.map((section) => renderSection(section, experts, slug))}

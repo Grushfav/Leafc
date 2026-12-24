@@ -116,7 +116,7 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     heroIntro:
       "End-to-end investigative services with secure case management, chain-of-custody tracking, and real-time collaboration.",
     highlights: [],
-    introTitle: "Operational Capabilities",
+    introTitle: "How we work",
     paragraphs: [
       "Investigations and Intelligence delivers specialized investigative and compliance services designed to protect organizations from internal and external threats. We conduct insurance and corporate investigations, deploy intelligence and surveillance capabilities, and apply advanced digital forensics to uncover critical evidence. Each assignment is executed with precision, leveraging technology-driven methodologies to ensure accuracy, reliability, and confidentiality.",
       "Beyond investigations, the division provides verification services such as background checks and integrity assessments, enabling clients to make informed decisions with confidence. Our teams are trained to respond swiftly in high-risk environments, maintaining strict chain-of-custody protocols and evidentiary standards. Whether supporting corporations, financial institutions, or government agencies, Investigations and Intelligence ensures that every engagement strengthens organizational resilience and safeguards reputational trust.",
@@ -127,14 +127,28 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
       { title: "Report", body: "Findings compilation and legal review" },
       { title: "Close", body: "Archival with encrypted chain-of-custody" },
     ],
-    listTitle: "Operational Capabilities",
+    listTitle: "How can we help?",
     items: [
-      { title: "Field investigations & surveillance", body: "" },
-      { title: "Digital forensics & evidence recovery", body: "" },
-      { title: "Intelligence analysis & reporting", body: "" },
-      { title: "Witness interview coordination", body: "" },
-      { title: "Cross-jurisdictional liaison", body: "" },
-      { title: "Covert operations support", body: "" },
+      {
+        title: "Insurance investigations",
+        body:
+          "Review disputed or suspicious claims and document facts relevant to the insurer’s review.",
+      },
+      {
+        title: "Corporate and financial investigations",
+        body:
+          "Assess allegations of fraud, misconduct, or financial irregularity within an agreed scope.",
+      },
+      {
+        title: "Procurement and fraud risk",
+        body:
+          "Examine concerns involving supplier selection, conflicts of interest, or payments; identify control gaps where the scope includes recommendations.",
+      },
+      {
+        title: "Intelligence and digital evidence support",
+        body:
+          "Assess information relevant to an inquiry and agree what specialist support is appropriate before work begins.",
+      },
     ],
     inquiryTitle: "Case Intake",
     inquiryDescription: "Register a new investigation request.",
@@ -144,6 +158,10 @@ export const DIVISION_PAGES: Record<DivisionSlug, DivisionPageContent> = {
     linkLabel: "Request services →",
     badges: [],
     ...emptyPolygraph,
+    witnessTitle: "What you receive?",
+    witnessParagraphs: [
+      "Depending on scope, you receive a written report or briefing that sets out the evidence reviewed, the findings, the limits of the work, and any agreed recommendations. We do not promise a particular finding or outcome.",
+    ],
   },
   training: {
     heroBadge: "LEAF-C Academy",
@@ -345,6 +363,42 @@ function withoutRetiredTrainingHighlights(lines: string[]): string[] {
   );
 }
 
+const LEGACY_OPERATIONS_CAPABILITY_TITLES = new Set([
+  "Field investigations & surveillance",
+  "Digital forensics & evidence recovery",
+  "Intelligence analysis & reporting",
+  "Witness interview coordination",
+  "Cross-jurisdictional liaison",
+  "Covert operations support",
+]);
+
+function healOperationsPublicContent(
+  content: DivisionPageContent,
+  fallback: DivisionPageContent,
+): DivisionPageContent {
+  const legacyItems =
+    content.items.some((item) => LEGACY_OPERATIONS_CAPABILITY_TITLES.has(item.title)) ||
+    (content.items.length > 0 && content.items.every((item) => !item.body.trim()));
+  const staleListTitle =
+    !content.listTitle.trim() || content.listTitle === "Operational Capabilities";
+  const missingDeliverables =
+    !content.witnessTitle.trim() || content.witnessParagraphs.length === 0;
+
+  if (!legacyItems && !staleListTitle && !missingDeliverables) {
+    return content;
+  }
+
+  return {
+    ...content,
+    listTitle: staleListTitle ? fallback.listTitle : content.listTitle,
+    items: legacyItems ? fallback.items : content.items,
+    witnessTitle: missingDeliverables ? fallback.witnessTitle : content.witnessTitle,
+    witnessParagraphs: missingDeliverables
+      ? fallback.witnessParagraphs
+      : content.witnessParagraphs,
+  };
+}
+
 function entriesOr(value: unknown, fallback: DivisionEntry[]): DivisionEntry[] {
   if (!Array.isArray(value)) return fallback;
   const entries = value.flatMap((entry) => {
@@ -366,7 +420,7 @@ export function mergeDivisionContent(
   const academy = slug === "training";
   const copy = (value: string) =>
     rewriteDivisionCopy(academy ? publicAcademyCopy(value) : value, slug);
-  return {
+  const merged: DivisionPageContent = {
     heroBadge: copy(textOr(data.heroBadge, fallback.heroBadge)),
     heroTitle: copy(textOr(data.heroTitle, fallback.heroTitle)),
     heroIntro: academy
@@ -413,4 +467,7 @@ export function mergeDivisionContent(
     photoCaption: textOr(data.photoCaption, fallback.photoCaption),
     photoTags: linesOr(data.photoTags, fallback.photoTags),
   };
+  return slug === "operations"
+    ? healOperationsPublicContent(merged, fallback)
+    : merged;
 }

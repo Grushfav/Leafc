@@ -15,6 +15,10 @@ import {
   IconFile,
   IconSearch,
 } from "@/components/icons/MonoIcons";
+import {
+  HERO_IMAGE_WASH_CLASS,
+  HeroImageWash,
+} from "@/components/layout/HeroImageWash";
 
 const serviceIcons = [IconClipboard, IconBuilding, IconAlert, IconFile, IconSearch];
 
@@ -31,9 +35,10 @@ export default function ConsultancyPage() {
           alt=""
           fill
           priority
-          className="object-cover object-center"
+          className={HERO_IMAGE_WASH_CLASS}
           sizes="100vw"
         />
+        <HeroImageWash />
         <div className="content-shell relative section-pad">
           <div className="hero-card max-w-2xl">
             <Badge variant="accent" className="mb-4 animate-fade-in-up">

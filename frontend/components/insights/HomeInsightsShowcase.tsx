@@ -65,19 +65,19 @@ export function HomeInsightsShowcase({
             ) : null}
             <div className="mt-8 grid grid-cols-3 gap-3 rounded-2xl border border-border-subtle bg-surface px-4 py-4">
               <div>
-                <p className="font-heading text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
+                <p className="type-stat text-brand-navy">
                   {articles.length}
                 </p>
                 <p className="mt-1 text-sm text-brand-gold-ink">Published articles</p>
               </div>
               <div>
-                <p className="font-heading text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
+                <p className="type-stat text-brand-navy">
                   {categories.length}
                 </p>
                 <p className="mt-1 text-sm text-brand-gold-ink">Active topics</p>
               </div>
               <div>
-                <p className="font-heading text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
+                <p className="type-stat text-brand-navy">
                   {featured?.readMinutes ?? 8}
                 </p>
                 <p className="mt-1 text-sm text-brand-gold-ink">Min. typical read</p>
